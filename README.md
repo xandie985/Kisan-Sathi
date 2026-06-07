@@ -2,7 +2,7 @@
 title: Kisan-Sathi
 emoji: 🚜
 colorFrom: green
-colorTo: emerald
+colorTo: yellow
 sdk: docker
 pinned: false
 license: mit
