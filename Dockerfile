@@ -10,19 +10,13 @@ ENV PYTHONUNBUFFERED=1 \
 # Set working directory
 WORKDIR /code
 
-# Install system compilation dependencies
+# Install basic runtime dependencies (git is useful for huggingface_hub downloads)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    cmake \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-# Pre-install cmake inside Python environment
-RUN pip install --no-cache-dir cmake
-
-# Build llama-cpp-python from source with AVX512 disabled for compatibility
-RUN FORCE_CMAKE=1 CMAKE_ARGS="-DGGML_AVX512=OFF -DGGML_NATIVE=OFF" \
-    pip install --no-cache-dir llama-cpp-python
+# Install llama-cpp-python using the pre-compiled CPU wheels index
+RUN pip install --no-cache-dir llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 
 # Copy requirements and install remaining python packages
 COPY requirements.txt .
