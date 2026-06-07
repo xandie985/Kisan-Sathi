@@ -60,12 +60,14 @@ def init_llama_cpp():
         return None
 
     print(f"[llm.py] Loading model into memory: {model_path}")
+    # On Hugging Face Spaces, default to 1 thread to prevent scheduling/repacking crashes.
+    num_threads = 1 if os.environ.get("SPACE_ID") else 4
     try:
         # Load model with reasonable context and threads. Disable speculative decoding/MTP.
         _llama_model = Llama(
             model_path=model_path,
             n_ctx=2048,
-            n_threads=4,
+            n_threads=num_threads,
             verbose=False
         )
         print("[llm.py] llama_cpp model loaded successfully!")
