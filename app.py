@@ -458,4 +458,9 @@ with gr.Blocks() as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch(css="assets/custom.css", share=True)
+    # Bind to 0.0.0.0:7860 for Docker container routing
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=7860,
+        css="assets/custom.css"
+    )
