@@ -1,0 +1,7 @@
+gradio>=5.0.0
+pandas
+numpy
+requests
+huggingface_hub
+# llama-cpp-python will be installed on the HF Space environment. 
+# We'll make it optional locally so the developer can run with mock/ollama backends immediately.

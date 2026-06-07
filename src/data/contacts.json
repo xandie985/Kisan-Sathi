@@ -1,0 +1,38 @@
+[
+    {
+        "name": "District Agriculture Officer (जिला कृषि अधिकारी)",
+        "role": "General Agriculture Support & Schemes",
+        "phone": "+91 7839882512",
+        "email": "dao-kanpurdehat@up.gov.in"
+    },
+    {
+        "name": "Deputy Agriculture Director (उप कृषि निदेशक)",
+        "role": "Administrative & High-level Approvals",
+        "phone": "+91 7839882510",
+        "email": "ddag-kanpurdehat@up.gov.in"
+    },
+    {
+        "name": "Krishi Vigyan Kendra (केवीके दिलीप नगर)",
+        "role": "Scientific Crop Research, Advisory & Training",
+        "phone": "+91 9935796178",
+        "email": "kvk.kanpurdehat@icar.gov.in"
+    },
+    {
+        "name": "Agricultural Defense Officer (कृषि रक्षा अधिकारी)",
+        "role": "Pest Outbreak & Pesticide Regulations",
+        "phone": "+91 7839882511",
+        "email": "ado-kanpurdehat@up.gov.in"
+    },
+    {
+        "name": "Kisan Call Center (किसान कॉल सेंटर)",
+        "role": "National Farmer Advisory Toll-Free Help",
+        "phone": "18001801551",
+        "email": "kcc-dac@gov.in"
+    },
+    {
+        "name": "Chief Development Officer (मुख्य विकास अधिकारी)",
+        "role": "District Development & Grievance Redressal",
+        "phone": "+91 9454465006",
+        "email": "cdo-kanpurdehat@up.gov.in"
+    }
+]
