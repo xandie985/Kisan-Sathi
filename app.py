@@ -3,7 +3,12 @@ import gradio as gr
 import pandas as pd
 
 # Set backend before imports to trigger appropriate load
-os.environ["BACKEND"] = os.environ.get("BACKEND", "mock")
+try:
+    import llama_cpp
+    default_backend = "llama_cpp"
+except ImportError:
+    default_backend = "mock"
+os.environ["BACKEND"] = os.environ.get("BACKEND", default_backend)
 
 import src.llm as llm
 import src.rag as rag
@@ -453,4 +458,4 @@ with gr.Blocks() as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch(css="assets/custom.css")
+    demo.launch(css="assets/custom.css", share=True)

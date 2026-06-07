@@ -3,9 +3,7 @@ title: Kisan-Sathi
 emoji: 🚜
 colorFrom: green
 colorTo: emerald
-sdk: gradio
-sdk_version: 5.0.0
-app_file: app.py
+sdk: docker
 pinned: false
 license: mit
 ---
@@ -90,11 +88,17 @@ Run Kisan-Sathi fully offline on your Android smartphone:
    ```
 6. Turn on **Airplane Mode** and open `http://localhost:7860` in Chrome/Firefox on your phone!
 
-### 3. Hugging Face Space Deployment Mode
-To deploy the in-process llama.cpp GGUF runner:
+### 3. Hugging Face Space Deployment Mode (Docker Space - Recommended)
+To deploy using the pre-configured container setup:
+1. Create a new Space on Hugging Face and select **Docker** as the SDK/Space Type.
+2. Push this repository to your Space.
+3. The Space will automatically build the `Dockerfile`, compiling `llama-cpp-python` with `AVX512=OFF` and `NATIVE=OFF` to prevent illegal instruction crashes on VM hosts, and download `google_gemma-4-E2B-it-Q4_K_M.gguf` at build time so the Space starts up instantly.
+
+### 4. Hugging Face Space Deployment Mode (Gradio SDK Space)
+If deploying without Docker:
 1. Set the environment variable `BACKEND=llama_cpp`.
-2. Ensure `llama-cpp-python` is listed in your Hugging Face Space requirements.
-3. The Space will automatically download `google_gemma-4-E2B-it-Q4_K_M.gguf` on startup, cache it, and serve it via GGUF bindings.
+2. Ensure `llama-cpp-python` is uncommented in `requirements.txt`.
+3. Push to your Gradio Space. The Space will download the GGUF model dynamically during runtime on its first query. Note that compile-time optimizations cannot be controlled in this mode, which increases the risk of `SIGILL` instruction mismatches on certain CPUs.
 
 ---
 

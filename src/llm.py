@@ -3,8 +3,13 @@ import time
 import requests
 import json
 
-# Backend configuration via environment variable. Defaults to "mock"
-BACKEND = os.environ.get("BACKEND", "mock").lower()
+# Backend configuration via environment variable. Defaults to auto-detected or "mock"
+try:
+    import llama_cpp
+    default_backend = "llama_cpp"
+except ImportError:
+    default_backend = "mock"
+BACKEND = os.environ.get("BACKEND", default_backend).lower()
 
 # Constants for Hugging Face Space model loading
 MODEL_REPO = "bartowski/google_gemma-4-E2B-it-GGUF"

@@ -1,0 +1,10 @@
+1.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+model/
+src/data/ledger.csv
+tests/
+.dockerignore
+Dockerfile
