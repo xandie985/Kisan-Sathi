@@ -229,6 +229,104 @@ If you prefer a standard Gradio space:
 
 ---
 
+---
+
+## 🛠️ Android (Termux) llama.cpp Troubleshooting Guide
+
+If you attempt **Method 1 (llama.cpp In-Process GGUF)** on Android and encounter build or execution failures, check the solutions below.
+
+### 1. Compiler Error: `unknown argument: '-03'`
+* **Problem**: Meson/Clang fails compilation with `cc: error: unknown argument: '-03'`.
+* **Cause**: You entered a zero (`-03`) instead of the capital letter `O` (`-O3`) in your optimization flags.
+* **Resolution**: Clear the invalid flag and set it correctly:
+  ```bash
+  unset CFLAGS
+  export CFLAGS="-O3"
+  ```
+
+### 2. NumPy Compilation Fails (`Preparing metadata did not run successfully`)
+* **Problem**: Installing dependencies fails during the build setup for `numpy`.
+* **Cause**: Compiling `numpy` from source inside Termux requires complex mathematical compilers.
+* **Resolution**: Bypass source-compilation by installing Termux's precompiled `python-numpy` package directly:
+  ```bash
+  pkg update && pkg install clang python-numpy cmake ndk-sysroot -y
+  ```
+
+### 3. Rust/Cargo Compilation Fails (`maturin` or `orjson` errors)
+* **Problem**: Build dependencies like `orjson` fail because `maturin` requires a Rust compiler that is missing or fails targets.
+* **Cause**: Rust/Cargo is not configured inside the standard Termux shell.
+* **Resolution**: Install Rust and pre-compiled libraries from the Termux User Repository (`tur-repo`):
+  ```bash
+  pkg install tur-repo -y
+  pkg install rust libiconv python-pandas python-pillow -y
+  ```
+
+### 4. Crash: `RuntimeError: Unsupported platform` on startup
+* **Problem**: Starting the app throws `RuntimeError: Unsupported platform` inside `_ctypes_extensions.py`.
+* **Cause**: The `llama-cpp-python` python package explicitly blocks Android/Termux environments in its OS-detection logic.
+* **Resolution**: Bypass the check by replacing the check with `pass` using this `sed` command:
+  ```bash
+  sed -i 's/raise RuntimeError("Unsupported platform")/pass/g' /data/data/com.termux/files/usr/lib/python3.13/site-packages/llama_cpp/_ctypes_extensions.py
+  ```
+
+### 5. Crash: `FileNotFoundError: Shared library with base name 'llama' not found`
+* **Problem**: App fails to load `llama` shared library.
+* **Cause**: `llama-cpp-python` expects to find `libllama.so` in `/llama_cpp/libllama.so`, but clang compiles it to `/llama_cpp/lib/libllama.so`.
+* **Resolution**: Patch the library loader directly inside the python module using this `sed` command:
+  ```bash
+  sed -i 's|_lib = load_shared_library(_lib_base_name, _base_path)|_lib = ctypes.CDLL("/data/data/com.termux/files/usr/lib/python3.13/site-packages/llama_cpp/lib/libllama.so")|g' /data/data/com.termux/files/usr/lib/python3.13/site-packages/llama_cpp/llama_cpp.py
+  ```
+
+### 6. Panic: `Expect rustls-platform-verifier to be initialized` during download
+* **Problem**: The app crashes during GGUF download with a Rust panic from `rustls-platform-verifier`.
+* **Cause**: Hugging Face download extensions require Android's Java security layer to verify SSL certificates, which is missing from a standard CLI Termux shell.
+* **Resolution**:
+  1. Manually download the model using `curl` directly to the correct folder (bypassing the Python downloader):
+     ```bash
+     mkdir -p ~/Kisan-Sathi/model
+     curl -L -o ~/Kisan-Sathi/model/google_gemma-4-E2B-it-Q4_K_M.gguf "https://huggingface.co/bartowski/google_gemma-4-E2B-it-GGUF/resolve/main/google_gemma-4-E2B-it-Q4_K_M.gguf"
+     ```
+  2. Uninstall the downloader package causing the panic:
+     ```bash
+     pip uninstall hf-xet -y
+     ```
+
+### 7. Dependency Error: `No matching distribution found for wheen`
+* **Problem**: During setup, installing dependencies fails with: `ERROR: Could not find a version that satisfies the requirement wheen`.
+* **Cause**: Typo in the command (`wheen` instead of `wheel`).
+* **Resolution**: Run the corrected command:
+  ```bash
+  pip install --upgrade pip setuptools wheel
+  ```
+
+### 8. App Retries Downloading Model (or Model Folder Mismatch)
+* **Problem**: The manual `curl` download succeeded, but running the app still triggers the Hugging Face download process (which crashes with the `rustls` verifier panic).
+* **Cause**: The model file `google_gemma-4-E2B-it-Q4_K_M.gguf` is in the wrong directory (e.g. root of `Kisan-Sathi` or in `snapshots/` folder but not inside the expected `./model/` folder).
+* **Resolution**: Ensure the model is located exactly inside the `model/` directory of the application:
+  ```bash
+  mkdir -p ~/Kisan-Sathi/model
+  mv ~/Kisan-Sathi/google_gemma-4-E2B-it-Q4_K_M.gguf ~/Kisan-Sathi/model/
+  ```
+
+### 9. Error: `Failed to load model from file: ./model/google_gemma-4-E2B-it-Q4_K_M.gguf`
+* **Problem**: The app outputs `[llm.py] Error loading llama_cpp: Failed to load model from file` and falls back to mock mode.
+* **Cause**: 
+  1. The GGUF file is corrupted/incomplete because the download was interrupted.
+  2. The mobile device ran out of RAM (Out of Memory) attempting to load the 3.46 GB model.
+* **Resolution**:
+  * **Check File Integrity**: Run `ls -lh ~/Kisan-Sathi/model/google_gemma-4-E2B-it-Q4_K_M.gguf`. The size must be around `3.5G` (approx. 3,460,000,000 bytes). If it is smaller, delete it and download again using `curl` with the `-L` option.
+  * **Reduce RAM Footprint**: Open `src/llm.py` and modify the `Llama(...)` constructor parameters to lower memory usage. Reduce context window `n_ctx` (e.g., set to `512` or `1024`) and limit CPU threads:
+    ```python
+    _llama_model = Llama(
+        model_path=model_path,
+        n_ctx=512,        # Reduces context memory footprint
+        n_threads=4,      # Matches standard mobile core counts
+        verbose=False
+    )
+    ```
+
+---
+
 ## 👥 Team Members (HF Usernames)
 - `@skushwaha` (Lead Developer)
 - `@teammate2` (Agri-RAG Integrator)
