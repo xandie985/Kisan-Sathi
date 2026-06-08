@@ -100,51 +100,97 @@ Ensure you have activated your virtual environment.
 
 ---
 
-### Option B: Ollama Backend (API Client) - Local & Android
-This configuration runs Ollama as an external service on your system, and the Python app behaves as a lightweight API client. This is the recommended approach for **Android (Termux)** devices due to NDK compilation limitations.
+### Option B: Ollama Backend (API Client) - Windows / macOS / Linux
+This configuration runs Ollama as an external service on your system, and the Python app behaves as a lightweight API client.
 
 #### 1. Prerequisites & Installation
-* **On Windows/macOS/Linux**:
-  1. Download and run the official [Ollama Installer](https://ollama.com/).
-  2. Pull the Gemma 4 E2B model in your terminal:
-     ```bash
-     ollama pull gemma4:e2b
-     ```
-  3. Ensure the Ollama background service is running (usually does so automatically).
-  
-* **On Android (Termux) - Fully Offline Setup**:
-  1. Install **Termux** (via [F-Droid](https://f-droid.org/en/packages/com.termux/) or [GitHub](https://github.com/termux/termux-app/releases)).
-  2. Upgrade Termux packages and install Ollama:
-     ```bash
-     pkg update && pkg upgrade -y
-     pkg install ollama python git -y
-     ```
-  3. Start the Ollama background daemon:
-     ```bash
-     ollama serve &
-     ```
-  4. Pull the Gemma 4 E2B model (requires internet on the phone for this step):
-     ```bash
-     ollama pull gemma4:e2b
-     ```
+1. Download and run the official [Ollama Installer](https://ollama.com/).
+2. Pull the Gemma 4 E2B model in your terminal:
+   ```bash
+   ollama pull gemma4:e2b
+   ```
+3. Ensure the Ollama background service is running (usually does so automatically).
 
 #### 2. Running the App
-1. Clone the Kisan-Sathi code, activate the virtual environment, and install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Run the application with the `ollama` backend:
+1. Run the application with the `ollama` backend:
    * **PowerShell**:
      ```powershell
      $env:BACKEND="ollama"
      python app.py
      ```
-   * **Linux / macOS / Termux**:
+   * **Linux / macOS**:
      ```bash
-     export BACKEND=ollama
+     export BACKEND="ollama"
      python app.py
      ```
-3. Open your browser to `http://localhost:7860`. Turn on **Airplane Mode** to verify it is fully offline!
+
+---
+
+### Option C: Android Mobile Setup (Termux) - Fully Offline
+For running the application offline on your Android phone (e.g. Pixel 10), we support two methods. Method 1 (`llama.cpp`) runs the model in-process and is preferred; Method 2 (`Ollama`) acts as a local API client and serves as a fallback.
+
+#### Method 1: llama.cpp Backend (In-Process GGUF) - PREFERRED
+This compiles and runs the model natively inside the Python environment in Termux.
+
+1. **Install Termux**: Download and install Termux from [F-Droid](https://f-droid.org/en/packages/com.termux/) or [GitHub Releases](https://github.com/termux/termux-app/releases).
+2. **Upgrade Packages & Install System Toolchain**:
+   We must install the C/C++ compiler and CMake inside Termux so that `llama-cpp-python` can be compiled natively for your phone's CPU (optimized automatically for ARM NEON/Vector instructions):
+   ```bash
+   pkg update && pkg upgrade -y
+   pkg install clang python python-pip cmake git make ninja termux-exec binutils tar termux-elf-cleaner -y
+   ```
+3. **Upgrade Pip & Setup Build Tools**:
+   ```bash
+   pip install --upgrade pip setuptools wheel
+   ```
+4. **Compile & Install llama-cpp-python**:
+   ```bash
+   # Enable compiler optimizations for mobile CPU compilation
+   export CFLAGS="-O3"
+   pip install --no-cache-dir llama-cpp-python
+   ```
+5. **Clone Code & Install App Dependencies**:
+   ```bash
+   git clone https://github.com/xandie985/Kisan-Sathi.git
+   cd Kisan-Sathi
+   pip install -r requirements.txt
+   ```
+6. **Launch the App**:
+   ```bash
+   export BACKEND=llama_cpp
+   python app.py
+   ```
+   *The app will automatically download the Gemma 4 E2B GGUF weights to `./model/` on its first run.*
+
+#### Method 2: Ollama Backend (Local Client) - FALLBACK
+If Method 1 fails due to NDK compilation constraints on your device, you can use the pre-compiled Ollama server as a fallback.
+
+1. **Install System Dependencies**:
+   ```bash
+   pkg update && pkg upgrade -y
+   pkg install ollama python git -y
+   ```
+2. **Start the Ollama daemon**:
+   ```bash
+   ollama serve &
+   ```
+3. **Download the Gemma 4 E2B model**:
+   ```bash
+   ollama pull gemma4:e2b
+   ```
+4. **Clone Code & Install App Dependencies**:
+   ```bash
+   git clone https://github.com/xandie985/Kisan-Sathi.git
+   cd Kisan-Sathi
+   pip install -r requirements.txt
+   ```
+5. **Launch the App**:
+   ```bash
+   export BACKEND=ollama
+   python app.py
+   ```
+
+*For both Android methods, you can open your mobile browser to `http://localhost:7860`, turn on **Airplane Mode**, and test the app completely offline.*
 
 ---
 
