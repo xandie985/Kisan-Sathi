@@ -5,7 +5,7 @@ import datetime
 import gradio as gr
 from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi import Form, UploadFile, File
+from fastapi import Form, UploadFile, File, FastAPI
 from pydantic import BaseModel
 
 # Set backend before imports to trigger appropriate load
@@ -162,8 +162,8 @@ class SaveLedgerRequest(BaseModel):
     type: str
     lang: str
 
-# Instantiate Gradio Server App
-app = gr.Server()
+# Instantiate FastAPI App
+app = FastAPI()
 
 # Mount static files folder
 app.mount("/assets", StaticFiles(directory="assets"), name="assets")
@@ -238,6 +238,7 @@ async def post_ask(
     message: str = Form(""),
     lang: str = Form("hi"),
     crop: str = Form("Wheat"),
+    history: str = Form("[]"),
     image: UploadFile = File(None),
     audio: UploadFile = File(None)
 ):
@@ -251,6 +252,13 @@ async def post_ask(
     user_state = profile.get("state", "Uttar Pradesh")
     user_district = profile.get("district", "Kanpur Dehat")
     
+    history_list = []
+    if history:
+        try:
+            history_list = json.loads(history)
+        except Exception as e:
+            print(f"[app.py] Error parsing history: {e}")
+
     temp_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "temp")
     os.makedirs(temp_dir, exist_ok=True)
     
@@ -308,6 +316,7 @@ async def post_ask(
             system=system_prompt,
             image_path=image_path,
             audio_path=audio_path,
+            history=history_list,
             stream=True
         )
         
@@ -326,8 +335,38 @@ async def post_ask(
 
     return StreamingResponse(event_generator(), media_type="text/plain")
 
-if __name__ == "__main__":
-    app.launch(
-        server_name="0.0.0.0",
-        server_port=7860
+# Fallback Gradio interface
+def gradio_chat_respond(message, history):
+    formatted_history = []
+    if history:
+        for turn in history:
+            if isinstance(turn, dict):
+                formatted_history.append(turn)
+            elif isinstance(turn, (list, tuple)) and len(turn) == 2:
+                formatted_history.append({"role": "user", "content": turn[0]})
+                formatted_history.append({"role": "assistant", "content": turn[1]})
+                
+    response_stream = llm.generate(
+        message,
+        system="You are Kisan-Sathi, a friendly agricultural expert.",
+        history=formatted_history,
+        stream=True
     )
+    response_accumulator = ""
+    for chunk in response_stream:
+        if chunk.startswith("JSON_OUTPUT:"):
+            continue
+        response_accumulator += chunk
+        yield response_accumulator
+
+demo = gr.ChatInterface(
+    gradio_chat_respond,
+    title="किसान-साथी (Kisan-Sathi) Fallback",
+    description="Ask Sathi anything about farming, or use the custom home page at http://localhost:7860/"
+)
+
+app = gr.mount_gradio_app(app, demo, path="/gradio")
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("app:app", host="0.0.0.0", port=7860)
