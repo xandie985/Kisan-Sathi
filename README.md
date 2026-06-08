@@ -48,57 +48,138 @@ Kisan-Sathi is a mobile-first, fully offline agricultural support tool designed 
 
 ---
 
-## 🚀 How to Run the Project
+## 🚀 Setup & Execution Guide
 
-### 1. Local Development Mode (Zero Model Downloads)
-Run the application instantly using the simulated developer backend:
-```bash
-# Clone the repository and navigate inside
-cd Kisan-Sathi
+Kisan-Sathi supports three execution modes controlled by the `BACKEND` environment variable: `mock`, `llama_cpp` (in-process GGUF model), and `ollama` (external local API).
 
-# Install standard dependencies
-pip install -r requirements.txt
+---
 
-# Run Gradio app with mock backend
-set BACKEND=mock
-python app.py
-```
-Open `http://localhost:7860` in your browser.
+### Option A: llama.cpp Backend (In-Process GGUF) - Local & HF Spaces
+This runs the Gemma 4 model directly inside the Python process using C/C++ bindings. It does not require any background server running.
 
-### 2. On-Device Mode (Pixel 10 + Termux + Ollama)
-Run Kisan-Sathi fully offline on your Android smartphone:
-1. Install **Termux** (via F-Droid or GitHub).
-2. Upgrade Termux packages and install Ollama:
+#### 1. Prerequisites & Installation
+Ensure you have activated your virtual environment.
+
+* **Windows / macOS / Linux (Standard CPU-only Wheel)**:
+  Download the precompiled binary wheel from the official CPU wheels repository:
+  ```powershell
+  pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+  ```
+  
+* **Solving Windows "Illegal Instruction" (0xc000001d / AVX-512 issues)**:
+  If you are running a modern CPU (like Intel Core Ultra / Arrow Lake / AMD Ryzen) that does not support AVX-512, the precompiled CPU wheels might crash when matrix operations are executed. You must compile the package from source with AVX-512 disabled.
+  
+  Make sure you have **Visual Studio Build Tools 2022** (with the *C++ Desktop Development* workload) installed, then run:
+  ```powershell
+  # 1. Install CMake inside python environment
+  pip install cmake
+  
+  # 2. Recompile llama-cpp-python with AVX-512 and native optimization off
+  $env:FORCE_CMAKE="1"
+  $env:CMAKE_ARGS="-DGGML_AVX512=OFF -DGGML_NATIVE=OFF"
+  pip install llama-cpp-python --force-reinstall --no-cache-dir
+  ```
+
+#### 2. Running the App
+* **PowerShell**:
+  ```powershell
+  $env:BACKEND="llama_cpp"
+  python app.py
+  ```
+* **Command Prompt (CMD)**:
+  ```cmd
+  set BACKEND=llama_cpp
+  python app.py
+  ```
+* **Linux/macOS**:
+  ```bash
+  export BACKEND=llama_cpp
+  python app.py
+  ```
+*On first launch, the app will automatically download the 2.9 GB Gemma 4 E2B GGUF weights to `./model/`. Subsequent launches are instant and completely offline.*
+
+---
+
+### Option B: Ollama Backend (API Client) - Local & Android
+This configuration runs Ollama as an external service on your system, and the Python app behaves as a lightweight API client. This is the recommended approach for **Android (Termux)** devices due to NDK compilation limitations.
+
+#### 1. Prerequisites & Installation
+* **On Windows/macOS/Linux**:
+  1. Download and run the official [Ollama Installer](https://ollama.com/).
+  2. Pull the Gemma 4 E2B model in your terminal:
+     ```bash
+     ollama pull gemma4:e2b
+     ```
+  3. Ensure the Ollama background service is running (usually does so automatically).
+  
+* **On Android (Termux) - Fully Offline Setup**:
+  1. Install **Termux** (via [F-Droid](https://f-droid.org/en/packages/com.termux/) or [GitHub](https://github.com/termux/termux-app/releases)).
+  2. Upgrade Termux packages and install Ollama:
+     ```bash
+     pkg update && pkg upgrade -y
+     pkg install ollama python git -y
+     ```
+  3. Start the Ollama background daemon:
+     ```bash
+     ollama serve &
+     ```
+  4. Pull the Gemma 4 E2B model (requires internet on the phone for this step):
+     ```bash
+     ollama pull gemma4:e2b
+     ```
+
+#### 2. Running the App
+1. Clone the Kisan-Sathi code, activate the virtual environment, and install dependencies:
    ```bash
-   pkg update && pkg upgrade
-   pkg install ollama
+   pip install -r requirements.txt
    ```
-3. Start the Ollama server:
-   ```bash
-   ollama serve &
-   ```
-4. Pull the Gemma 4 E2B model:
-   ```bash
-   ollama pull gemma4:e2b
-   ```
-5. Clone the Kisan-Sathi code, set backend to Ollama, and launch:
-   ```bash
-   export BACKEND=ollama
-   python app.py
-   ```
-6. Turn on **Airplane Mode** and open `http://localhost:7860` in Chrome/Firefox on your phone!
+2. Run the application with the `ollama` backend:
+   * **PowerShell**:
+     ```powershell
+     $env:BACKEND="ollama"
+     python app.py
+     ```
+   * **Linux / macOS / Termux**:
+     ```bash
+     export BACKEND=ollama
+     python app.py
+     ```
+3. Open your browser to `http://localhost:7860`. Turn on **Airplane Mode** to verify it is fully offline!
 
-### 3. Hugging Face Space Deployment Mode (Docker Space - Recommended)
-To deploy using the pre-configured container setup:
-1. Create a new Space on Hugging Face and select **Docker** as the SDK/Space Type.
+---
+
+### Option C: Simulated Mock Backend (For UI/UX Development Only)
+To test and develop interface layouts without downloading model weights or compiling binaries:
+* **PowerShell**:
+  ```powershell
+  $env:BACKEND="mock"
+  python app.py
+  ```
+* **Linux/macOS**:
+  ```bash
+  export BACKEND="mock"
+  python app.py
+  ```
+
+---
+
+### 📦 Hugging Face Space Deployment Options
+
+#### 1. Docker Space (Recommended)
+This repository includes a `Dockerfile` pre-configured to run as a Hugging Face Space.
+1. Create a new Space on Hugging Face, select **Docker** as the SDK/Space Type.
 2. Push this repository to your Space.
-3. The Space will automatically build the `Dockerfile`, compiling `llama-cpp-python` with `AVX512=OFF` and `NATIVE=OFF` to prevent illegal instruction crashes on VM hosts, and download `google_gemma-4-E2B-it-Q4_K_M.gguf` at build time so the Space starts up instantly.
+3. The Space build server will automatically:
+   - Install the pre-compiled Linux wheels for `llama-cpp-python`.
+   - Download the Gemma 4 E2B GGUF weights at build time.
+   - Serve the container on port `7860` mapped to `0.0.0.0`.
+   - **Payoff**: Instantly loads for the user, zero runtime startup latency, and safe from AVX-512 CPU crashes.
 
-### 4. Hugging Face Space Deployment Mode (Gradio SDK Space)
-If deploying without Docker:
-1. Set the environment variable `BACKEND=llama_cpp`.
-2. Ensure `llama-cpp-python` is uncommented in `requirements.txt`.
-3. Push to your Gradio Space. The Space will download the GGUF model dynamically during runtime on its first query. Note that compile-time optimizations cannot be controlled in this mode, which increases the risk of `SIGILL` instruction mismatches on certain CPUs.
+#### 2. Gradio SDK Space (Without Docker)
+If you prefer a standard Gradio space:
+1. Ensure the `llama-cpp-python` dependency is uncommented in `requirements.txt`.
+2. Add the environment variable `BACKEND=llama_cpp` under your Space's Settings page.
+3. Push to Hugging Face. The Space will compile `llama-cpp-python` from source on startup and pull model weights on the first query. Note: Compile arguments cannot be modified in this mode, which may lead to AVX-512 `SIGILL` crashes on certain VMs.
 
 ---
 
