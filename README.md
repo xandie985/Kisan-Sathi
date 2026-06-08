@@ -227,6 +227,10 @@ If you prefer a standard Gradio space:
 2. Add the environment variable `BACKEND=llama_cpp` under your Space's Settings page.
 3. Push to Hugging Face. The Space will compile `llama-cpp-python` from source on startup and pull model weights on the first query. Note: Compile arguments cannot be modified in this mode, which may lead to AVX-512 `SIGILL` crashes on certain VMs.
 
+#### 3. Hugging Face Space Constraints (CPU Throttling & Thread Count)
+* **Issue**: Running multithreaded inference (e.g., `n_threads=4`) on standard 2-vCPU free-tier Hugging Face Spaces can trigger memory/heap corruption (e.g., `malloc(): unsorted double linked list corrupted`) or crash the container during CPU context repacking.
+* **Resolution**: The application logic in `src/llm.py` dynamically checks if the app is running in a Hugging Face Space (via `SPACE_ID` environment variable) and limits `n_threads` to `1`. This bypasses resource contention and ensures stable execution at a slight latency cost. If hosting on a paid multi-core GPU/CPU instance, you can safely scale the threads back up.
+
 ---
 
 ---
