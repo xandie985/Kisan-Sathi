@@ -1,3 +1,4 @@
 Date,Item (सामग्री),Quantity (मात्रा),Price (मूल्य),Type (प्रकार),Timestamp
 today,wheat,40 kilo,1200,Sale (बिक्री),2026-06-07 22:16:15
 5 june 2026,pyaz,10 kilo,3000,Purchase (खरीद),2026-06-07 22:17:59
+today,chawal,50 kg,5000,Sale (बिक्री),2026-06-08 01:01:54
