@@ -245,6 +245,12 @@ async def post_ask(
     image_path = None
     audio_path = None
     
+    # Load profile details dynamically to customize prompt metadata
+    profile = load_user_profile() or {}
+    user_name = profile.get("name", "Ramesh Kumar")
+    user_state = profile.get("state", "Uttar Pradesh")
+    user_district = profile.get("district", "Kanpur Dehat")
+    
     temp_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "temp")
     os.makedirs(temp_dir, exist_ok=True)
     
@@ -282,7 +288,7 @@ async def post_ask(
         if grounding_text:
             source_cite = "Sources used: " + ", ".join(sources)
             system_prompt = (
-                f"You are Kisan-Sathi, a friendly agricultural expert helping Ramesh Kumar in Kanpur Dehat, UP.\n"
+                f"You are Kisan-Sathi, a friendly agricultural expert helping {user_name} in {user_district}, {user_state}.\n"
                 f"Talk in {lang}.\n"
                 f"Here is verified agricultural guide context regarding the question:\n{grounding_text}\n"
                 f"Provide a short, direct answer in a friendly, conversational tone. Ground your answer in this context. "
@@ -290,9 +296,9 @@ async def post_ask(
             )
         else:
             system_prompt = (
-                f"You are Kisan-Sathi, a friendly agricultural expert helping Ramesh Kumar in Kanpur Dehat, UP.\n"
+                f"You are Kisan-Sathi, a friendly agricultural expert helping {user_name} in {user_district}, {user_state}.\n"
                 f"Talk in {lang}.\n"
-                f"Advise them on {crop} crop management using best practices for Kanpur Dehat, Uttar Pradesh. "
+                f"Advise them on {crop} crop management using best practices for {user_district}, {user_state}. "
                 f"Suggest contacting a local agricultural officer for specific localized chemical treatments if unsure."
             )
 
