@@ -1,38 +1,142 @@
 [
     {
-        "name": "District Agriculture Officer (जिला कृषि अधिकारी)",
-        "role": "General Agriculture Support & Schemes",
-        "phone": "+91 7839882512",
-        "email": "dao-kanpurdehat@up.gov.in"
-    },
-    {
-        "name": "Deputy Agriculture Director (उप कृषि निदेशक)",
-        "role": "Administrative & High-level Approvals",
-        "phone": "+91 7839882510",
-        "email": "ddag-kanpurdehat@up.gov.in"
-    },
-    {
-        "name": "Krishi Vigyan Kendra (केवीके दिलीप नगर)",
-        "role": "Scientific Crop Research, Advisory & Training",
-        "phone": "+91 9935796178",
-        "email": "kvk.kanpurdehat@icar.gov.in"
-    },
-    {
-        "name": "Agricultural Defense Officer (कृषि रक्षा अधिकारी)",
-        "role": "Pest Outbreak & Pesticide Regulations",
-        "phone": "+91 7839882511",
-        "email": "ado-kanpurdehat@up.gov.in"
-    },
-    {
-        "name": "Kisan Call Center (किसान कॉल सेंटर)",
-        "role": "National Farmer Advisory Toll-Free Help",
+        "name": "Kisan Call Centre (KCC) / किसान कॉल सेंटर",
+        "role": "Primary Agriculture Helpline (मुख्य कृषि हेल्पलाइन) - 6:00 AM to 10:00 PM, 7 days/week",
         "phone": "18001801551",
-        "email": "kcc-dac@gov.in"
+        "email": "kcc-dac@gov.in",
+        "category": "National (राष्ट्रीय)"
     },
     {
-        "name": "Chief Development Officer (मुख्य विकास अधिकारी)",
-        "role": "District Development & Grievance Redressal",
+        "name": "National Suicide Prevention Helpline / राष्ट्रीय आत्महत्या रोकथाम हेल्पलाइन",
+        "role": "Mental health crisis, suicide prevention, emotional support - 24/7",
+        "phone": "18005990019",
+        "email": "N/A",
+        "category": "National (राष्ट्रीय)"
+    },
+    {
+        "name": "Aasra / आसरा हेल्पलाइन",
+        "role": "24/7 Mental Health Support & Crisis Counseling",
+        "phone": "02227546669",
+        "email": "N/A",
+        "category": "National (राष्ट्रीय)"
+    },
+    {
+        "name": "Agriculture Ministry Call Centre / कृषि मंत्रालय कॉल सेंटर",
+        "role": "Ministry of Agriculture Call Centre - 24/7",
+        "phone": "18001804200",
+        "email": "N/A",
+        "category": "National (राष्ट्रीय)"
+    },
+    {
+        "name": "Agriculture Ministry (Short Code) / कृषि मंत्रालय शॉर्ट कोड",
+        "role": "Ministry of Agriculture Short Code - 24/7",
+        "phone": "14488",
+        "email": "N/A",
+        "category": "National (राष्ट्रीय)"
+    },
+    {
+        "name": "Ananda.ai Helpline (Maharashtra) / आनंदा.आई हेल्पलाइन",
+        "role": "Mental health support and suicide prevention for farmers & caregivers (Free of cost)",
+        "phone": "75757277",
+        "email": "N/A",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Shivar Helpline (Maharashtra) / शिवार हेल्पलाइन",
+        "role": "Farmers' Mental Health & Emotional Support",
+        "phone": "8955771115",
+        "email": "N/A",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Andhra Pradesh Farmers Call Center / आंध्र प्रदेश किसान कॉल सेंटर",
+        "role": "ANGRAU farming guidance connected to villages",
+        "phone": "18004250430",
+        "email": "N/A",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Karnataka Borrowers' Helpline / कर्नाटक कर्जदार हेल्पलाइन",
+        "role": "Financial & psychological assistance for farmers & laborers in distress",
+        "phone": "08045888789",
+        "email": "N/A",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Uttar Pradesh Single-Call Helpline / उत्तर प्रदेश सिंगल-कॉल हेल्पलाइन",
+        "role": "Agriculture scheme details - 10:00 AM to 6:00 PM, Mon-Fri",
+        "phone": "05222317003",
+        "email": "N/A",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Tamil Nadu Dept of Agriculture / तमिलनाडु कृषि विभाग",
+        "role": "State agriculture marketing and marketing services helpline",
+        "phone": "04428583323",
+        "email": "N/A",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Uttarakhand Director Agriculture / उत्तराखंड कृषि निदेशक",
+        "role": "Directorate of Agriculture - Mr. Dinesh Kumar",
+        "phone": "9412413372",
+        "email": "dir.agri.uttarakhand@gmail.com",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Uttarakhand Finance Controller / उत्तराखंड वित्तीय नियंत्रक",
+        "role": "Directorate of Agriculture - Mr. Manish Kumar Upreti",
+        "phone": "9927690074",
+        "email": "fc-agri-uk@gov.in",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Uttarakhand Joint Director / उत्तराखंड संयुक्त निदेशक",
+        "role": "Kumaon Mandal, Haldwani - Mr. P K Singh",
+        "phone": "9412963713",
+        "email": "jda.haldwani@gmail.com",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "Uttarakhand CAO Haridwar / उत्तराखंड मुख्य कृषि अधिकारी",
+        "role": "Chief Agriculture Office, Haridwar - Mr. Gopal Singh Bhandari",
+        "phone": "9412922856",
+        "email": "caohdr@gmail.com",
+        "category": "State-Specific (राज्य-विशिष्ट)"
+    },
+    {
+        "name": "District Agriculture Officer / जिला कृषि अधिकारी",
+        "role": "General Agriculture Support & Schemes (Kanpur Dehat, UP)",
+        "phone": "+91 7839882512",
+        "email": "dao-kanpurdehat@up.gov.in",
+        "category": "Local (Kanpur Dehat) / स्थानीय संपर्क"
+    },
+    {
+        "name": "Deputy Agriculture Director / उप कृषि निदेशक",
+        "role": "Administrative & High-level Approvals (Kanpur Dehat, UP)",
+        "phone": "+91 7839882510",
+        "email": "ddag-kanpurdehat@up.gov.in",
+        "category": "Local (Kanpur Dehat) / स्थानीय संपर्क"
+    },
+    {
+        "name": "Krishi Vigyan Kendra (KVK) / केवीके दिलीप नगर",
+        "role": "Scientific Crop Research, Advisory & Training (Kanpur Dehat, UP)",
+        "phone": "+91 9935796178",
+        "email": "kvk.kanpurdehat@icar.gov.in",
+        "category": "Local (Kanpur Dehat) / स्थानीय संपर्क"
+    },
+    {
+        "name": "Agricultural Defense Officer / कृषि रक्षा अधिकारी",
+        "role": "Pest Outbreak & Pesticide Regulations (Kanpur Dehat, UP)",
+        "phone": "+91 7839882511",
+        "email": "ado-kanpurdehat@up.gov.in",
+        "category": "Local (Kanpur Dehat) / स्थानीय संपर्क"
+    },
+    {
+        "name": "Chief Development Officer / मुख्य विकास अधिकारी",
+        "role": "District Development & Grievance Redressal (Kanpur Dehat, UP)",
         "phone": "+91 9454465006",
-        "email": "cdo-kanpurdehat@up.gov.in"
+        "email": "cdo-kanpurdehat@up.gov.in",
+        "category": "Local (Kanpur Dehat) / स्थानीय संपर्क"
     }
 ]
