@@ -220,3 +220,4 @@ __marimo__/
 # Kisan-Sathi Edge Models & Gradio Caches
 model/
 .gradio/
+*.db

@@ -81,18 +81,12 @@ def parse_transaction(text, generate_fn):
             "type": "sale"
         }
 
+import src.db as db
+
 def add_entry(date, item, qty, price, trans_type):
-    """Append a transaction entry to the CSV file."""
-    init_ledger()
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
-    # Translate types for display readability
-    type_display = "Sale (बिक्री)" if trans_type == "sale" else "Purchase (खरीद)"
-    
+    """Append a transaction entry to the database."""
     try:
-        with open(LEDGER_FILE, "a", encoding="utf-8", newline="") as f:
-            writer = csv.writer(f)
-            writer.writerow([date, item, qty, price, type_display, timestamp])
+        db.add_ledger_entry(date, trans_type, item, qty, "", float(price))
         return True
     except Exception as e:
         print(f"[ledger.py] Error adding entry to ledger: {e}")
@@ -100,37 +94,32 @@ def add_entry(date, item, qty, price, trans_type):
 
 def get_ledger_data():
     """Read ledger and return (dataframe, summary_dict)"""
-    init_ledger()
     try:
-        df = pd.read_csv(LEDGER_FILE)
-        if df.empty:
-            return df, {"income": 0, "expense": 0, "balance": 0}
-            
-        # Compute summary metrics
-        income = 0
-        expense = 0
-        
-        for idx, row in df.iterrows():
-            try:
-                price = float(row["Price (मूल्य)"])
-                t_type = str(row["Type (प्रकार)"]).lower()
-                if "sale" in t_type or "बिक्री" in t_type:
-                    income += price
-                else:
-                    expense += price
-            except:
-                pass
-                
-        summary = {
-            "income": int(income),
-            "expense": int(expense),
-            "balance": int(income - expense)
-        }
-        
-        # Sort by timestamp descending to show newest first
-        if "Timestamp" in df.columns:
-            df = df.sort_values(by="Timestamp", ascending=False)
-            
+        entries, summary = db.get_ledger_entries()
+        # Create a dataframe from entries to keep compatibility
+        # Table columns: date, type, item, qty, unit, price, created_at
+        df_data = []
+        for r in entries:
+            # Map database keys to columns expected by previous app.py logic
+            # columns: ["Date", "Item (सामग्री)", "Quantity (मात्रा)", "Price (मूल्य)", "Type (प्रकार)", "Timestamp"]
+            # But wait! app.py line 255-260 does:
+            # date_val = r.get("Date", r.get("दिनांक", ""))
+            # item_val = r.get("Item (सामग्री)", r.get("Item", ""))
+            # qty_val = r.get("Quantity (मात्रा)", r.get("Quantity", ""))
+            # price_val = r.get("Price (मूल्य)", r.get("Price", 0))
+            # raw_type = str(r.get("Type (प्रकार)", r.get("Type", ""))).lower()
+            # If we return a pandas DataFrame with columns matching these keys, it will work.
+            # Let's map it:
+            df_data.append({
+                "Id": r["id"],
+                "Date": r["date"],
+                "Item": r["item"],
+                "Quantity": r["qty"],
+                "Price": r["price"],
+                "Type": r["type"],
+                "Timestamp": r["created_at"]
+            })
+        df = pd.DataFrame(df_data)
         return df, summary
     except Exception as e:
         print(f"[ledger.py] Error reading ledger: {e}")

@@ -13,17 +13,22 @@ def test_llm_mock():
     stream = llm.generate_mock("पीलापन रोग के बारे में बताएं")
     response = ""
     for chunk in stream:
-        response = chunk
+        response += chunk
     
     assert "पीलापन" in response or "Nitrogen" in response
     print("[PASS] Mock LLM backend passed!")
 
 def test_emergency_router():
     print("[TEST] Testing emergency safety keywords router...")
-    # Trigger query
+    # Trigger query (Hindi)
     is_emergency, warning = contacts.check_emergency_query("मुझे यूरिया कीटनाशक जहर चढ़ गया है")
     assert is_emergency is True
     assert "सुरक्षा चेतावनी" in warning or "SAFETY WARNING" in warning
+    
+    # Hinglish suicidal query
+    is_emergency, warning = contacts.check_emergency_query("mujhe suicidal feel ho raha h")
+    assert is_emergency is True
+    assert "1800-599-0019" in warning
     
     # Safe query
     is_emergency, warning = contacts.check_emergency_query("गेहूं में पानी कब डालना है")
@@ -45,13 +50,62 @@ def test_ledger_parser():
     assert parsed.get("type") == "sale"
     print("[PASS] Ledger transaction parser passed!")
 
+def test_onboarding():
+    print("[TEST] Testing profile onboarding...")
+    from app import save_user_profile, load_user_profile, PROFILE_PATH
+    
+    # Clean old profile
+    if os.path.exists(PROFILE_PATH):
+        os.remove(PROFILE_PATH)
+        
+    res = save_user_profile("Ramesh Dev", "Uttar Pradesh", "Kanpur Dehat")
+    assert res is True
+    
+    profile = load_user_profile()
+    assert profile is not None
+    assert profile["name"] == "Ramesh Dev"
+    assert profile["state"] == "Uttar Pradesh"
+    assert profile["district"] == "Kanpur Dehat"
+    
+    # Cleanup after test
+    if os.path.exists(PROFILE_PATH):
+        os.remove(PROFILE_PATH)
+    print("[PASS] Onboarding profile save/load passed!")
+
+def test_proactive_nudge():
+    print("[TEST] Testing proactive nudge seasonal calculations...")
+    from app import get_proactive_nudge
+    nudge_hi = get_proactive_nudge("Wheat", "hi")
+    assert nudge_hi is not None
+    assert "Wheat" in nudge_hi or "गेहूं" in nudge_hi
+    assert "💡" in nudge_hi
+    
+    nudge_en = get_proactive_nudge("Potato", "en")
+    assert nudge_en is not None
+    assert "Potato" in nudge_en or "आलू" in nudge_en
+    assert "💡" in nudge_en
+    print("[PASS] Proactive nudge calculations passed!")
+
+def test_contacts_categorized():
+    print("[TEST] Testing categorized contacts listing...")
+    contacts_list = contacts.load_contacts()
+    assert len(contacts_list) > 0
+    categories = {c.get("category") for c in contacts_list}
+    assert "National (राष्ट्रीय)" in categories
+    assert "Local (Kanpur Dehat) / स्थानीय संपर्क" in categories
+    print("[PASS] Categorized contacts database integrity passed!")
+
 if __name__ == "__main__":
     print("--- Running Kisan-Sathi Core Verification ---")
     try:
         test_llm_mock()
         test_emergency_router()
         test_ledger_parser()
+        test_onboarding()
+        test_proactive_nudge()
+        test_contacts_categorized()
         print("[SUCCESS] ALL TESTS PASSED SUCCESSFULLY!")
     except AssertionError as e:
         print(f"[FAIL] TEST FAILED: {e}")
         sys.exit(1)
+

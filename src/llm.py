@@ -2,6 +2,11 @@ import os
 import time
 import requests
 import json
+import base64
+import threading
+from PIL import Image
+
+_model_lock = threading.Lock()
 
 # Backend configuration via environment variable. Defaults to auto-detected or "mock"
 try:
@@ -39,7 +44,6 @@ def _download_gguf():
         return downloaded_path
     except Exception as e:
         print(f"[llm.py] Error downloading model from Hugging Face: {e}")
-        # Return none or fallback
         return None
 
 def init_llama_cpp():
@@ -60,10 +64,8 @@ def init_llama_cpp():
         return None
 
     print(f"[llm.py] Loading model into memory: {model_path}")
-    # On Hugging Face Spaces, default to 1 thread to prevent scheduling/repacking crashes.
     num_threads = 1 if os.environ.get("SPACE_ID") else 4
     try:
-        # Load model with reasonable context and threads. Disable speculative decoding/MTP.
         _llama_model = Llama(
             model_path=model_path,
             n_ctx=2048,
@@ -76,155 +78,427 @@ def init_llama_cpp():
         print(f"[llm.py] Error loading llama_cpp: {e}")
         return None
 
-def generate_mock(prompt, system=""):
-    """Simulate streaming for the mock backend."""
-    prompt_lower = prompt.lower()
-    
-    # Simple rule-based mock responses for testing Hindi and English crop/ledger flows
-    if "पीलापन" in prompt_lower or "yellow" in prompt_lower:
-        response = (
-            "गेहूं में पीलापन (Yellowing of wheat leaves) नाइट्रोजन की कमी या अधिक सिंचाई के कारण हो सकता है।\n\n"
-            "**सलाह:**\n"
-            "1. सिंचाई कम करें और मिट्टी में नमी की जांच करें।\n"
-            "2. यूरिया (Nitrogen fertilizer) का छिड़काव करें (लगभग 20-25 किलोग्राम प्रति एकड़)।\n"
-            "3. यदि समस्या बनी रहती है, तो 0.5% फेरस सल्फेट का छिड़काव करें।"
-        )
-    elif "झुलसा" in prompt_lower or "blight" in prompt_lower:
-        response = (
-            "आलू में झुलसा रोग (Blight disease) कवक (fungus) के कारण होता है। यह दो प्रकार का होता है: अगेती और पिछेती झुलसा।\n\n"
-            "**सलाह:**\n"
-            "1. मैन्कोजेब (Mancozeb) या कॉपर ऑक्सीक्लोराइड का 2 ग्राम प्रति लीटर पानी में मिलाकर छिड़काव करें।\n"
-            "2. संक्रमित पौधों की पत्तियों को खेत से निकाल दें ताकि यह अन्य पौधों में न फैले।\n"
-            "3. रात में अधिक नमी होने पर विशेष ध्यान रखें।"
-        )
-    elif "सिंचाई" in prompt_lower or "irrigate" in prompt_lower or "water" in prompt_lower:
-        response = (
-            "गेहूं में सिंचाई की मुख्य 6 अवस्थाएं होती हैं:\n"
-            "1. **ताज जड़ विकास (CRI)**: बुवाई के 21-25 दिन बाद (सबसे महत्वपूर्ण)।\n"
-            "2. **कल्ले फूटते समय (Tillering)**: बुवाई के 40-45 दिन बाद।\n"
-            "3. **गांठ बनते समय (Late Jointing)**: बुवाई के 60-65 दिन बाद।\n"
-            "4. **फूल आने पर (Flowering)**: बुवाई के 80-85 दिन बाद।\n"
-            "5. **दूधिया अवस्था (Milking)**: बुवाई के 100-105 दिन बाद।\n"
-            "6. **दाना पकते समय (Dough)**: बुवाई के 115-120 दिन बाद।"
-        )
-    elif "ledger" in prompt_lower or "बहीखाता" in prompt_lower or "बेचा" in prompt_lower or "खरीदा" in prompt_lower or "sold" in prompt_lower or "bought" in prompt_lower:
-        # Mock structured extraction JSON for the ledger
-        if "गेहूं" in prompt_lower or "wheat" in prompt_lower:
-            item = "Wheat (गेहूं)"
-            qty = "40 kg"
-            price = "1200"
-        elif "आलू" in prompt_lower or "potato" in prompt_lower:
-            item = "Potato (आलू)"
-            qty = "500 kg"
-            price = "6000"
-        else:
-            item = "Crop (फसल)"
-            qty = "100 kg"
-            price = "2000"
-            
-        data = {
-            "date": "Today",
-            "item": item,
-            "qty": qty,
-            "price": price,
-            "type": "sale" if ("बेचा" in prompt_lower or "sold" in prompt_lower) else "purchase"
-        }
-        response = f"JSON_OUTPUT: {json.dumps(data)}"
-    else:
-        response = (
-            "नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता हूँ।\n"
-            "आप मुझसे गेहूं या आलू की खेती के बारे में सवाल पूछ सकते हैं, या कोई बिक्री दर्ज करने के लिए कह सकते हैं।"
-        )
+def downscale_image(image_path, max_dim=512):
+    """
+    Downscales the image if any dimension exceeds max_dim to save compute.
+    Saves the downscaled image to a temporary file and returns its path.
+    """
+    if not image_path or not os.path.exists(image_path):
+        return image_path
         
-    # Yield word-by-word with delay to simulate streaming
-    accumulated = ""
-    for word in response.split(" "):
-        accumulated += word + " "
-        yield accumulated
-        time.sleep(0.04)
+    try:
+        img = Image.open(image_path)
+        width, height = img.size
+        if width > max_dim or height > max_dim:
+            if width > height:
+                new_width = max_dim
+                new_height = int(height * (max_dim / width))
+            else:
+                new_height = max_dim
+                new_width = int(width * (max_dim / height))
+            
+            img = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
+            dir_name = os.path.dirname(image_path)
+            base_name = "downscaled_" + os.path.basename(image_path)
+            temp_path = os.path.join(dir_name, base_name)
+            img.save(temp_path, quality=85)
+            print(f"[llm.py] Downscaled image from {width}x{height} to {new_width}x{new_height}")
+            return temp_path
+    except Exception as e:
+        print(f"[llm.py] Error downscaling image: {e}")
+    return image_path
 
-def generate_ollama(prompt, system=""):
-    """Query the local Ollama server running Gemma 4 E2B."""
-    url = "http://localhost:11434/api/generate"
-    headers = {"Content-Type": "application/json"}
-    
-    # We construct the prompt, embedding the system instruction if present
-    full_prompt = f"{system}\n\nUser: {prompt}\nAssistant:" if system else prompt
-    
-    payload = {
-        "model": "gemma4:e2b",
-        "prompt": full_prompt,
-        "stream": True,
-        "options": {
-            "think": False, # Enforce thinking off for speed
-            "temperature": 0.3,
-            "top_p": 0.9
-        }
-    }
+def encode_image_to_base64(image_path):
+    """Encodes image file to base64 string."""
+    try:
+        with open(image_path, "rb") as image_file:
+            return base64.b64encode(image_file.read()).decode('utf-8')
+    except Exception as e:
+        print(f"[llm.py] Error encoding image: {e}")
+        return None
+
+# --- Whisper.cpp ASR (Speech-to-Text) ---
+_whisper_model = None
+
+def _init_whisper():
+    """Lazy initialization of whisper.cpp model for offline ASR."""
+    global _whisper_model
+    if _whisper_model is not None:
+        return _whisper_model
     
     try:
-        response = requests.post(url, headers=headers, json=payload, stream=True, timeout=10)
-        if response.status_code != 200:
-            yield f"Error: Ollama returned status code {response.status_code}. Make sure Ollama is serving the model."
-            return
-            
-        accumulated = ""
-        for line in response.iter_lines():
-            if line:
-                chunk = json.loads(line.decode('utf-8'))
-                text = chunk.get("response", "")
-                accumulated += text
-                yield accumulated
-    except requests.exceptions.ConnectionError:
-        yield "Error: Could not connect to local Ollama on http://localhost:11434. Make sure 'ollama serve' is running in Termux/on your computer."
+        from pywhispercpp.model import Model as WhisperModel
+        # Use multilingual 'tiny' model (~75MB) for Hindi/English support.
+        # Auto-downloads GGML weights on first run, then fully offline.
+        print("[llm.py] Loading whisper.cpp 'tiny' model for ASR...")
+        _whisper_model = WhisperModel(
+            'tiny',
+            n_threads=2 if not os.environ.get("SPACE_ID") else 1
+        )
+        print("[llm.py] whisper.cpp ASR model loaded successfully!")
+        return _whisper_model
+    except ImportError:
+        print("[llm.py] pywhispercpp not installed. ASR will use mock fallback.")
+        return None
     except Exception as e:
-        yield f"Error calling Ollama backend: {e}"
+        print(f"[llm.py] Error loading whisper.cpp ASR model: {e}")
+        return None
 
-def generate_llama_cpp(prompt, system=""):
-    """Query the in-process llama-cpp-python model."""
-    model = init_llama_cpp()
-    if model is None:
-        # Fallback to mock if loading fails
-        print("[llm.py] Fallback to mock backend due to loading error.")
-        for chunk in generate_mock(prompt, system):
+def transcribe_audio(audio_path, prompt=""):
+    """
+    Transcribe audio file to text using whisper.cpp (offline, lightweight).
+    Falls back to mock transcription if whisper.cpp is unavailable.
+    """
+    if not audio_path or not os.path.exists(audio_path):
+        print("[llm.py] Audio file not found, using mock ASR.")
+        return _mock_transcribe_audio(prompt)
+    
+    whisper = _init_whisper()
+    if whisper is None:
+        print("[llm.py] whisper.cpp unavailable, using mock ASR fallback.")
+        return _mock_transcribe_audio(prompt)
+    
+    temp_wav_path = None
+    try:
+        # Transcode any audio format (MP3, FLAC, etc.) to 16kHz mono WAV using miniaudio
+        try:
+            import miniaudio
+            import wave
+            print(f"[llm.py] Decoding and resampling audio to 16kHz mono WAV using miniaudio...")
+            sound = miniaudio.decode_file(audio_path, nchannels=1, sample_rate=16000)
+            
+            # Save to temp WAV file
+            temp_wav_path = audio_path + ".temp_16k.wav"
+            with wave.open(temp_wav_path, "wb") as wav_file:
+                wav_file.setnchannels(1)
+                wav_file.setsampwidth(2)  # 16-bit PCM
+                wav_file.setframerate(16000)
+                wav_file.writeframes(sound.samples)
+            
+            audio_path = temp_wav_path
+            print(f"[llm.py] Resampled audio saved to: {audio_path}")
+        except ImportError:
+            print("[llm.py] miniaudio not installed. Passing audio file directly to whisper.cpp.")
+        except Exception as e:
+            print(f"[llm.py] miniaudio transcoding failed: {e}. Passing original file directly.")
+
+        print(f"[llm.py] Transcribing audio: {audio_path}")
+        segments = whisper.transcribe(audio_path)
+        transcription = " ".join([seg.text.strip() for seg in segments]).strip()
+        
+        # Cleanup temp WAV file if created
+        if temp_wav_path and os.path.exists(temp_wav_path):
+            try: os.remove(temp_wav_path)
+            except: pass
+            
+        if not transcription:
+            print("[llm.py] Whisper returned empty transcription, using mock fallback.")
+            return _mock_transcribe_audio(prompt)
+        
+        print(f"[llm.py] ASR Transcription: \"{transcription}\"")
+        return transcription
+    except Exception as e:
+        # Cleanup temp WAV file on exception
+        if temp_wav_path and os.path.exists(temp_wav_path):
+            try: os.remove(temp_wav_path)
+            except: pass
+        print(f"[llm.py] Error during whisper.cpp transcription: {e}")
+        return _mock_transcribe_audio(prompt)
+
+def _mock_transcribe_audio(prompt=""):
+    """Mock ASR fallback when whisper.cpp is not available."""
+    prompt_lower = str(prompt).lower() if prompt else ""
+    if "potato" in prompt_lower or "आलू" in prompt_lower:
+        return "आलू में झुलसा रोग (blight) से कैसे बचाएं?"
+    elif "wheat" in prompt_lower or "गेहूं" in prompt_lower:
+        return "गेहूं में पीलापन आ रहा है, क्या करूँ?"
+    else:
+        return "फसल की सिंचाई करने का सही समय और तरीका क्या है?"
+
+# Keep backward-compatible alias
+mock_transcribe_audio = _mock_transcribe_audio
+
+def generate_mock(prompt, system="", image_path=None, audio_path=None, history=None):
+    """Simulate streaming for the mock backend."""
+    import re
+    response = ""
+    
+    # 0. Check if this is a structured data extraction query (from ledger)
+    if "precise data extractor" in system.lower() or "json format" in system.lower():
+        date_val = "today"
+        date_match = re.search(r"(\d{1,2}\s+[a-zA-Z]+(?:\s+\d{4})?)", prompt, re.IGNORECASE)
+        if date_match:
+            date_val = date_match.group(1)
+        else:
+            if "कल" in prompt:
+                date_val = "yesterday"
+            elif "आज" in prompt:
+                date_val = "today"
+                
+        price_val = 0
+        numbers = re.findall(r"\b\d+\b", prompt)
+        price_match = re.search(r"(\d+)\s*(?:rupees|rs|me|में|रुपये|रूपए|रूपये|\s|$)", prompt, re.IGNORECASE)
+        if price_match:
+            price_val = int(price_match.group(1))
+        elif numbers:
+            valid_nums = [int(n) for n in numbers if not (2020 <= int(n) <= 2040)]
+            if valid_nums:
+                price_val = valid_nums[-1]
+                
+        qty_val = "1 unit"
+        qty_match = re.search(r"(\d+\s*(?:kilo|kg|kilo|किलो|किग्रा|bags|बोरी|बोरा|unit|लीटर|litre|l))", prompt, re.IGNORECASE)
+        if qty_match:
+            qty_val = qty_match.group(1)
+        elif numbers:
+            valid_nums = [int(n) for n in numbers if not (2020 <= int(n) <= 2040) and int(n) != price_val]
+            if valid_nums:
+                qty_val = f"{valid_nums[0]} unit"
+                
+        item_val = "Crop"
+        items_list = ["rice", "wheat", "potato", "urea", "fertilizer", "seed", "धान", "चावल", "गेहूं", "गेहूँ", "आलू", "यूरिया", "खाद", "बीज"]
+        for it in items_list:
+            if it in prompt.lower():
+                item_val = it
+                break
+        
+        type_val = "sale"
+        if any(w in prompt.lower() for w in ["bought", "purchased", "खरीदा", "kharida", "buy", "purchase"]):
+            type_val = "purchase"
+        elif any(w in prompt.lower() for w in ["sold", "becha", "बेचा", "sale", "sell"]):
+            type_val = "sale"
+            
+        data = {
+            "date": date_val,
+            "item": item_val,
+            "qty": qty_val,
+            "price": price_val,
+            "type": type_val
+        }
+        
+        yield json.dumps(data)
+        return
+
+    # 1. Handle Voice Audio ASR (whisper.cpp with mock fallback)
+    if audio_path:
+        transcription = transcribe_audio(audio_path, prompt)
+        response += f"[🎙️ **आवाज का अनुवाद (ASR):** \"{transcription}\"]\n\n"
+        prompt = transcription
+        
+    prompt_lower = prompt.lower()
+    
+    # 2. Handle Leaf Crop Image Mock Vision
+    if image_path:
+        response += (
+            "📸 **छवि विश्लेषण (Image Analysis):**\n"
+            "पत्ती की सतह पर भूरे-काले धब्बे और झुलसा हुआ भाग दिखाई दे रहा है। यह मुख्य रूप से **झुलसा रोग (Blight Disease)** का लक्षण प्रतीत होता है।\n\n"
+        )
+        if "potato" in prompt_lower or "आलू" in prompt_lower:
+            response += (
+                "**आलू पिछेती झुलसा रोग निवारण:**\n"
+                "1. मैन्कोजेब (Mancozeb) का 2 ग्राम/लीटर पानी में मिलाकर छिड़काव करें।\n"
+                "2. संक्रमित पौधों की पत्तियों को खेत से निकाल दें ताकि यह अन्य पौधों में न फैले।"
+            )
+        else:
+            response += (
+                "**गेहूं पीला रतुआ या धब्बा रोग निवारण:**\n"
+                "1. प्रोपिकोनाजोल २५ ईसी का १ मिली प्रति लीटर पानी में छिड़काव करें।\n"
+                "2. खेत में जल जमाव न होने दें और अतिरिक्त यूरिया के प्रयोग से बचें।"
+            )
+    else:
+        # Standard text-based rule responses
+        if "पीलापन" in prompt_lower or "yellow" in prompt_lower:
+            response += (
+                "गेहूं में पीलापन (Yellowing of wheat leaves) नाइट्रोजन की कमी या अधिक सिंचाई के कारण हो सकता है।\n\n"
+                "**सलाह:**\n"
+                "1. सिंचाई कम करें और मिट्टी में नमी की जांच करें।\n"
+                "2. यूरिया (Nitrogen fertilizer) का छिड़काव करें (लगभग 20-25 किलोग्राम प्रति एकड़)।\n"
+                "3. यदि समस्या बनी रहती है, तो 0.5% फेरस सल्फेट का छिड़काव करें।"
+            )
+        elif "झुलसा" in prompt_lower or "blight" in prompt_lower:
+            response += (
+                "आलू में झुलसा रोग (Blight disease) कवक (fungus) के कारण होता है। यह दो प्रकार का होता है: अगेती और पिछेती झुलसा।\n\n"
+                "**सलाह:**\n"
+                "1. मैन्коजेब (Mancozeb) या कॉपर ऑक्सीक्लोराइड का 2 ग्राम प्रति लीटर पानी में मिलाकर छिड़काव करें।\n"
+                "2. संक्रमित पौधों की पत्तियों को खेत से निकाल दें ताकि यह अन्य पौधों में न फैले।\n"
+                "3. रात में अधिक नमी होने पर विशेष ध्यान रखें।"
+            )
+        elif "सिंचाई" in prompt_lower or "irrigate" in prompt_lower or "water" in prompt_lower:
+            response += (
+                "गेहूं में सिंचाई की मुख्य 6 अवस्थाएं होती हैं:\n"
+                "1. **ताज जड़ विकास (CRI)**: बुवाई के 21-25 दिन बाद (सबसे महत्वपूर्ण)।\n"
+                "2. **कल्ले फूटते समय (Tillering)**: बुवाई के 40-45 दिन बाद।\n"
+                "3. **गांठ बनते समय (Late Jointing)**: बुवाई के 60-65 दिन बाद।\n"
+                "4. **फूल आने पर (Flowering)**: बुवाई के 80-85 दिन बाद।\n"
+                "5. **दूधिया अवस्था (Milking)**: बुवाई के 100-105 दिन बाद।\n"
+                "6. **दाना पकते समय (Dough)**: बुवाई के 115-120 दिन बाद।"
+            )
+        elif "ledger" in prompt_lower or "बहीखाता" in prompt_lower or "बेचा" in prompt_lower or "खरीदा" in prompt_lower or "sold" in prompt_lower or "bought" in prompt_lower:
+            if "गेहूं" in prompt_lower or "wheat" in prompt_lower:
+                item = "Wheat (गेहूं)"
+                qty = "40 kg"
+                price = "1200"
+            elif "आलू" in prompt_lower or "potato" in prompt_lower:
+                item = "Potato (आलू)"
+                qty = "500 kg"
+                price = "6000"
+            else:
+                item = "Crop (फसल)"
+                qty = "100 kg"
+                price = "2000"
+                
+            data = {
+                "date": "Today",
+                "item": item,
+                "qty": qty,
+                "price": price,
+                "type": "sale" if ("बेचा" in prompt_lower or "sold" in prompt_lower) else "purchase"
+            }
+            response = f"JSON_OUTPUT: {json.dumps(data)}"
+        elif "what were my last messages" in prompt_lower or "last message" in prompt_lower or "pichle message" in prompt_lower or "pichle sandesh" in prompt_lower:
+            if history:
+                user_msgs = [msg["content"] for msg in history if msg.get("role") == "user"]
+                if user_msgs:
+                    response += "Your last messages were:\n" + "\n".join(f"- {m}" for m in user_msgs)
+                else:
+                    response += "I don't see any previous messages in our history."
+            else:
+                response += "I don't have access to your chat history right now."
+        else:
+            response += (
+                "नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता हूँ।\n"
+                "आप मुझसे गेहूं या आलू की खेती के बारे में सवाल पूछ सकते हैं, या कोई बिक्री दर्ज करने के लिए कह सकते हैं।"
+            )
+        
+    for word in response.split(" "):
+        yield word + " "
+        time.sleep(0.04)
+
+def generate_llama_cpp(prompt, system="", image_path=None, audio_path=None, history=None):
+    """Query the in-process llama-cpp-python model with a timeout fallback to mock."""
+    # 1. Fallback if llama_cpp is disabled (too slow or failed)
+    if getattr(generate_llama_cpp, "disabled", False):
+        print("[llm.py] llama_cpp is disabled (too slow or failed). Using mock backend.")
+        for chunk in generate_mock(prompt, system, image_path, audio_path, history):
             yield chunk
         return
 
-    # Gemma 4 Chat template style
-    formatted_prompt = f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
-    
-    try:
-        response = model(
-            formatted_prompt,
-            max_tokens=512,
-            temperature=0.3,
-            top_p=0.9,
-            stream=True
-        )
-        
-        accumulated = ""
-        for chunk in response:
-            text = chunk['choices'][0]['text']
-            accumulated += text
-            yield accumulated
-    except Exception as e:
-        yield f"Error running in-process llama.cpp: {e}"
+    # Acquire lock to prevent concurrent context corruption in llama.cpp
+    acquired = _model_lock.acquire(blocking=True)
+    if not acquired:
+        print("[llm.py] Could not acquire model lock. Falling back to mock.")
+        for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+            yield chunk
+        return
 
-def generate(prompt, system="", stream=True):
-    """Entry point for LLM text generation."""
+    try:
+        start_time = time.time()
+        
+        # Let's time how long it takes to get the model or if it hangs
+        model = None
+        try:
+            model = init_llama_cpp()
+        except Exception as e:
+            print(f"[llm.py] Exception during init_llama_cpp: {e}")
+            
+        if model is None:
+            print("[llm.py] Fallback to mock backend.")
+            for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+                yield chunk
+            return
+
+        # Check if initialization took too long (exceeds 35s limit, indicating slow CPU)
+        init_duration = time.time() - start_time
+        if init_duration > 35.0:
+            print(f"[llm.py] Warning: Model loading took {init_duration:.2f}s (exceeded 35s limit). Disabling llama_cpp and falling back to mock backend.")
+            generate_llama_cpp.disabled = True
+            for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+                yield chunk
+            return
+
+        # Prepend voice transcription if audio is supplied
+        voice_prefix = ""
+        if audio_path:
+            transcription = transcribe_audio(audio_path, prompt)
+            voice_prefix = f"[🎙️ **आवाज का अनुवाद (ASR):** \"{transcription}\"]\n\n"
+            prompt = f"The user asked by voice: '{transcription}'. Response to this query."
+
+        if image_path:
+            # Note: Llama GGUF text-only files do not support direct image projection without mmproj.
+            # We append a placeholder in the text so the LLM knows an image was submitted.
+            prompt = f"[📸 छवि अपलोड की गई है / Image uploaded] {prompt}"
+
+        formatted_prompt = f"<|im_start|>system\n{system}<|im_end|>\n"
+        if history:
+            for msg in history:
+                role = msg.get("role", "user")
+                content = msg.get("content", "")
+                formatted_prompt += f"<|im_start|>{role}\n{content}<|im_end|>\n"
+        formatted_prompt += f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
+        
+        print(f"\n--- [llama.cpp INPUT PROMPT] ---\n{formatted_prompt}\n--------------------------------")
+        print("--- [llama.cpp STREAMING RESPONSE] ---")
+        try:
+            response = model(
+                formatted_prompt,
+                max_tokens=512,
+                temperature=0.3,
+                top_p=0.9,
+                stream=True
+            )
+            
+            # Measure prompt prefill / first token time.
+            # If it takes more than 30 seconds, fall back to mock.
+            first_token_timeout = 30.0
+            response_iter = iter(response)
+            
+            first_chunk_start = time.time()
+            try:
+                first_chunk = next(response_iter)
+            except StopIteration:
+                first_chunk = None
+                
+            prefill_duration = time.time() - first_chunk_start
+            if prefill_duration > first_token_timeout:
+                print(f"[llm.py] Prompt evaluation took {prefill_duration:.2f}s (exceeded {first_token_timeout}s limit). Disabling llama_cpp and falling back to mock.")
+                generate_llama_cpp.disabled = True
+                for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+                    yield chunk
+                return
+
+            if voice_prefix:
+                yield voice_prefix
+                
+            if first_chunk:
+                text = first_chunk['choices'][0]['text']
+                cleaned = text.replace("<|im_end|>", "")
+                print(cleaned, end="", flush=True)
+                yield cleaned
+
+            for chunk in response_iter:
+                text = chunk['choices'][0]['text']
+                cleaned = text.replace("<|im_end|>", "")
+                print(cleaned, end="", flush=True)
+                yield cleaned
+            print("\n--------------------------------------")
+        except Exception as e:
+            print(f"[llm.py] Error running llama.cpp: {e}. Falling back to mock.")
+            for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+                yield chunk
+    finally:
+        _model_lock.release()
+
+def generate(prompt, system="", image_path=None, audio_path=None, history=None, stream=True):
+    """Entry point for LLM generation supporting text, image, and voice inputs."""
     print(f"[llm.py] Using backend: {BACKEND}")
-    if BACKEND == "ollama":
-        generator = generate_ollama(prompt, system)
-    elif BACKEND == "llama_cpp":
-        generator = generate_llama_cpp(prompt, system)
+    if BACKEND == "llama_cpp":
+        generator = generate_llama_cpp(prompt, system, image_path, audio_path, history)
     else: # mock
-        generator = generate_mock(prompt, system)
+        generator = generate_mock(prompt, system, image_path, audio_path, history)
         
     if stream:
         return generator
     else:
-        # Consume generator for non-streaming output
         res = ""
         for chunk in generator:
-            res = chunk
+            res += chunk
         return res

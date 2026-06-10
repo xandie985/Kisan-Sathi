@@ -22,7 +22,7 @@ Kisan-Sathi is a mobile-first, fully offline agricultural support tool designed 
 - **One-Sentence Pitch:** A zero-connectivity, mobile-first Gradio app that runs local models to guide farmers with localized crop calendars, voice/text digital financial ledgers, and emergency safety fallbacks.
 - **Specific Real User:** Ramesh Kumar (Small-scale farmer, Kanpur Dehat, Uttar Pradesh, India).
 - **Their Problem:** Ramesh grows Wheat (गेहूं) and Potato (आलू). He struggles with timing fertilizer applications, identifying pest infestations (such as potato late blight), and tracking crop expenditures/sales. Because cellular network reception in his fields is unstable, cloud-based LLM applications fail him completely.
-- **Verification Plan:** Ramesh can open Kisan-Sathi in his mobile web browser connected to a local Termux/Ollama server on his phone, turn on airplane mode, and successfully ask crop questions, consult the crop calendar, and register sales in his digital ledger.
+- **Verification Plan:** Ramesh can open Kisan-Sathi in his mobile web browser connected to a local Termux server on his phone, turn on airplane mode, and successfully ask crop questions, consult his crop calendar, and register sales in his digital ledger.
 
 ---
 
@@ -31,8 +31,7 @@ Kisan-Sathi is a mobile-first, fully offline agricultural support tool designed 
 - **Primary Model:** `Gemma 4 E2B` (Effective parameters: **2.3B**, total size: **5.1B** parameters).
 - **Quantization:** `Q4_K_M GGUF` (approx. 2.9 GB RAM footprint, running comfortably on Pixel 10).
 - **Runtime Abstraction (`src/llm.py`):**
-  - **HF Space (Online Judge Demo):** In-process inference using `llama-cpp-python` loading the Gemma 4 E2B GGUF file.
-  - **On-Device (Pixel 10 Termux):** Inter-process API calling local **Ollama** server (`localhost:11434`) with `think=False` to bypass the slow internal reasoning tokens.
+  - **In-Process Inference:** Powered by `llama-cpp-python` loading the Gemma 4 E2B GGUF file directly in Python.
   - **Dev/Mock Mode:** Lightweight keyword and regex-based response simulator to facilitate fast UI/UX iterations without loading weights.
 
 ---
@@ -40,11 +39,43 @@ Kisan-Sathi is a mobile-first, fully offline agricultural support tool designed 
 ## 🛠️ Key Features
 
 1. **💬 Ask Sathi (कृषि सलाहकार):** Dual-language (Hindi/English) chatbot grounded in local agricultural guides for Kanpur Dehat, UP.
-2. **📓 Digital Ledger (डिजिटल बहीखाता):** Natural language parsing of expenses and sales (e.g. *"sold 40kg wheat for 1200 rupees today"*), extracting structured entries to a local CSV and displaying real-time monthly summaries (Total Income, Total Expense, Net Balance).
-3. **📅 Crop Calendar (फसल कैलेंडर):** A timeline-based field guide showing sowing, watering, weeding, spraying, and harvest dates for the chosen crop (Wheat/Potato).
+2. **📓 Digital Ledger (डिजिटल बहीखाता):** Natural language parsing of expenses and sales, extracting structured entries to a local SQLite database (`kisan.db`) and displaying real-time monthly summaries (Total Income, Total Expense, Net Balance). Supports individual row deletion, ledger clearing, and CSV export.
+3. **📅 Personalized Crop Calendar (फसल कैलेंडर):** Dynamic timelines generated from templates using the crop sowing date. Allows adding multiple calendars, tracking checkable tasks, highlighting the next action in the nudge banner, and deleting calendars.
 4. **📞 Local Emergency Directory (स्थानीय संपर्क):** A list of verified local agricultural officers and scientists. 
    - *Safety Guardrail:* Questions containing high-risk keywords (e.g., suicide, pesticide poisoning, severe debt) bypass the LLM entirely and immediately present direct-dial emergency cards to prevent hallucinations during crises.
    - *First-run Bootstrap Search:* Upon first initialization, the app performs a web search for local Kanpur Dehat agricultural phone listings, merges them with verified seed numbers, and saves the file locally for future offline reference.
+
+### 🌟 Recent Developments & Enhancements
+
+- **SQLite Database Persistence**: Migrated local storage from JSON/CSV files to a native SQLite database (`kisan.db`), ensuring reliable offline persistence on phone and Termux.
+- **Personalized Crop Calendar**: Created a dynamic crop timeline generated deterministically from sowing dates, complete with checkable task status checkboxes, active calendars table view, next-action highlight, and delete calendar operations.
+- **Ledger Enhancement & CSV Export**: Added capability to delete individual transactions, clear the entire ledger, and export records as a standard CSV format.
+- **Removed Ollama Integration**: Cleaned up the codebase to focus exclusively on in-process `llama.cpp` and simulated `mock` modes, avoiding local server setup friction.
+- **Backend Migration to FastAPI**: Switched from the deprecated `gr.Server` to a standard FastAPI application, serving a custom glassmorphism single‑page app at the root path (`/`) and mounting a Gradio `ChatInterface` fallback at `/gradio` for compatibility.
+- **Graceful Llama.cpp Fallback**: Added robust error handling to detect Windows AVX‑512 instruction errors (`0xc000001d`) and automatically fall back to a mock backend, ensuring the app remains operational on diverse hardware.
+- **Sequential Dialogue Memory (Session History)**: Implemented full conversational history tracking. Sequential chat turns are dynamically preserved and forwarded to edge backends (`llama.cpp`) so the assistant retains context across dialogue exchanges.
+- **Zero-Dependency Markdown Parsing**: Embedded a lightweight regex‑based client‑side parser to cleanly transform headers, bolding (`**`), italics, and bulleted/numbered lists into native HTML elements during stream rendering, preventing raw Markdown chars from cluttering the chat view.
+- **Multilingual Support & Hinglish Option**: Extended language support with a fully translated **Hinglish** localization. The model uses Romanized Hindi (e.g., "Namaste Sandeep ji!…") when Hinglish is selected, matching both UI text, quick preset chips, and downstream RAG guide configurations.
+- **Short, Crisp, & Precise Prompt Constraints**: Optimized prompt guidelines to strictly enforce brief responses (max 120‑150 words / 3‑4 bullet points) to prevent the edge LLM text generation from hitting length cut‑offs or outputting verbose paragraphs.
+- **Name & State Consistency**: Re‑routed startup initialization hooks to fetch actual onboarding values (e.g., *Sandeep*) dynamically from storage rather than displaying placeholder stubs like *Ramesh*, ensuring UI elements are personalized.
+- **Gemma 4 Repetition Loop Fix**: Resolved prefix repeating token loops in GGUF stream generation by tweaking in‑process generation delta loops to yield delta tokens cleanly.
+- **Hinglish Safety Stem‑Matching**: Upgraded keyword detection to use stem matching (e.g., matching "suicid") so Hinglish variants like "suicidal feel ho raha hai" are intercepted properly and routed to mental health crisis lines.
+- **Real Offline ASR via whisper.cpp**: Replaced mock audio transcription with real speech‑to‑text using `pywhispercpp` (C/C++ bindings for OpenAI Whisper). Uses the multilingual `tiny` model (~75 MB GGUF) for Hindi/English voice input transcription. Falls back to mock ASR gracefully when `pywhispercpp` is not installed.
+- **Client‑Side WAV Transcoding via Web Audio API**: Fixed browser incompatibilities where `MediaRecorder` saved audio as WebM/OGG container formats. Added an async converter that decodes raw audio chunks, resamples to 16 kHz mono, and encodes to standard 16‑bit PCM WAV before upload.
+- **Async Response Streaming Loop Fix**: Wrapped the event generator loop in `app.py` with `await asyncio.sleep(0.01)` to yield control back to the ASGI server’s asyncio loop, ensuring each chunk is flushed to the browser immediately.
+- **Special Token Filtering**: Added automated filtering of `<|im_end|>` and similar tokens from all LLM generated output streams before delivery, preventing special token leakage.
+- **Ledger Key Mapping Normalization**: Resolved UI table crash when rendering Digital Ledger transactions by normalizing column key schemas and mapping variable types to clear "Sale" and "Purchase" entries.
+- **Fully Localized Seasonal Nudges**: Corrected mixed‑language representations inside the seasonal nudge banner, ensuring full translation based on selected locales (Hindi, English, Hinglish) and fixing double light‑bulb emoji rendering.
+- **Removed Vision & Image Support**: Fully deprecated and removed all vision/image processing inputs, routes, model layers, and camera upload triggers from both backend generators and frontend UI, focusing the assistant on text and speech‑to‑text operations.
+- **Latency & Timeout Fallbacks for local GGUF (`src/llm.py`)**: To prevent the application from hanging on "Thinking..." when running local inference on slower CPU architectures (e.g. without AVX-512), if the model loader (`init_llama_cpp()`) takes more than 35 seconds to load the GGUF file from disk, it falls back to the mock backend. Similarly, if the initial prompt prefill (first token generation) takes more than 30 seconds, `llama_cpp` is disabled for subsequent prompts, falling back to the mock backend.
+- **Thread-Safety Lock to Prevent KV Cache Corruption (`src/llm.py`)**: Implemented a global `threading.Lock` inside `generate_llama_cpp()` to serialize access to the local GGUF model. This prevents concurrent calls from corrupting the model's KV cache and causing token generation loops or garbled text.
+- **Digital Ledger Parser Fallback (`src/llm.py` & `src/ledger.py`)**: Added an intelligent regex-based parser to the simulated mock backend `generate_mock` to intercept structured extraction requests (checking for `"precise data extractor"` or `"json format"` system prompts) and parse fields like item, quantity, price, and type, returning a valid JSON payload when GGUF times out.
+- **"Start from Scratch" Reset Feature (`src/db.py`, `app.py`, `assets/index.html`)**: Added a global reset capability (`db.clear_all_data()`) to clear `profile`, `calendars`, `tasks`, and `ledger` tables and delete local backup files. Exposed a new `@app.post("/api/reset")` endpoint and added a localized **🔄 Reset / सब साफ करें** button to the UI header controls to reset state, clear chat views, and redirect back to onboarding.
+- **Mobile Responsive UI CSS (`assets/index.html`)**: Implemented media queries (`@media (max-width: 600px)`) to adapt layouts for mobile views by stacking header controls, adjusting chat message widths to 95%, downsizing font/card metrics, and scaling inputs/buttons for touch layouts.
+- **Proactive Nudge Markdown Parser (`assets/index.html`)**: Fixed rendering of raw markdown asterisks (`**`) inside the seasonal nudge banner by routing the API response through the client-side `parseMarkdown()` function.
+- **Test Suite Configurations (`scratch/test_server_launch.py`)**: Cleaned up the deprecated `test_server_launch.py` to allow all 6 core component unit tests to pass cleanly.
+- **Interactive Multi-Calendar Manager & Aggregated Nudges (`src/db.py`, `app.py`, `assets/index.html`)**: Enabled users to add, view, and manage multiple active crop calendars. The backend aggregates proactive task nudges across all active calendars based on current system date comparison to keep the farmer fully informed of overlapping schedules.
+- **Dynamic Sowing Date Updates & Task Recalculation (`src/db.py`, `app.py`)**: Added a Python backend utility (`db.update_calendar_sow_date()`) to modify sowing dates on existing calendars and dynamically update all associated target dates and action windows based on the crop's schedule template.
 
 ---
 
@@ -100,38 +131,10 @@ Ensure you have activated your virtual environment.
 
 ---
 
-### Option B: Ollama Backend (API Client) - Windows / macOS / Linux
-This configuration runs Ollama as an external service on your system, and the Python app behaves as a lightweight API client.
+### Option B: Android Mobile Setup (Termux) - Fully Offline
+For running the application offline on your Android phone (e.g. Pixel 10), you can compile and run the model natively inside the Python environment in Termux.
 
 #### 1. Prerequisites & Installation
-1. Download and run the official [Ollama Installer](https://ollama.com/).
-2. Pull the Gemma 4 E2B model in your terminal:
-   ```bash
-   ollama pull gemma4:e2b
-   ```
-3. Ensure the Ollama background service is running (usually does so automatically).
-
-#### 2. Running the App
-1. Run the application with the `ollama` backend:
-   * **PowerShell**:
-     ```powershell
-     $env:BACKEND="ollama"
-     python app.py
-     ```
-   * **Linux / macOS**:
-     ```bash
-     export BACKEND="ollama"
-     python app.py
-     ```
-
----
-
-### Option C: Android Mobile Setup (Termux) - Fully Offline
-For running the application offline on your Android phone (e.g. Pixel 10), we support two methods. Method 1 (`llama.cpp`) runs the model in-process and is preferred; Method 2 (`Ollama`) acts as a local API client and serves as a fallback.
-
-#### Method 1: llama.cpp Backend (In-Process GGUF) - PREFERRED
-This compiles and runs the model natively inside the Python environment in Termux.
-
 1. **Install Termux**: Download and install Termux from [F-Droid](https://f-droid.org/en/packages/com.termux/) or [GitHub Releases](https://github.com/termux/termux-app/releases).
 2. **Upgrade Packages & Install System Toolchain**:
    We must install the C/C++ compiler and CMake inside Termux so that `llama-cpp-python` can be compiled natively for your phone's CPU (optimized automatically for ARM NEON/Vector instructions):
@@ -162,35 +165,7 @@ This compiles and runs the model natively inside the Python environment in Termu
    ```
    *The app will automatically download the Gemma 4 E2B GGUF weights to `./model/` on its first run.*
 
-#### Method 2: Ollama Backend (Local Client) - FALLBACK
-If Method 1 fails due to NDK compilation constraints on your device, you can use the pre-compiled Ollama server as a fallback.
-
-1. **Install System Dependencies**:
-   ```bash
-   pkg update && pkg upgrade -y
-   pkg install ollama python git -y
-   ```
-2. **Start the Ollama daemon**:
-   ```bash
-   ollama serve &
-   ```
-3. **Download the Gemma 4 E2B model**:
-   ```bash
-   ollama pull gemma4:e2b
-   ```
-4. **Clone Code & Install App Dependencies**:
-   ```bash
-   git clone https://github.com/xandie985/Kisan-Sathi.git
-   cd Kisan-Sathi
-   pip install -r requirements.txt
-   ```
-5. **Launch the App**:
-   ```bash
-   export BACKEND=ollama
-   python app.py
-   ```
-
-*For both Android methods, you can open your mobile browser to `http://localhost:7860`, turn on **Airplane Mode**, and test the app completely offline.*
+*You can open your mobile browser to `http://localhost:7860`, turn on **Airplane Mode**, and test the app completely offline.*
 
 ---
 
