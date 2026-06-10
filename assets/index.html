@@ -672,6 +672,144 @@
                 font-size: 1.3rem;
             }
         }
+
+        /* Active Calendars styling */
+        .calendar-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .calendar-card:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.02);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 12px;
+        }
+
+        .calendar-info h4 {
+            color: var(--accent-secondary);
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .calendar-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .calendar-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .calendar-actions input[type="date"] {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .calendar-btn {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent-primary);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .calendar-btn:hover {
+            background: rgba(16, 185, 129, 0.3);
+        }
+
+        .calendar-btn.delete {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: var(--danger-red);
+        }
+
+        .calendar-btn.delete:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        /* Collapsible Tasks List in Calendar Card */
+        .calendar-tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .task-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            padding: 10px 14px;
+            border-left: 3px solid var(--accent-primary);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .task-row.done {
+            border-left-color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .task-checkbox {
+            margin-top: 4px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--accent-primary);
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .task-row.done .task-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .task-date {
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            margin-bottom: 4px;
+        }
+
+        .task-intervention {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
     </style>
 </head>
 
@@ -877,8 +1015,46 @@
 
         <!-- Tab 3: Crop Calendar -->
         <div id="content-calendar" class="tab-content">
-            <h3 id="lblCalendarTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 12px;">फसल
-                कैलेंडर और मार्गदर्शिका</h3>
+            <h3 id="lblActiveCalendarsTitle" style="font-size: 1.15rem; color: var(--accent-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                📅 सक्रिय फसल कैलेंडर (Active Crop Calendars)
+            </h3>
+            <div id="activeCalendarsList" style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px;">
+                <!-- Dynamically loaded calendars -->
+            </div>
+
+            <h3 id="lblAddCalendarTitle" style="font-size: 1.15rem; color: var(--accent-primary); margin-bottom: 12px; margin-top: 20px;">
+                ➕ नया फसल कैलेंडर जोड़ें (Add New Crop Calendar)
+            </h3>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; margin-bottom: 30px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label id="lblAddCalCrop">फसल (Crop)</label>
+                        <select id="addCalCrop">
+                            <option value="Wheat">Wheat (गेहूं)</option>
+                            <option value="Potato">Potato (आलू)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblAddCalVariety">किस्म (Variety)</label>
+                        <input type="text" id="addCalVariety" placeholder="उदा. HD-2967, Kundan">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label id="lblAddCalSowDate">बुवाई की तारीख (Sowing Date)</label>
+                        <input type="date" id="addCalSowDate">
+                    </div>
+                    <div class="form-group">
+                        <label id="lblAddCalLocation">स्थान / खेत (Location)</label>
+                        <input type="text" id="addCalLocation" placeholder="उदा. मुख्य खेत, खेत 1">
+                    </div>
+                </div>
+                <button onclick="addNewCalendar()" class="send-btn" style="width: 100%; margin-top: 10px;" id="btnAddCalendar">कैलेंडर बनाएं (Create Calendar)</button>
+            </div>
+
+            <h3 id="lblCalendarTitle" style="font-size: 1.15rem; color: var(--accent-primary); margin-bottom: 12px;">
+                📖 फसल मार्गदर्शिका संदर्भ (Reference Guides)
+            </h3>
             <div class="table-wrap">
                 <table id="calendarTable">
                     <thead>
@@ -1581,7 +1757,92 @@
 
         // Calendar functions
         async function loadCropCalendar() {
+            // Initialize date field if empty
+            if (!document.getElementById('addCalSowDate').value) {
+                document.getElementById('addCalSowDate').value = new Date().toISOString().substring(0, 10);
+            }
+
             try {
+                // 1. Fetch active calendars from DB
+                const activeRes = await fetch('/api/calendars');
+                const calendars = await activeRes.json();
+
+                const listDiv = document.getElementById('activeCalendarsList');
+                listDiv.innerHTML = "";
+
+                if (calendars.length === 0) {
+                    listDiv.innerHTML = `
+                        <div style="background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--card-border); border-radius: 12px; padding: 20px; text-align: center; color: var(--text-muted); font-size: 0.95rem;">
+                            ${currentLang === 'hi' ? 'कोई सक्रिय फसल कैलेंडर नहीं है। नया कैलेंडर जोड़ने के लिए नीचे दिए गए फॉर्म का उपयोग करें।' : 
+                              (currentLang === 'hinglish' ? 'Koi active crop calendar nahi hai. Naya calendar add karne ke liye neeche diye gaye form ka use karein.' : 
+                               'No active crop calendars. Use the form below to create one.')}
+                        </div>
+                    `;
+                } else {
+                    calendars.forEach(cal => {
+                        const card = document.createElement('div');
+                        card.className = "calendar-card";
+
+                        // Get localized crop display name
+                        let cropDisp = cal.crop;
+                        if (cal.crop.toLowerCase() === "wheat") {
+                            cropDisp = currentLang === 'hi' ? 'गेहूं (Wheat)' : (currentLang === 'hinglish' ? 'Gehun (Wheat)' : 'Wheat');
+                        } else if (cal.crop.toLowerCase() === "potato") {
+                            cropDisp = currentLang === 'hi' ? 'आलू (Potato)' : (currentLang === 'hinglish' ? 'Aloo (Potato)' : 'Potato');
+                        }
+
+                        // Format sowing date
+                        const sowDate = cal.sow_date;
+                        const varietyStr = cal.variety ? ` - ${cal.variety}` : "";
+                        const locationStr = cal.location ? ` | 📍 ${cal.location}` : "";
+
+                        // Actions
+                        const updateBtnText = currentLang === 'hi' ? 'तारीख बदलें' : (currentLang === 'hinglish' ? 'Date Badlein' : 'Update Date');
+                        const deleteBtnText = currentLang === 'hi' ? 'हटाएं' : (currentLang === 'hinglish' ? 'Hataein' : 'Delete');
+
+                        let tasksHtml = "";
+                        cal.tasks.forEach(t => {
+                            const isDone = t.status === "done";
+                            const actionText = t.action[currentLang] || t.action["en"] || t.action;
+                            const interventionText = t.intervention[currentLang] || t.intervention["en"] || t.intervention;
+
+                            // Format target date display
+                            const tDate = new Date(t.target_date);
+                            const tDateStr = tDate.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+
+                            tasksHtml += `
+                                <div class="task-row ${isDone ? 'done' : ''}" id="task-row-${t.id}">
+                                    <input type="checkbox" class="task-checkbox" ${isDone ? 'checked' : ''} onchange="toggleTaskStatus(${t.id}, this)">
+                                    <div class="task-content">
+                                        <div class="task-title">${actionText}</div>
+                                        <div class="task-date">📅 ${tDateStr} (${t.target_date})</div>
+                                        <div class="task-intervention">${interventionText}</div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        card.innerHTML = `
+                            <div class="calendar-header">
+                                <div class="calendar-info">
+                                    <h4>${cropDisp}${varietyStr}</h4>
+                                    <p>📅 ${currentLang === 'hi' ? 'बुवाई' : 'Sown'}: ${sowDate}${locationStr}</p>
+                                </div>
+                                <div class="calendar-actions">
+                                    <input type="date" id="update-date-${cal.id}" value="${sowDate}">
+                                    <button class="calendar-btn" onclick="updateCalendarSowDate(${cal.id})">${updateBtnText}</button>
+                                    <button class="calendar-btn delete" onclick="deleteCalendar(${cal.id})">${deleteBtnText}</button>
+                                </div>
+                            </div>
+                            <div class="calendar-tasks">
+                                ${tasksHtml}
+                            </div>
+                        `;
+                        listDiv.appendChild(card);
+                    });
+                }
+
+                // 2. Fetch static reference guide from backend
                 const res = await fetch(`/api/calendar/${currentCrop}`);
                 const data = await res.json();
 
@@ -1598,6 +1859,112 @@
                 });
             } catch (e) {
                 console.error("Calendar load error:", e);
+            }
+        }
+
+        async function addNewCalendar() {
+            const crop = document.getElementById('addCalCrop').value;
+            const variety = document.getElementById('addCalVariety').value.trim();
+            const sow_date = document.getElementById('addCalSowDate').value;
+            const location = document.getElementById('addCalLocation').value.trim();
+
+            if (!sow_date) {
+                alert("Please select a sowing date / बुवाई की तारीख चुनें");
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/calendar/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ crop, variety, sow_date, location })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    // Reset input values
+                    document.getElementById('addCalVariety').value = "";
+                    document.getElementById('addCalLocation').value = "";
+                    document.getElementById('addCalSowDate').value = new Date().toISOString().substring(0, 10);
+                    // Reload calendars & nudges
+                    loadCropCalendar();
+                    fetchNudge();
+                } else {
+                    alert("Error adding calendar / कैलेंडर जोड़ने में त्रुटि: " + data.error);
+                }
+            } catch (e) {
+                console.error("Error adding calendar:", e);
+            }
+        }
+
+        async function updateCalendarSowDate(calendarId) {
+            const newDate = document.getElementById(`update-date-${calendarId}`).value;
+            if (!newDate) return;
+
+            try {
+                const res = await fetch('/api/calendar/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ calendar_id: calendarId, sow_date: newDate })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    loadCropCalendar();
+                    fetchNudge();
+                } else {
+                    alert("Error updating sowing date / तिथि बदलने में त्रुटि");
+                }
+            } catch (e) {
+                console.error("Error updating calendar sow date:", e);
+            }
+        }
+
+        async function deleteCalendar(calendarId) {
+            const confirmMsg = currentLang === 'hi' ? 'क्या आप इस कैलेंडर को हटाना चाहते हैं?' : 
+                              (currentLang === 'hinglish' ? 'Kya aap is calendar ko delete karna chahte hain?' : 
+                               'Are you sure you want to delete this calendar?');
+            if (!confirm(confirmMsg)) return;
+
+            try {
+                const res = await fetch('/api/calendar/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ calendar_id: calendarId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    loadCropCalendar();
+                    fetchNudge();
+                }
+            } catch (e) {
+                console.error("Error deleting calendar:", e);
+            }
+        }
+
+        async function toggleTaskStatus(taskId, checkbox) {
+            const status = checkbox.checked ? "done" : "pending";
+            const row = document.getElementById(`task-row-${taskId}`);
+
+            try {
+                const res = await fetch('/api/task/toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task_id: taskId, status: status })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    if (status === "done") {
+                        row.classList.add('done');
+                    } else {
+                        row.classList.remove('done');
+                    }
+                    // Refresh nudge to reflect checked-off action
+                    fetchNudge();
+                } else {
+                    checkbox.checked = !checkbox.checked; // revert
+                }
+            } catch (e) {
+                console.error("Error toggling task status:", e);
+                checkbox.checked = !checkbox.checked; // revert
             }
         }
 

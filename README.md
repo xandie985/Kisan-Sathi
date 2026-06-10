@@ -74,6 +74,8 @@ Kisan-Sathi is a mobile-first, fully offline agricultural support tool designed 
 - **Mobile Responsive UI CSS (`assets/index.html`)**: Implemented media queries (`@media (max-width: 600px)`) to adapt layouts for mobile views by stacking header controls, adjusting chat message widths to 95%, downsizing font/card metrics, and scaling inputs/buttons for touch layouts.
 - **Proactive Nudge Markdown Parser (`assets/index.html`)**: Fixed rendering of raw markdown asterisks (`**`) inside the seasonal nudge banner by routing the API response through the client-side `parseMarkdown()` function.
 - **Test Suite Configurations (`scratch/test_server_launch.py`)**: Cleaned up the deprecated `test_server_launch.py` to allow all 6 core component unit tests to pass cleanly.
+- **Interactive Multi-Calendar Manager & Aggregated Nudges (`src/db.py`, `app.py`, `assets/index.html`)**: Enabled users to add, view, and manage multiple active crop calendars. The backend aggregates proactive task nudges across all active calendars based on current system date comparison to keep the farmer fully informed of overlapping schedules.
+- **Dynamic Sowing Date Updates & Task Recalculation (`src/db.py`, `app.py`)**: Added a Python backend utility (`db.update_calendar_sow_date()`) to modify sowing dates on existing calendars and dynamically update all associated target dates and action windows based on the crop's schedule template.
 
 ---
 

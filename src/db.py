@@ -425,6 +425,59 @@ def get_calendars():
     conn.close()
     return calendars_list
 
+def update_calendar_sow_date(calendar_id, new_sow_date_str):
+    try:
+        new_sow_dt = datetime.strptime(new_sow_date_str, "%Y-%m-%d")
+    except ValueError:
+        raise ValueError("Invalid date format. Expected YYYY-MM-DD.")
+        
+    conn = get_db()
+    cursor = conn.cursor()
+    
+    # Get the crop for this calendar
+    cursor.execute("SELECT crop FROM calendars WHERE id = ?", (calendar_id,))
+    row = cursor.fetchone()
+    if not row:
+        conn.close()
+        raise ValueError(f"Calendar with ID {calendar_id} not found.")
+    
+    crop = row["crop"]
+    crop_key = crop.lower()
+    if crop_key not in CROP_TEMPLATES:
+        conn.close()
+        raise ValueError(f"Crop '{crop}' has no verified template.")
+        
+    template = CROP_TEMPLATES[crop_key]
+    
+    # Update the calendar's sow_date
+    cursor.execute("UPDATE calendars SET sow_date = ? WHERE id = ?", (new_sow_date_str, calendar_id))
+    
+    # For each stage in the template, recalculate dates and update the tasks
+    for stage in template["stages"]:
+        offset = stage["day_offset"]
+        target_dt = new_sow_dt + timedelta(days=offset)
+        target_date_str = target_dt.strftime("%Y-%m-%d")
+        
+        win_start_offset, win_end_offset = stage["window"]
+        win_start_dt = new_sow_dt + timedelta(days=win_start_offset)
+        win_end_dt = new_sow_dt + timedelta(days=win_end_offset)
+        
+        win_start_str = win_start_dt.strftime("%Y-%m-%d")
+        win_end_str = win_end_dt.strftime("%Y-%m-%d")
+        
+        cursor.execute(
+            """
+            UPDATE tasks 
+            SET target_date = ?, window_start = ?, window_end = ?
+            WHERE calendar_id = ? AND stage = ?
+            """,
+            (target_date_str, win_start_str, win_end_str, calendar_id, stage["key"])
+        )
+        
+    conn.commit()
+    conn.close()
+    return True
+
 def delete_calendar(calendar_id):
     conn = get_db()
     cursor = conn.cursor()

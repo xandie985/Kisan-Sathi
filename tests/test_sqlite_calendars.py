@@ -53,7 +53,23 @@ def run_tests():
     assert cri_task["target_date"] == "2025-12-06"
     assert cri_task["status"] == "pending"
     print("[PASS] Crop calendar addition and task generation verified.")
+
+    # 3b. Test Update Sowing Date & Recalculation
+    # New sowing date: 2025-11-20
+    # sow_date 2025-11-20 + 21 days = 2025-12-11
+    res = db.update_calendar_sow_date(cal_id, "2025-11-20")
+    assert res is True
     
+    cals = db.get_calendars()
+    cal = cals[0]
+    assert cal["sow_date"] == "2025-11-20"
+    
+    tasks = cal["tasks"]
+    cri_task = next((t for t in tasks if t["stage"] == "cri"), None)
+    assert cri_task is not None
+    assert cri_task["target_date"] == "2025-12-11"
+    print("[PASS] Crop calendar update and task date recalculation verified.")
+
     # 4. Test Task Status Toggle
     task_id = cri_task["id"]
     res = db.update_task_status(task_id, "done")

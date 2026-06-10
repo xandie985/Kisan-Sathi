@@ -170,46 +170,71 @@ def get_fallback_nudge(crop, lang):
 
 # Proactive Nudge logic based on calendar and season
 def get_proactive_nudge(crop, lang):
-    nearest = get_nearest_pending_task(crop)
-    if nearest:
-        task_data = nearest["task"]
-        cal_data = nearest["calendar"]
-        diff_days = nearest["diff_days"]
+    calendars = db.get_calendars()
+    if not calendars:
+        return get_fallback_nudge(crop, lang)
+        
+    nudges = []
+    for cal in calendars:
+        # Find nearest pending task for this calendar
+        pending_tasks = [t for t in cal["tasks"] if t["status"] == "pending"]
+        if not pending_tasks:
+            continue
+            
+        # Sort pending tasks by target_date
+        pending_tasks.sort(key=lambda t: t["target_date"])
+        t = pending_tasks[0]
+        
+        t_date = datetime.datetime.strptime(t["target_date"], "%Y-%m-%d").date()
+        today = datetime.date.today()
+        diff_days = (t_date - today).days
         
         # Decode action
-        try:
-            action_dict = json.loads(task_data["action"])
-        except:
-            action_dict = {"en": task_data["action"], "hi": task_data["action"], "hinglish": task_data["action"]}
-            
+        action_dict = t["action"]
+        if isinstance(action_dict, str):
+            try:
+                action_dict = json.loads(action_dict)
+            except:
+                action_dict = {"en": t["action"], "hi": t["action"], "hinglish": t["action"]}
+                
         action_text = action_dict.get(lang, action_dict.get("en", ""))
         
-        sow_dt = datetime.datetime.strptime(cal_data["sow_date"], "%Y-%m-%d")
+        sow_dt = datetime.datetime.strptime(cal["sow_date"], "%Y-%m-%d")
         sow_display = sow_dt.strftime("%d %b %Y")
+        
+        # Get localized crop name
+        crop_display = cal["crop"]
+        if cal["crop"].lower() in db.CROP_TEMPLATES:
+            crop_display = db.CROP_TEMPLATES[cal["crop"].lower()]["display"].get(lang, cal["crop"])
+        
+        variety_suffix = f" ({cal['variety']})" if cal["variety"] else ""
         
         if diff_days == 0:
             if lang == "hi":
-                return f"💡 **आज का काम ({cal_data['crop']}):** {action_text} (बुवाई: {sow_display})"
+                nudge = f"💡 **आज का काम ({crop_display}{variety_suffix}):** {action_text} (बुवाई: {sow_display})"
             elif lang == "hinglish":
-                return f"💡 **Aaj ka kaam ({cal_data['crop']}):** {action_text} (Sowing: {sow_display})"
+                nudge = f"💡 **Aaj ka kaam ({crop_display}{variety_suffix}):** {action_text} (Sowing: {sow_display})"
             else:
-                return f"💡 **Today's Action ({cal_data['crop']}):** {action_text} (Sown: {sow_display})"
+                nudge = f"💡 **Today's Action ({crop_display}{variety_suffix}):** {action_text} (Sown: {sow_display})"
         elif diff_days > 0:
             if lang == "hi":
-                return f"💡 **अगला काम ({cal_data['crop']}):** {diff_days} दिन में {action_text} ({sow_display} को बोया)"
+                nudge = f"💡 **अगला काम ({crop_display}{variety_suffix}):** {diff_days} दिन में {action_text} ({sow_display} को बोया)"
             elif lang == "hinglish":
-                return f"💡 **Agla kaam ({cal_data['crop']}):** {diff_days} din me {action_text} ({sow_display} ko boya)"
+                nudge = f"💡 **Agla kaam ({crop_display}{variety_suffix}):** {diff_days} din me {action_text} ({sow_display} ko boya)"
             else:
-                return f"💡 **Next Action ({cal_data['crop']}):** {action_text} in {diff_days} days (Sown on {sow_display})"
+                nudge = f"💡 **Next Action ({crop_display}{variety_suffix}):** {action_text} in {diff_days} days (Sown on {sow_display})"
         else: # overdue
             overdue_days = abs(diff_days)
             if lang == "hi":
-                return f"⚠️ **लंबित काम ({cal_data['crop']}):** {overdue_days} दिन पहले होना था - {action_text} ({sow_display} को बोया)"
+                nudge = f"⚠️ **लंबित काम ({crop_display}{variety_suffix}):** {overdue_days} दिन पहले होना था - {action_text} ({sow_display} को बोया)"
             elif lang == "hinglish":
-                return f"⚠️ **Overdue kaam ({cal_data['crop']}):** {overdue_days} din pehle hona tha - {action_text} ({sow_display} ko boya)"
+                nudge = f"⚠️ **Overdue kaam ({crop_display}{variety_suffix}):** {overdue_days} din pehle hona tha - {action_text} ({sow_display} ko boya)"
             else:
-                return f"⚠️ **Overdue Action ({cal_data['crop']}):** {action_text} was due {overdue_days} days ago (Sown on {sow_display})"
-                
+                nudge = f"⚠️ **Overdue Action ({crop_display}{variety_suffix}):** {action_text} was due {overdue_days} days ago (Sown on {sow_display})"
+        nudges.append(nudge)
+        
+    if nudges:
+        return "\n\n".join(nudges)
     return get_fallback_nudge(crop, lang)
 
 
@@ -270,6 +295,10 @@ class CalendarAddRequest(BaseModel):
 
 class CalendarDeleteRequest(BaseModel):
     calendar_id: int
+
+class CalendarUpdateRequest(BaseModel):
+    calendar_id: int
+    sow_date: str
 
 class TaskToggleRequest(BaseModel):
     task_id: int
@@ -338,6 +367,14 @@ def post_calendar_add(req: CalendarAddRequest):
 def post_calendar_delete(req: CalendarDeleteRequest):
     success = db.delete_calendar(req.calendar_id)
     return {"success": success}
+
+@app.post("/api/calendar/update")
+def post_calendar_update(req: CalendarUpdateRequest):
+    try:
+        success = db.update_calendar_sow_date(req.calendar_id, req.sow_date)
+        return {"success": success}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
 
 @app.post("/api/task/toggle")
 def post_task_toggle(req: TaskToggleRequest):
