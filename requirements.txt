@@ -4,5 +4,7 @@ numpy
 requests
 huggingface_hub
 llama-cpp-python
-# llama-cpp-python will be installed on the HF Space environment. 
-# We'll make it optional locally so the developer can run with mock/ollama backends immediately.
+pywhispercpp
+# We'll make it optional locally so the developer can run with mock backend immediately.
+# pywhispercpp provides offline speech-to-text via whisper.cpp (~75MB 'tiny' model).
+# Chosen over PyTorch-based Whisper to avoid the ~2GB torch dependency overhead.

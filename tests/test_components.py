@@ -20,10 +20,15 @@ def test_llm_mock():
 
 def test_emergency_router():
     print("[TEST] Testing emergency safety keywords router...")
-    # Trigger query
+    # Trigger query (Hindi)
     is_emergency, warning = contacts.check_emergency_query("मुझे यूरिया कीटनाशक जहर चढ़ गया है")
     assert is_emergency is True
     assert "सुरक्षा चेतावनी" in warning or "SAFETY WARNING" in warning
+    
+    # Hinglish suicidal query
+    is_emergency, warning = contacts.check_emergency_query("mujhe suicidal feel ho raha h")
+    assert is_emergency is True
+    assert "1800-599-0019" in warning
     
     # Safe query
     is_emergency, warning = contacts.check_emergency_query("गेहूं में पानी कब डालना है")

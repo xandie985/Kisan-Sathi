@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kisan-Sathi (किसान साथी)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --bg-gradient: linear-gradient(135deg, #0b1511 0%, #060a08 100%);
             --card-bg: rgba(18, 30, 25, 0.7);
             --card-border: rgba(255, 255, 255, 0.08);
-            --accent-primary: #10b981; /* Emerald green */
+            --accent-primary: #10b981;
+            /* Emerald green */
             --accent-hover: #059669;
-            --accent-secondary: #f59e0b; /* Amber */
+            --accent-secondary: #f59e0b;
+            /* Amber */
             --text-primary: #f3f4f6;
             --text-muted: #9ca3af;
             --danger-red: #ef4444;
@@ -48,8 +53,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         header {
@@ -114,8 +126,13 @@
         }
 
         @keyframes pulse {
-            0% { border-color: rgba(245, 158, 11, 0.2); }
-            100% { border-color: rgba(245, 158, 11, 0.5); }
+            0% {
+                border-color: rgba(245, 158, 11, 0.2);
+            }
+
+            100% {
+                border-color: rgba(245, 158, 11, 0.5);
+            }
         }
 
         /* Nav Tabs */
@@ -257,9 +274,20 @@
         }
 
         @keyframes pulse-red {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
         }
 
         .media-btn input[type="file"] {
@@ -418,7 +446,8 @@
             color: var(--text-muted);
         }
 
-        .form-group input, .form-group select {
+        .form-group input,
+        .form-group select {
             background: rgba(0, 0, 0, 0.3);
             border: 1px solid var(--card-border);
             color: var(--text-primary);
@@ -427,7 +456,8 @@
             outline: none;
         }
 
-        .form-group input:focus, .form-group select:focus {
+        .form-group input:focus,
+        .form-group select:focus {
             border-color: var(--accent-primary);
         }
 
@@ -488,7 +518,7 @@
             width: 100%;
             max-width: 500px;
             padding: 32px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
             backdrop-filter: blur(20px);
             text-align: center;
         }
@@ -546,7 +576,7 @@
 
         .contact-section-title {
             color: var(--accent-primary);
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 6px;
             margin: 25px 0 12px 0;
             font-size: 1.2rem;
@@ -561,8 +591,90 @@
             padding-top: 16px;
             border-top: 1px solid var(--card-border);
         }
+
+        /* Mobile Screen Adaptations */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px 5px;
+            }
+            .container {
+                padding: 16px 12px;
+                border-radius: 16px;
+            }
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .controls {
+                justify-content: space-between;
+                width: 100%;
+            }
+            .controls select, .controls button {
+                flex: 1;
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                height: 38px;
+            }
+            .tab-btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            .chat-area {
+                height: 320px;
+                padding: 10px;
+            }
+            .chat-msg {
+                max-width: 95%;
+                font-size: 0.9rem;
+                padding: 10px 12px;
+            }
+            .chat-input-area {
+                gap: 6px;
+            }
+            .text-input-wrap input {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            .media-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1.1rem;
+            }
+            .send-btn {
+                height: 42px;
+                padding: 0 16px;
+                font-size: 0.9rem;
+            }
+            .preset-chip {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+            .ledger-metrics {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .metric-card {
+                padding: 10px;
+            }
+            .metric-card p {
+                font-size: 1.2rem;
+            }
+            table th, table td {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+            .onboard-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+            .onboard-card h2 {
+                font-size: 1.3rem;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <!-- Onboarding Panel -->
@@ -570,7 +682,7 @@
         <div class="onboard-card">
             <h2>📋 किसान-साथी: पंजीकरण</h2>
             <p>पंजीकरण विवरण दर्ज करें ताकि हम आपके अनुसार कृषि सलाह और फसल कैलेंडर दे सकें।</p>
-            
+
             <div class="form-group" style="margin-bottom: 16px; text-align: left;">
                 <label>आपका नाम (Name)</label>
                 <input type="text" id="onboardName" value="Ramesh Kumar">
@@ -606,15 +718,19 @@
                 <p id="appSubtitle">आपका अपना ऑफलाइन कृषि मित्र और बहीखाता सहायक</p>
             </div>
 
-            <div class="controls">
+            <div class="controls" style="display: flex; gap: 10px; align-items: center;">
                 <select id="langSelect" onchange="changeLangOrCrop()">
                     <option value="hi">हिन्दी</option>
                     <option value="en">English</option>
+                    <option value="hinglish">Hinglish</option>
                 </select>
                 <select id="cropSelect" onchange="changeLangOrCrop()">
                     <option value="Wheat">Wheat (गेहूं)</option>
                     <option value="Potato">Potato (आलू)</option>
                 </select>
+                <button onclick="resetApp()" class="media-btn" style="width: auto; height: 38px; padding: 0 12px; font-size: 0.85rem; border-color: rgba(239, 68, 68, 0.4); color: var(--danger-red); display: flex; align-items: center; justify-content: center; gap: 4px;" id="btnResetApp" title="Reset everything / सब कुछ साफ़ करें">
+                    🔄 Reset
+                </button>
             </div>
         </header>
 
@@ -638,7 +754,8 @@
             <div class="chat-area" id="chatArea">
                 <!-- Welcome prompt -->
                 <div class="chat-msg bot" id="chatWelcomeMsg">
-                    नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता हूँ।
+                    नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता
+                    हूँ।
                 </div>
             </div>
 
@@ -648,12 +765,14 @@
             <!-- Chat Inputs -->
             <div class="chat-input-area">
                 <div class="text-input-wrap">
-                    <input type="text" id="chatInput" placeholder="सलाहकार से पूछें..." onkeydown="if(event.key==='Enter') sendChat()">
+                    <input type="text" id="chatInput" placeholder="सलाहकार से पूछें..."
+                        onkeydown="if(event.key==='Enter') sendChat()">
                 </div>
-                
+
                 <!-- Mic audio recorder -->
-                <button id="micBtn" class="media-btn" onclick="toggleRecording()" title="बोलकर पूछें (Record Voice)">🎙️</button>
-                
+                <button id="micBtn" class="media-btn" onclick="toggleRecording()"
+                    title="बोलकर पूछें (Record Voice)">🎙️</button>
+
                 <!-- Camera image selector -->
                 <button class="media-btn" title="फोटो अपलोड करें (Upload Image)">
                     📸
@@ -689,14 +808,17 @@
 
             <div class="chat-input-area" style="margin-bottom: 24px;">
                 <div class="text-input-wrap">
-                    <input type="text" id="ledgerTextInput" placeholder="लेनदेन लिखें (उदा. 'मैंने आज 1200 रुपये में 40 किलो गेहूं बेचा')">
+                    <input type="text" id="ledgerTextInput"
+                        placeholder="लेनदेन लिखें (उदा. 'मैंने आज 1200 रुपये में 40 किलो गेहूं बेचा')">
                 </div>
                 <button class="send-btn" onclick="parseLedgerText()" id="extractBtn">विवरण निकालें</button>
             </div>
 
-            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-                <h3 id="lblVerifyTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 16px;">विवरण की जांच और सुधार करें</h3>
-                
+            <div
+                style="background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; margin-bottom: 24px;">
+                <h3 id="lblVerifyTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 16px;">
+                    विवरण की जांच और सुधार करें</h3>
+
                 <div class="form-row">
                     <div class="form-group">
                         <label id="lblFormDate">तारीख (Date)</label>
@@ -726,11 +848,15 @@
                     </div>
                 </div>
 
-                <button onclick="saveLedgerEntry()" class="send-btn" style="width: 100%; margin-top: 10px;" id="saveLedgerBtn">बहीखाता में जोड़ें</button>
-                <p id="ledgerStatusMsg" style="display: none; color: var(--accent-primary); text-align: center; margin-top: 10px; font-weight: 600;"></p>
+                <button onclick="saveLedgerEntry()" class="send-btn" style="width: 100%; margin-top: 10px;"
+                    id="saveLedgerBtn">बहीखाता में जोड़ें</button>
+                <p id="ledgerStatusMsg"
+                    style="display: none; color: var(--accent-primary); text-align: center; margin-top: 10px; font-weight: 600;">
+                </p>
             </div>
 
-            <h3 id="lblTableTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 10px;">सभी लेनदेन (All Transactions)</h3>
+            <h3 id="lblTableTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 10px;">सभी
+                लेनदेन (All Transactions)</h3>
             <div class="table-wrap">
                 <table id="ledgerTable">
                     <thead>
@@ -751,7 +877,8 @@
 
         <!-- Tab 3: Crop Calendar -->
         <div id="content-calendar" class="tab-content">
-            <h3 id="lblCalendarTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 12px;">फसल कैलेंडर और मार्गदर्शिका</h3>
+            <h3 id="lblCalendarTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 12px;">फसल
+                कैलेंडर और मार्गदर्शिका</h3>
             <div class="table-wrap">
                 <table id="calendarTable">
                     <thead>
@@ -770,9 +897,12 @@
 
         <!-- Tab 4: Contacts -->
         <div id="content-contacts" class="tab-content">
-            <h3 id="lblContactsTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 6px;">सत्यापित स्थानीय कृषि अधिकारी और हेल्पलाइन</h3>
-            <p id="lblContactsDesc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">स्थानीय कृषि अधिकारियों के नंबर। आपातकालीन स्थिति में कीटनाशक जहर या ऋण तनाव पर तत्काल परामर्श हेतु डायल करें।</p>
-            
+            <h3 id="lblContactsTitle" style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 6px;">
+                सत्यापित स्थानीय कृषि अधिकारी और हेल्पलाइन</h3>
+            <p id="lblContactsDesc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">स्थानीय
+                कृषि अधिकारियों के नंबर। आपातकालीन स्थिति में कीटनाशक जहर या ऋण तनाव पर तत्काल परामर्श हेतु डायल करें।
+            </p>
+
             <div id="contactsListGrid">
                 <!-- Grouped contact cards dynamically rendered -->
             </div>
@@ -789,6 +919,7 @@
         let currentCrop = "Wheat";
         let activeTab = "ask";
         let userProfile = null;
+        let chatHistory = [];
 
         // Multimodal input state
         let uploadedImageFile = null;
@@ -824,7 +955,8 @@
                 "calendar_title": "फसल कैलेंडर और मार्गदर्शिका",
                 "contacts_title": "सत्यापित स्थानीय कृषि अधिकारी और हेल्पलाइन",
                 "contacts_desc": "स्थानीय कृषि अधिकारियों के नंबर। आपातकालीन स्थिति में कीटनाशक जहर या ऋण तनाव पर तत्काल परामर्श हेतु डायल करें।",
-                "status_db_ready": "स्थिति: ऑफलाइन डेटाबेस तैयार।"
+                "status_db_ready": "स्थिति: ऑफलाइन डेटाबेस तैयार।",
+                "btn_reset": "🔄 सब साफ करें"
             },
             "en": {
                 "welcome_sub": "Your personal offline agricultural assistant",
@@ -852,23 +984,55 @@
                 "calendar_title": "Crop Calendar & Field Guide",
                 "contacts_desc": "Critical agricultural directory details. Safety queries (e.g. pesticide poisoning, distress) bypass the LLM and prompt immediate calling cards.",
                 "contacts_title": "Verified Local Agri-Officers & Helplines",
-                "status_db_ready": "Status: Offline database ready."
+                "status_db_ready": "Status: Offline database ready.",
+                "btn_reset": "🔄 Reset All"
+            },
+            "hinglish": {
+                "welcome_sub": "Apka apna offline agricultural assistant & digital ledger",
+                "chat_welcome": "Namaste! Main aapka Kisan Sathi hoon. Main aapko crop management, irrigation, aur ledger (bahi-khata) log karne me madad kar sakta hoon.",
+                "chat_placeholder": "Sathi se poochhein (e.g. wheat me paani kab dalein)...",
+                "chat_send": "Poochhein",
+                "presets_title": "Quick Questions:",
+                "tab_ask": "💬 Sathi se poochhein",
+                "tab_ledger": "📓 Digital Ledger",
+                "tab_calendar": "📅 Crop Calendar",
+                "tab_contacts": "📞 Local Contacts",
+                "lbl_income": "Total Income",
+                "lbl_expense": "Total Expense",
+                "lbl_balance": "Net Savings",
+                "ledger_input_placeholder": "Apna transaction likhein (e.g. 'aaj 1200 Rs me 40kg gehun becha')",
+                "ledger_extract_btn": "Extract Karein",
+                "ledger_verify_title": "Details check karein aur sahi karein",
+                "ledger_lbl_date": "Date",
+                "ledger_lbl_item": "Item",
+                "ledger_lbl_qty": "Quantity",
+                "ledger_lbl_price": "Price (INR)",
+                "ledger_lbl_type": "Transaction Type",
+                "ledger_save_btn": "Ledger me save karein",
+                "ledger_table_title": "Sabhi Transactions",
+                "calendar_title": "Crop Calendar & Field Guide",
+                "contacts_desc": "Local agricultural officer details. Safety questions (e.g. suicide, pesticide poisoning) LLM ko bypass karke direct dial card dikhate hain.",
+                "contacts_title": "Verified Local Agri-Officers & Helplines",
+                "status_db_ready": "Status: Offline database ready.",
+                "btn_reset": "🔄 Reset All"
             }
         };
 
         const PRESETS = {
             "Wheat": {
                 "hi": ["गेहूं में पीलापन आ रहा है, क्या करूँ?", "गेहूं की सिंचाई की CRI अवस्था कब आती है?", "गेहूं के लिए खाद का सही अनुपात क्या है?"],
-                "en": ["Wheat leaves are turning yellow, what should I do?", "When should I irrigate wheat?", "What fertilizer ratio is recommended for wheat?"]
+                "en": ["Wheat leaves are turning yellow, what should I do?", "When should I irrigate wheat?", "What fertilizer ratio is recommended for wheat?"],
+                "hinglish": ["Gehun me peelapan aa raha hai, kya karein?", "Gehun ki CRI irrigation stage kab aati hai?", "Gehun ke liye fertilizer ratio kya hona chahiye?"]
             },
             "Potato": {
                 "hi": ["आलू में झुलसा रोग (blight) से कैसे बचाएं?", "आलू पर मिट्टी कब और कैसे चढ़ानी चाहिए?", "आलू बोने की दूरी और गहराई कितनी होनी चाहिए?"],
-                "en": ["How to protect potatoes from late blight?", "When should earthing up be done for potatoes?", "What spacing should be used for potato planting?"]
+                "en": ["How to protect potatoes from late blight?", "When should earthing up be done for potatoes?", "What spacing should be used for potato planting?"],
+                "hinglish": ["Aloo ko late blight disease se kaise bachayein?", "Aloo par mitti kab aur kaise chadhayein?", "Aloo lagane ki spacing aur depth kitni honi chahiye?"]
             }
         };
 
         // App initialization
-        window.onload = async function() {
+        window.onload = async function () {
             await checkProfile();
             changeLangOrCrop();
         };
@@ -932,21 +1096,68 @@
             }
         }
 
+        async function resetApp() {
+            const confirmMsg = currentLang === 'hi' ? 
+                "⚠️ गंभीर चेतावनी: क्या आप सब कुछ मिटाना चाहते हैं? आपका प्रोफाइल, फसल कैलेंडर और बहीखाता पूरी तरह से हटा दिया जाएगा।" : 
+                (currentLang === 'hinglish' ? 
+                 "⚠️ Warning: Kya aap sach me sab kuch delete karna chahte hain? Aapka profile, calendar aur ledger clear ho jayega." :
+                 "⚠️ WARNING: Are you sure you want to clear everything and start from scratch? This will delete your profile, crop calendars, and digital ledger.");
+            
+            if (!confirm(confirmMsg)) return;
+            
+            try {
+                const res = await fetch('/api/reset', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    userProfile = null;
+                    chatHistory = [];
+                    
+                    // Show onboarding panel
+                    document.getElementById('onboardOverlay').style.display = 'flex';
+                    document.getElementById('onboardName').value = "Ramesh Kumar";
+                    document.getElementById('onboardDistrict').value = "Kanpur Dehat";
+                    
+                    // Reset input and chat welcome msg
+                    document.getElementById('chatInput').value = "";
+                    document.getElementById('chatArea').innerHTML = `
+                        <div class="chat-msg bot" id="chatWelcomeMsg">
+                            ${LABELS[currentLang]["chat_welcome"]}
+                        </div>
+                    `;
+                    
+                    // Clear previews
+                    removeImage();
+                    removeAudio();
+                    
+                    // Refresh tabs and state
+                    changeLangOrCrop();
+                } else {
+                    alert("Error resetting application / रीसेट करने में त्रुटि");
+                }
+            } catch (e) {
+                console.error("Error resetting app:", e);
+            }
+        }
+
         async function changeLangOrCrop() {
+            chatHistory = []; // Reset history on config/crop/language change
             currentLang = document.getElementById('langSelect').value;
             currentCrop = document.getElementById('cropSelect').value;
 
             const s = LABELS[currentLang];
-            
+
             // Update Title Banner dynamically
             if (userProfile) {
-                const welcomeName = currentLang === "hi" 
-                    ? `नमस्ते ${userProfile.name}, किसान-साथी में आपका स्वागत है!` 
-                    : `Welcome ${userProfile.name} to Kisan-Sathi!`;
-                const subText = currentLang === "hi" 
-                    ? `स्थान: ${userProfile.district}, ${userProfile.state} | फसल: ${currentCrop}` 
-                    : `Location: ${userProfile.district}, ${userProfile.state} | Crop: ${currentCrop}`;
-                
+                let welcomeName = `Welcome ${userProfile.name} to Kisan-Sathi!`;
+                let subText = `Location: ${userProfile.district}, ${userProfile.state} | Crop: ${currentCrop}`;
+                if (currentLang === "hi") {
+                    welcomeName = `नमस्ते ${userProfile.name}, किसान-साथी में आपका स्वागत है!`;
+                    subText = `स्थान: ${userProfile.district}, ${userProfile.state} | फसल: ${currentCrop}`;
+                } else if (currentLang === "hinglish") {
+                    welcomeName = `Namaste ${userProfile.name}, Kisan-Sathi me aapka swagat hai!`;
+                    subText = `Location: ${userProfile.district}, ${userProfile.state} | Crop: ${currentCrop}`;
+                }
+
                 document.getElementById('appTitle').innerText = welcomeName;
                 document.getElementById('appSubtitle').innerText = subText;
             } else {
@@ -1002,6 +1213,9 @@
             // Update Contacts Labels
             document.getElementById('lblContactsTitle').innerText = s["contacts_title"];
             document.getElementById('lblContactsDesc').innerText = s["contacts_desc"];
+            
+            // Update Reset Button Label
+            document.getElementById('btnResetApp').innerText = s["btn_reset"];
 
             // Fetch Seasonal Nudge
             fetchNudge();
@@ -1016,7 +1230,7 @@
             try {
                 const res = await fetch(`/api/nudge/${currentCrop}/${currentLang}`);
                 const data = await res.json();
-                document.getElementById('nudgeBanner').innerHTML = `💡 <span>${data.nudge}</span>`;
+                document.getElementById('nudgeBanner').innerHTML = `<span>${parseMarkdown(data.nudge)}</span>`;
             } catch (e) {
                 console.error("Nudge fetch error:", e);
             }
@@ -1031,6 +1245,60 @@
             }
         }
 
+        // Helper to encode AudioBuffer to standard 16-bit PCM WAV (16kHz mono)
+        function bufferToWav(buffer) {
+            let numOfChan = buffer.numberOfChannels,
+                length = buffer.length * numOfChan * 2 + 44,
+                bufferArr = new ArrayBuffer(length),
+                view = new DataView(bufferArr),
+                channels = [], i, sample,
+                offset = 0,
+                pos = 0;
+
+            function setUint16(data) {
+                view.setUint16(pos, data, true);
+                pos += 2;
+            }
+
+            function setUint32(data) {
+                view.setUint32(pos, data, true);
+                pos += 4;
+            }
+
+            // write WAV container
+            setUint32(0x46464952);                         // "RIFF"
+            setUint32(length - 8);                         // file length - 8
+            setUint32(0x45564157);                         // "WAVE"
+
+            setUint32(0x20746d66);                         // "fmt " chunk
+            setUint32(16);                                 // chunk length
+            setUint16(1);                                  // sample format (raw PCM)
+            setUint16(numOfChan);                          // channel count
+            setUint32(buffer.sampleRate);                  // sample rate
+            setUint32(buffer.sampleRate * 2 * numOfChan); // byte rate
+            setUint16(numOfChan * 2);                      // block align
+            setUint16(16);                                 // bits per sample
+
+            setUint32(0x61746164);                         // "data" chunk
+            setUint32(length - pos - 4);                   // chunk length
+
+            for (i = 0; i < numOfChan; i++) {
+                channels.push(buffer.getChannelData(i));
+            }
+
+            while (pos < length) {
+                for (i = 0; i < numOfChan; i++) {
+                    sample = Math.max(-1, Math.min(1, channels[i][offset]));
+                    sample = (sample < 0 ? sample * 0x8000 : sample * 0x7FFF);
+                    view.setInt16(pos, sample, true);
+                    pos += 2;
+                }
+                offset++;
+            }
+
+            return new Blob([bufferArr], { type: 'audio/wav' });
+        }
+
         async function toggleRecording() {
             const micBtn = document.getElementById('micBtn');
             if (mediaRecorder && mediaRecorder.state === "recording") {
@@ -1043,10 +1311,40 @@
                     audioChunks = [];
                     mediaRecorder = new MediaRecorder(stream);
                     mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-                    mediaRecorder.onstop = () => {
-                        recordedAudioBlob = new Blob(audioChunks, { type: 'audio/wav' });
-                        renderPreviews();
-                        stream.getTracks().forEach(t => t.stop());
+                    mediaRecorder.onstop = async () => {
+                        micBtn.style.opacity = "0.5";
+                        try {
+                            const rawBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType });
+                            const arrayBuffer = await rawBlob.arrayBuffer();
+
+                            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                            const audioCtx = new AudioContextClass();
+
+                            const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+                            const targetSampleRate = 16000;
+                            const offlineCtx = new OfflineAudioContext(
+                                1,
+                                targetSampleRate * audioBuffer.duration,
+                                targetSampleRate
+                            );
+
+                            const source = offlineCtx.createBufferSource();
+                            source.buffer = audioBuffer;
+                            source.connect(offlineCtx.destination);
+                            source.start();
+
+                            const renderedBuffer = await offlineCtx.startRendering();
+                            recordedAudioBlob = bufferToWav(renderedBuffer);
+                            console.log("Audio successfully converted to 16kHz mono WAV.", recordedAudioBlob);
+                        } catch (err) {
+                            console.error("Error converting audio to WAV on frontend:", err);
+                            recordedAudioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                        } finally {
+                            micBtn.style.opacity = "1";
+                            renderPreviews();
+                            stream.getTracks().forEach(t => t.stop());
+                        }
                     };
                     mediaRecorder.start();
                     micBtn.classList.add('recording');
@@ -1061,7 +1359,7 @@
         function renderPreviews() {
             const previewArea = document.getElementById('previewArea');
             previewArea.innerHTML = "";
-            
+
             if (uploadedImageFile) {
                 const box = document.createElement('div');
                 box.className = 'preview-box';
@@ -1094,7 +1392,7 @@
         async function sendChat() {
             const inputField = document.getElementById('chatInput');
             const message = inputField.value.trim();
-            
+
             if (!message && !uploadedImageFile && !recordedAudioBlob) return;
 
             // Clear text input
@@ -1117,6 +1415,10 @@
             formData.append("message", message);
             formData.append("lang", currentLang);
             formData.append("crop", currentCrop);
+            formData.append("history", JSON.stringify(chatHistory));
+
+            // Append user msg to history *after* serializing the history payload
+            chatHistory.push({ role: "user", content: userMsgText });
 
             if (uploadedImageFile) {
                 formData.append("image", uploadedImageFile, "crop_leaf.jpg");
@@ -1144,17 +1446,22 @@
                 const reader = response.body.getReader();
                 const decoder = new TextDecoder();
                 botMsgDiv.innerText = ""; // Clear loader text
+                let assistantReply = "";
 
                 while (true) {
                     const { value, done } = await reader.read();
                     if (done) break;
                     const chunk = decoder.decode(value, { stream: true });
-                    botMsgDiv.innerText += chunk;
-                    
+                    assistantReply += chunk;
+                    botMsgDiv.innerHTML = parseMarkdown(assistantReply);
+
                     // Auto-scroll chat area
                     const chatArea = document.getElementById('chatArea');
                     chatArea.scrollTop = chatArea.scrollHeight;
                 }
+
+                // Append final assistant response to history
+                chatHistory.push({ role: "assistant", content: assistantReply });
             } catch (err) {
                 botMsgDiv.innerText = "Error: Connection lost. Offline backend is not reachable.";
                 console.error(err);
@@ -1165,7 +1472,11 @@
             const chatArea = document.getElementById('chatArea');
             const msgDiv = document.createElement('div');
             msgDiv.className = `chat-msg ${sender}`;
-            msgDiv.innerText = text;
+            if (sender === "bot") {
+                msgDiv.innerHTML = parseMarkdown(text);
+            } else {
+                msgDiv.innerText = text;
+            }
             chatArea.appendChild(msgDiv);
             chatArea.scrollTop = chatArea.scrollHeight;
             return msgDiv;
@@ -1176,7 +1487,7 @@
             try {
                 const res = await fetch('/api/ledger/stats');
                 const data = await res.json();
-                
+
                 // Set metrics
                 document.getElementById('valIncome').innerText = `₹${data.summary.income}`;
                 document.getElementById('valExpense').innerText = `₹${data.summary.expense}`;
@@ -1192,7 +1503,7 @@
                         <td>${t.Item}</td>
                         <td>${t.Quantity}</td>
                         <td>₹${t.Price}</td>
-                        <td style="color: ${t.Type.toLowerCase()==='sale' ? '#10b981':'#ef4444'}">${t.Type}</td>
+                        <td style="color: ${t.Type.toLowerCase() === 'sale' ? '#10b981' : '#ef4444'}">${t.Type}</td>
                     `;
                     tbody.appendChild(row);
                 });
@@ -1213,7 +1524,7 @@
                     body: JSON.stringify({ text, lang: currentLang })
                 });
                 const data = await res.json();
-                
+
                 // Populate Form
                 document.getElementById('formDate').value = data.date || "today";
                 document.getElementById('formItem').value = data.item || "";
@@ -1248,7 +1559,7 @@
                     body: JSON.stringify({ date, item, qty, price, type, lang: currentLang })
                 });
                 const data = await res.json();
-                
+
                 // Show status
                 const statusMsg = document.getElementById('ledgerStatusMsg');
                 statusMsg.innerText = data.message;
@@ -1273,7 +1584,7 @@
             try {
                 const res = await fetch(`/api/calendar/${currentCrop}`);
                 const data = await res.json();
-                
+
                 const tbody = document.querySelector('#calendarTable tbody');
                 tbody.innerHTML = "";
                 data.forEach(row => {
@@ -1295,7 +1606,7 @@
             try {
                 const res = await fetch('/api/contacts');
                 const data = await res.json();
-                
+
                 // Group contacts by category
                 const groups = {};
                 data.forEach(c => {
@@ -1321,7 +1632,7 @@
                     list.forEach(c => {
                         const card = document.createElement('div');
                         card.className = "contact-card";
-                        
+
                         let cleanPhone = c.phone.replace(/ /g, "").replace(/-/g, "");
                         if (!cleanPhone.startsWith("+") && !cleanPhone.startsWith("0") && cleanPhone.length === 10) {
                             cleanPhone = "+91" + cleanPhone;
@@ -1329,15 +1640,15 @@
 
                         card.innerHTML = `
                             <h4>${c.name}</h4>
-                            <p>💼 <b>${currentLang==='hi'?'भूमिका':'Role'}:</b> ${c.role}</p>
-                            <p>📞 <b>${currentLang==='hi'?'फ़ोन':'Phone'}:</b> <a href="tel:${cleanPhone}" class="phone-link">${c.phone}</a></p>
-                            <p>✉️ <b>${currentLang==='hi'?'ईमेल':'Email'}:</b> ${c.email}</p>
+                            <p>💼 <b>${currentLang === 'hi' ? 'भूमिका' : 'Role'}:</b> ${c.role}</p>
+                            <p>📞 <b>${currentLang === 'hi' ? 'फ़ोन' : 'Phone'}:</b> <a href="tel:${cleanPhone}" class="phone-link">${c.phone}</a></p>
+                            <p>✉️ <b>${currentLang === 'hi' ? 'ईमेल' : 'Email'}:</b> ${c.email}</p>
                         `;
                         grid.appendChild(card);
                     });
                     container.appendChild(grid);
                 }
-                
+
                 // Update status bar with total loaded contacts
                 const s = LABELS[currentLang];
                 document.getElementById('statusBar').innerText = `${s["status_db_ready"]} Loaded ${data.length} contacts.`;
@@ -1345,6 +1656,106 @@
                 console.error("Contacts load error:", e);
             }
         }
+
+        // Lightweight, zero-dependency Markdown Parser for Offline/Mobile Use
+        function parseMarkdown(text) {
+            if (!text) return "";
+
+            // Escape HTML tags to prevent XSS
+            let html = text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            // Headers: ### text -> <h3>text</h3>
+            html = html.replace(/^### (.*?)$/gm, "<h3>$1</h3>");
+            html = html.replace(/^## (.*?)$/gm, "<h2>$1</h2>");
+            html = html.replace(/^# (.*?)$/gm, "<h1>$1</h1>");
+
+            // Bold: **text** -> <strong>text</strong>
+            html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+            // Bold alternate: __text__ -> <strong>text</strong>
+            html = html.replace(/__(.*?)__/g, "<strong>$1</strong>");
+
+            // Italic: *text* or _text_ -> <em>text</em>
+            html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
+            html = html.replace(/_(.*?)_/g, "<em>$1</em>");
+
+            // Process bullet lists and numbered lists line by line
+            let lines = html.split("\n");
+            let inList = false;
+            let inNumList = false;
+
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i].trim();
+
+                // Bullet list item (* or -)
+                if (line.startsWith("* ") || line.startsWith("- ")) {
+                    let content = line.substring(2);
+                    if (inNumList) {
+                        lines[i - 1] += "</ol>";
+                        inNumList = false;
+                    }
+                    if (!inList) {
+                        lines[i] = "<ul><li>" + content + "</li>";
+                        inList = true;
+                    } else {
+                        lines[i] = "<li>" + content + "</li>";
+                    }
+                }
+                // Numbered list item (1. )
+                else if (/^\d+\.\s(.*)/.test(line)) {
+                    let match = line.match(/^\d+\.\s(.*)/);
+                    let content = match[1];
+                    if (inList) {
+                        lines[i - 1] += "</ul>";
+                        inList = false;
+                    }
+                    if (!inNumList) {
+                        lines[i] = "<ol><li>" + content + "</li>";
+                        inNumList = true;
+                    } else {
+                        lines[i] = "<li>" + content + "</li>";
+                    }
+                }
+                // Regular paragraph line
+                else {
+                    if (inList) {
+                        lines[i - 1] += "</ul>";
+                        inList = false;
+                    }
+                    if (inNumList) {
+                        lines[i - 1] += "</ol>";
+                        inNumList = false;
+                    }
+                }
+            }
+
+            // Wrap up open tags
+            if (inList) {
+                lines[lines.length - 1] += "</ul>";
+            }
+            if (inNumList) {
+                lines[lines.length - 1] += "</ol>";
+            }
+
+            html = lines.join("\n");
+
+            // Formatting spaces and spacing breaks
+            html = html.replace(/\n\n/g, "<br><br>");
+            html = html.replace(/\n/g, "<br>");
+
+            // Clean up double spacing around list wrapper tags
+            html = html.replace(/<\/li><br>/g, "</li>");
+            html = html.replace(/<\/ul><br>/g, "</ul>");
+            html = html.replace(/<\/ol><br>/g, "</ol>");
+            html = html.replace(/<ul><br>/g, "<ul>");
+            html = html.replace(/<ol><br>/g, "<ol>");
+
+            return html;
+        }
     </script>
 </body>
+
 </html>

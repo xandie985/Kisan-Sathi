@@ -45,13 +45,14 @@ SEED_CONTACTS = [
     }
 ]
 
-# Emergency safety keywords (Hindi and English)
+# Emergency safety keywords (Hindi, Hinglish, and English)
 SAFETY_KEYWORDS = [
-    r"zahar", r"poison", r"जहर", r"कीटनाशक जहर",
-    r"suicide", r"आत्महत्या", r"फांसी", r"phansi",
-    r"debt distress", r"कर्ज", r"accident", r"दुर्घटना",
-    r"crop failure shock", r"हताश", r"निराश",
-    r"जान देने", r"मरने", r"तनाव", r"परेशान", r"कर्जा", r"उधार"
+    r"zahar", r"zehar", r"jeher", r"poison", r"जहर", r"कीटनाशक",
+    r"suicid", r"aatmahatya", r"आत्महत्या", r"फांसी", r"phansi", r"phansy", r"khudkushi",
+    r"debt", r"distress", r"depress", r"depression", r"stress", r"anxiety",
+    r"accident", r"दुर्घटना", r"crop failure", r"shock", r"हताश", r"निराश",
+    r"जान देने", r"मरने", r"तनाव", r"परेशान", r"परेशानी", r"कर्जा", r"कर्ज", r"उधार", r"उधारी",
+    r"kill myself", r"end my life", r"marna", r"marne"
 ]
 
 def load_contacts():

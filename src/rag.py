@@ -61,8 +61,8 @@ def retrieve_guides(query_text, crop_name, lang="hi"):
     
     # Take top-2 matching guides
     for idx, (score, guide) in enumerate(matches[:2]):
-        title = guide["title_hi"] if lang == "hi" else guide["title_en"]
-        content = guide["content_hi"] if lang == "hi" else guide["content_en"]
+        title = guide["title_en"] if lang in ["en", "hinglish"] else guide["title_hi"]
+        content = guide["content_en"] if lang in ["en", "hinglish"] else guide["content_hi"]
         topic = guide["topic"]
         
         grounding_parts.append(

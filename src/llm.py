@@ -3,7 +3,10 @@ import time
 import requests
 import json
 import base64
+import threading
 from PIL import Image
+
+_model_lock = threading.Lock()
 
 # Backend configuration via environment variable. Defaults to auto-detected or "mock"
 try:
@@ -114,24 +117,170 @@ def encode_image_to_base64(image_path):
         print(f"[llm.py] Error encoding image: {e}")
         return None
 
-def mock_transcribe_audio(audio_path, prompt=""):
-    """Simulates ASR (speech-to-text) offline transcription for the demo."""
+# --- Whisper.cpp ASR (Speech-to-Text) ---
+_whisper_model = None
+
+def _init_whisper():
+    """Lazy initialization of whisper.cpp model for offline ASR."""
+    global _whisper_model
+    if _whisper_model is not None:
+        return _whisper_model
+    
+    try:
+        from pywhispercpp.model import Model as WhisperModel
+        # Use multilingual 'tiny' model (~75MB) for Hindi/English support.
+        # Auto-downloads GGML weights on first run, then fully offline.
+        print("[llm.py] Loading whisper.cpp 'tiny' model for ASR...")
+        _whisper_model = WhisperModel(
+            'tiny',
+            n_threads=2 if not os.environ.get("SPACE_ID") else 1
+        )
+        print("[llm.py] whisper.cpp ASR model loaded successfully!")
+        return _whisper_model
+    except ImportError:
+        print("[llm.py] pywhispercpp not installed. ASR will use mock fallback.")
+        return None
+    except Exception as e:
+        print(f"[llm.py] Error loading whisper.cpp ASR model: {e}")
+        return None
+
+def transcribe_audio(audio_path, prompt=""):
+    """
+    Transcribe audio file to text using whisper.cpp (offline, lightweight).
+    Falls back to mock transcription if whisper.cpp is unavailable.
+    """
+    if not audio_path or not os.path.exists(audio_path):
+        print("[llm.py] Audio file not found, using mock ASR.")
+        return _mock_transcribe_audio(prompt)
+    
+    whisper = _init_whisper()
+    if whisper is None:
+        print("[llm.py] whisper.cpp unavailable, using mock ASR fallback.")
+        return _mock_transcribe_audio(prompt)
+    
+    temp_wav_path = None
+    try:
+        # Transcode any audio format (MP3, FLAC, etc.) to 16kHz mono WAV using miniaudio
+        try:
+            import miniaudio
+            import wave
+            print(f"[llm.py] Decoding and resampling audio to 16kHz mono WAV using miniaudio...")
+            sound = miniaudio.decode_file(audio_path, nchannels=1, sample_rate=16000)
+            
+            # Save to temp WAV file
+            temp_wav_path = audio_path + ".temp_16k.wav"
+            with wave.open(temp_wav_path, "wb") as wav_file:
+                wav_file.setnchannels(1)
+                wav_file.setsampwidth(2)  # 16-bit PCM
+                wav_file.setframerate(16000)
+                wav_file.writeframes(sound.samples)
+            
+            audio_path = temp_wav_path
+            print(f"[llm.py] Resampled audio saved to: {audio_path}")
+        except ImportError:
+            print("[llm.py] miniaudio not installed. Passing audio file directly to whisper.cpp.")
+        except Exception as e:
+            print(f"[llm.py] miniaudio transcoding failed: {e}. Passing original file directly.")
+
+        print(f"[llm.py] Transcribing audio: {audio_path}")
+        segments = whisper.transcribe(audio_path)
+        transcription = " ".join([seg.text.strip() for seg in segments]).strip()
+        
+        # Cleanup temp WAV file if created
+        if temp_wav_path and os.path.exists(temp_wav_path):
+            try: os.remove(temp_wav_path)
+            except: pass
+            
+        if not transcription:
+            print("[llm.py] Whisper returned empty transcription, using mock fallback.")
+            return _mock_transcribe_audio(prompt)
+        
+        print(f"[llm.py] ASR Transcription: \"{transcription}\"")
+        return transcription
+    except Exception as e:
+        # Cleanup temp WAV file on exception
+        if temp_wav_path and os.path.exists(temp_wav_path):
+            try: os.remove(temp_wav_path)
+            except: pass
+        print(f"[llm.py] Error during whisper.cpp transcription: {e}")
+        return _mock_transcribe_audio(prompt)
+
+def _mock_transcribe_audio(prompt=""):
+    """Mock ASR fallback when whisper.cpp is not available."""
     prompt_lower = str(prompt).lower() if prompt else ""
     if "potato" in prompt_lower or "आलू" in prompt_lower:
         return "आलू में झुलसा रोग (blight) से कैसे बचाएं?"
     elif "wheat" in prompt_lower or "गेहूं" in prompt_lower:
         return "गेहूं में पीलापन आ रहा है, क्या करूँ?"
     else:
-        # Fallback based on calendar/default
         return "फसल की सिंचाई करने का सही समय और तरीका क्या है?"
 
-def generate_mock(prompt, system="", image_path=None, audio_path=None):
+# Keep backward-compatible alias
+mock_transcribe_audio = _mock_transcribe_audio
+
+def generate_mock(prompt, system="", image_path=None, audio_path=None, history=None):
     """Simulate streaming for the mock backend."""
+    import re
     response = ""
     
-    # 1. Handle Voice Audio Mock ASR
+    # 0. Check if this is a structured data extraction query (from ledger)
+    if "precise data extractor" in system.lower() or "json format" in system.lower():
+        date_val = "today"
+        date_match = re.search(r"(\d{1,2}\s+[a-zA-Z]+(?:\s+\d{4})?)", prompt, re.IGNORECASE)
+        if date_match:
+            date_val = date_match.group(1)
+        else:
+            if "कल" in prompt:
+                date_val = "yesterday"
+            elif "आज" in prompt:
+                date_val = "today"
+                
+        price_val = 0
+        numbers = re.findall(r"\b\d+\b", prompt)
+        price_match = re.search(r"(\d+)\s*(?:rupees|rs|me|में|रुपये|रूपए|रूपये|\s|$)", prompt, re.IGNORECASE)
+        if price_match:
+            price_val = int(price_match.group(1))
+        elif numbers:
+            valid_nums = [int(n) for n in numbers if not (2020 <= int(n) <= 2040)]
+            if valid_nums:
+                price_val = valid_nums[-1]
+                
+        qty_val = "1 unit"
+        qty_match = re.search(r"(\d+\s*(?:kilo|kg|kilo|किलो|किग्रा|bags|बोरी|बोरा|unit|लीटर|litre|l))", prompt, re.IGNORECASE)
+        if qty_match:
+            qty_val = qty_match.group(1)
+        elif numbers:
+            valid_nums = [int(n) for n in numbers if not (2020 <= int(n) <= 2040) and int(n) != price_val]
+            if valid_nums:
+                qty_val = f"{valid_nums[0]} unit"
+                
+        item_val = "Crop"
+        items_list = ["rice", "wheat", "potato", "urea", "fertilizer", "seed", "धान", "चावल", "गेहूं", "गेहूँ", "आलू", "यूरिया", "खाद", "बीज"]
+        for it in items_list:
+            if it in prompt.lower():
+                item_val = it
+                break
+        
+        type_val = "sale"
+        if any(w in prompt.lower() for w in ["bought", "purchased", "खरीदा", "kharida", "buy", "purchase"]):
+            type_val = "purchase"
+        elif any(w in prompt.lower() for w in ["sold", "becha", "बेचा", "sale", "sell"]):
+            type_val = "sale"
+            
+        data = {
+            "date": date_val,
+            "item": item_val,
+            "qty": qty_val,
+            "price": price_val,
+            "type": type_val
+        }
+        
+        yield json.dumps(data)
+        return
+
+    # 1. Handle Voice Audio ASR (whisper.cpp with mock fallback)
     if audio_path:
-        transcription = mock_transcribe_audio(audio_path, prompt)
+        transcription = transcribe_audio(audio_path, prompt)
         response += f"[🎙️ **आवाज का अनुवाद (ASR):** \"{transcription}\"]\n\n"
         prompt = transcription
         
@@ -205,6 +354,15 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None):
                 "type": "sale" if ("बेचा" in prompt_lower or "sold" in prompt_lower) else "purchase"
             }
             response = f"JSON_OUTPUT: {json.dumps(data)}"
+        elif "what were my last messages" in prompt_lower or "last message" in prompt_lower or "pichle message" in prompt_lower or "pichle sandesh" in prompt_lower:
+            if history:
+                user_msgs = [msg["content"] for msg in history if msg.get("role") == "user"]
+                if user_msgs:
+                    response += "Your last messages were:\n" + "\n".join(f"- {m}" for m in user_msgs)
+                else:
+                    response += "I don't see any previous messages in our history."
+            else:
+                response += "I don't have access to your chat history right now."
         else:
             response += (
                 "नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता हूँ।\n"
@@ -215,110 +373,127 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None):
         yield word + " "
         time.sleep(0.04)
 
-def generate_ollama(prompt, system="", image_path=None, audio_path=None):
-    """Query the local Ollama server running Gemma 4 E2B."""
-    url = "http://localhost:11434/api/generate"
-    headers = {"Content-Type": "application/json"}
-    
-    # Prepend voice transcription if audio is supplied
-    voice_prefix = ""
-    if audio_path:
-        transcription = mock_transcribe_audio(audio_path, prompt)
-        voice_prefix = f"[🎙️ **आवाज का अनुवाद (ASR):** \"{transcription}\"]\n\n"
-        prompt = f"The user asked by voice: '{transcription}'. Response to this query."
-
-    # Prepare Vision Inputs
-    images = []
-    if image_path:
-        downscaled_path = downscale_image(image_path)
-        base64_img = encode_image_to_base64(downscaled_path)
-        if base64_img:
-            images.append(base64_img)
-            prompt = f"Analyze the uploaded crop image and answer: {prompt}"
-
-    full_prompt = f"{system}\n\nUser: {prompt}\nAssistant:" if system else prompt
-    
-    payload = {
-        "model": "gemma4:e2b",
-        "prompt": full_prompt,
-        "stream": True,
-        "options": {
-            "think": False,  # Speed-up
-            "temperature": 0.3,
-            "top_p": 0.9
-        }
-    }
-    
-    if images:
-        payload["images"] = images
-
-    try:
-        response = requests.post(url, headers=headers, json=payload, stream=True, timeout=15)
-        if response.status_code != 200:
-            yield f"Error: Ollama returned status code {response.status_code}."
-            return
-            
-        if voice_prefix:
-            yield voice_prefix
-        for line in response.iter_lines():
-            if line:
-                chunk = json.loads(line.decode('utf-8'))
-                text = chunk.get("response", "")
-                yield text
-    except requests.exceptions.ConnectionError:
-        yield "Error: Could not connect to local Ollama. Make sure 'ollama serve' is running."
-    except Exception as e:
-        yield f"Error calling Ollama: {e}"
-
-def generate_llama_cpp(prompt, system="", image_path=None, audio_path=None):
-    """Query the in-process llama-cpp-python model."""
-    model = init_llama_cpp()
-    if model is None:
-        print("[llm.py] Fallback to mock backend.")
-        for chunk in generate_mock(prompt, system, image_path, audio_path):
+def generate_llama_cpp(prompt, system="", image_path=None, audio_path=None, history=None):
+    """Query the in-process llama-cpp-python model with a timeout fallback to mock."""
+    # 1. Fallback if llama_cpp is disabled (too slow or failed)
+    if getattr(generate_llama_cpp, "disabled", False):
+        print("[llm.py] llama_cpp is disabled (too slow or failed). Using mock backend.")
+        for chunk in generate_mock(prompt, system, image_path, audio_path, history):
             yield chunk
         return
 
-    # Prepend voice transcription if audio is supplied
-    voice_prefix = ""
-    if audio_path:
-        transcription = mock_transcribe_audio(audio_path, prompt)
-        voice_prefix = f"[🎙️ **आवाज का अनुवाद (ASR):** \"{transcription}\"]\n\n"
-        prompt = f"The user asked by voice: '{transcription}'. Response to this query."
+    # Acquire lock to prevent concurrent context corruption in llama.cpp
+    acquired = _model_lock.acquire(blocking=True)
+    if not acquired:
+        print("[llm.py] Could not acquire model lock. Falling back to mock.")
+        for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+            yield chunk
+        return
 
-    if image_path:
-        # Note: Llama GGUF text-only files do not support direct image projection without mmproj.
-        # We append a placeholder in the text so the LLM knows an image was submitted.
-        prompt = f"[📸 छवि अपलोड की गई है / Image uploaded] {prompt}"
-
-    formatted_prompt = f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
-    
     try:
-        response = model(
-            formatted_prompt,
-            max_tokens=512,
-            temperature=0.3,
-            top_p=0.9,
-            stream=True
-        )
+        start_time = time.time()
         
-        if voice_prefix:
-            yield voice_prefix
-        for chunk in response:
-            text = chunk['choices'][0]['text']
-            yield text
-    except Exception as e:
-        yield f"Error running llama.cpp: {e}"
+        # Let's time how long it takes to get the model or if it hangs
+        model = None
+        try:
+            model = init_llama_cpp()
+        except Exception as e:
+            print(f"[llm.py] Exception during init_llama_cpp: {e}")
+            
+        if model is None:
+            print("[llm.py] Fallback to mock backend.")
+            for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+                yield chunk
+            return
 
-def generate(prompt, system="", image_path=None, audio_path=None, stream=True):
+        # Check if initialization took too long (exceeds 35s limit, indicating slow CPU)
+        init_duration = time.time() - start_time
+        if init_duration > 35.0:
+            print(f"[llm.py] Warning: Model loading took {init_duration:.2f}s (exceeded 35s limit). Disabling llama_cpp and falling back to mock backend.")
+            generate_llama_cpp.disabled = True
+            for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+                yield chunk
+            return
+
+        # Prepend voice transcription if audio is supplied
+        voice_prefix = ""
+        if audio_path:
+            transcription = transcribe_audio(audio_path, prompt)
+            voice_prefix = f"[🎙️ **आवाज का अनुवाद (ASR):** \"{transcription}\"]\n\n"
+            prompt = f"The user asked by voice: '{transcription}'. Response to this query."
+
+        if image_path:
+            # Note: Llama GGUF text-only files do not support direct image projection without mmproj.
+            # We append a placeholder in the text so the LLM knows an image was submitted.
+            prompt = f"[📸 छवि अपलोड की गई है / Image uploaded] {prompt}"
+
+        formatted_prompt = f"<|im_start|>system\n{system}<|im_end|>\n"
+        if history:
+            for msg in history:
+                role = msg.get("role", "user")
+                content = msg.get("content", "")
+                formatted_prompt += f"<|im_start|>{role}\n{content}<|im_end|>\n"
+        formatted_prompt += f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
+        
+        print(f"\n--- [llama.cpp INPUT PROMPT] ---\n{formatted_prompt}\n--------------------------------")
+        print("--- [llama.cpp STREAMING RESPONSE] ---")
+        try:
+            response = model(
+                formatted_prompt,
+                max_tokens=512,
+                temperature=0.3,
+                top_p=0.9,
+                stream=True
+            )
+            
+            # Measure prompt prefill / first token time.
+            # If it takes more than 30 seconds, fall back to mock.
+            first_token_timeout = 30.0
+            response_iter = iter(response)
+            
+            first_chunk_start = time.time()
+            try:
+                first_chunk = next(response_iter)
+            except StopIteration:
+                first_chunk = None
+                
+            prefill_duration = time.time() - first_chunk_start
+            if prefill_duration > first_token_timeout:
+                print(f"[llm.py] Prompt evaluation took {prefill_duration:.2f}s (exceeded {first_token_timeout}s limit). Disabling llama_cpp and falling back to mock.")
+                generate_llama_cpp.disabled = True
+                for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+                    yield chunk
+                return
+
+            if voice_prefix:
+                yield voice_prefix
+                
+            if first_chunk:
+                text = first_chunk['choices'][0]['text']
+                cleaned = text.replace("<|im_end|>", "")
+                print(cleaned, end="", flush=True)
+                yield cleaned
+
+            for chunk in response_iter:
+                text = chunk['choices'][0]['text']
+                cleaned = text.replace("<|im_end|>", "")
+                print(cleaned, end="", flush=True)
+                yield cleaned
+            print("\n--------------------------------------")
+        except Exception as e:
+            print(f"[llm.py] Error running llama.cpp: {e}. Falling back to mock.")
+            for chunk in generate_mock(prompt, system, image_path, audio_path, history):
+                yield chunk
+    finally:
+        _model_lock.release()
+
+def generate(prompt, system="", image_path=None, audio_path=None, history=None, stream=True):
     """Entry point for LLM generation supporting text, image, and voice inputs."""
     print(f"[llm.py] Using backend: {BACKEND}")
-    if BACKEND == "ollama":
-        generator = generate_ollama(prompt, system, image_path, audio_path)
-    elif BACKEND == "llama_cpp":
-        generator = generate_llama_cpp(prompt, system, image_path, audio_path)
+    if BACKEND == "llama_cpp":
+        generator = generate_llama_cpp(prompt, system, image_path, audio_path, history)
     else: # mock
-        generator = generate_mock(prompt, system, image_path, audio_path)
+        generator = generate_mock(prompt, system, image_path, audio_path, history)
         
     if stream:
         return generator
