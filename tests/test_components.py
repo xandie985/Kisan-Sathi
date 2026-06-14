@@ -95,12 +95,69 @@ def test_contacts_categorized():
     assert "Local (Kanpur Dehat) / स्थानीय संपर्क" in categories
     print("[PASS] Categorized contacts database integrity passed!")
 
+def test_generate_mock_ledger():
+    print("[TEST] Testing generate_mock with ledger extraction query...")
+    stream = llm.generate_mock(
+        prompt="aaj maine 1200 rupay me 5 kg cotton khareeda",
+        system="json format precise data extractor"
+    )
+    result = "".join(list(stream))
+    import json
+    parsed = json.loads(result)
+    assert "cotton" in parsed["item"].lower()
+    assert parsed["price"] == 1200
+    assert "5 kg" in parsed["qty"]
+    assert parsed["type"] == "purchase"
+    assert parsed["date"] != "00 rupay"
+    print("[PASS] generate_mock ledger extraction verified!")
+
+def test_generate_mock_history_recall():
+    print("[TEST] Testing generate_mock history recall (last questions query)...")
+    history = [
+        {"role": "user", "content": "गेहूं में पीलापन क्यों आता है?"},
+        {"role": "assistant", "content": "नाइट्रोजन की कमी से पीलापन होता है।"},
+        {"role": "user", "content": "सिंचाई कब करनी चाहिए?"},
+        {"role": "assistant", "content": "बुवाई के 21-25 दिन बाद CRI सिंचाई करें।"},
+    ]
+    # English variant
+    stream = llm.generate_mock("what were my last questions?", history=history)
+    result = "".join(list(stream))
+    assert "पीलापन" in result or "सिंचाई" in result, f"Expected history questions in result, got: {result[:200]}"
+
+    # Hindi variant
+    stream = llm.generate_mock("मेरे पिछले सवाल क्या थे?", history=history)
+    result = "".join(list(stream))
+    assert "पीलापन" in result or "सिंचाई" in result, f"Expected history questions in result, got: {result[:200]}"
+    print("[PASS] History recall test passed!")
+
+def test_generate_mock_context_aware_fallback():
+    print("[TEST] Testing generate_mock context-aware fallback (unrecognized topic with history)...")
+    history = [
+        {"role": "user", "content": "Hello"},
+        {"role": "assistant", "content": "नमस्ते! मैं किसान साथी हूँ।"},
+    ]
+    # An unrecognized query with history should NOT return the welcome message
+    stream = llm.generate_mock("sugarcane ki kheti kaise karein?", history=history)
+    result = "".join(list(stream))
+    # Should NOT be the generic welcome message
+    assert "नमस्ते! मैं आपका किसान साथी हूँ।" not in result, (
+        f"Should not return generic welcome message when history is present, got: {result[:200]}"
+    )
+    # Should reference the previous conversation
+    assert "Hello" in result or "विवरण" in result or "समझ" in result, (
+        f"Expected context-aware response, got: {result[:200]}"
+    )
+    print("[PASS] Context-aware fallback test passed!")
+
 if __name__ == "__main__":
     print("--- Running Kisan-Sathi Core Verification ---")
     try:
         test_llm_mock()
         test_emergency_router()
         test_ledger_parser()
+        test_generate_mock_ledger()
+        test_generate_mock_history_recall()
+        test_generate_mock_context_aware_fallback()
         test_onboarding()
         test_proactive_nudge()
         test_contacts_categorized()

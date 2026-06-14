@@ -225,19 +225,29 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None, history=N
     
     # 0. Check if this is a structured data extraction query (from ledger)
     if "precise data extractor" in system.lower() or "json format" in system.lower():
-        date_val = "today"
-        date_match = re.search(r"(\d{1,2}\s+[a-zA-Z]+(?:\s+\d{4})?)", prompt, re.IGNORECASE)
+        import datetime
+        date_val = datetime.date.today().strftime("%Y-%m-%d")
+        
+        # Months pattern to avoid matching rupees or other words as dates
+        months_pattern = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december|जनवरी|फ़रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर)"
+        date_match = re.search(r"(\d{1,2}\s+" + months_pattern + r"(?:\s+\d{4})?)", prompt, re.IGNORECASE)
+        
         if date_match:
             date_val = date_match.group(1)
         else:
-            if "कल" in prompt:
-                date_val = "yesterday"
-            elif "आज" in prompt:
-                date_val = "today"
+            # Check for standard date formats
+            fmt_match = re.search(r"(\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})", prompt)
+            if fmt_match:
+                date_val = fmt_match.group(1)
+            else:
+                if any(w in prompt.lower() for w in ["yesterday", "kal", "कल"]):
+                    date_val = (datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+                elif any(w in prompt.lower() for w in ["today", "aaj", "आज"]):
+                    date_val = datetime.date.today().strftime("%Y-%m-%d")
                 
         price_val = 0
         numbers = re.findall(r"\b\d+\b", prompt)
-        price_match = re.search(r"(\d+)\s*(?:rupees|rs|me|में|रुपये|रूपए|रूपये|\s|$)", prompt, re.IGNORECASE)
+        price_match = re.search(r"(\d+)\s*(?:rupees|rupee|rupay|rs|inr|me|में|रुपये|रुपए|रुपयों|रू|रु|\s|$)", prompt, re.IGNORECASE)
         if price_match:
             price_val = int(price_match.group(1))
         elif numbers:
@@ -246,7 +256,7 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None, history=N
                 price_val = valid_nums[-1]
                 
         qty_val = "1 unit"
-        qty_match = re.search(r"(\d+\s*(?:kilo|kg|kilo|किलो|किग्रा|bags|बोरी|बोरा|unit|लीटर|litre|l))", prompt, re.IGNORECASE)
+        qty_match = re.search(r"(\d+\s*(?:kilo|kg|kilos|kila|किलो|किग्रा|bags|bag|बोरी|बोरा|unit|units|लीटर|litre|l|liters))", prompt, re.IGNORECASE)
         if qty_match:
             qty_val = qty_match.group(1)
         elif numbers:
@@ -255,16 +265,22 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None, history=N
                 qty_val = f"{valid_nums[0]} unit"
                 
         item_val = "Crop"
-        items_list = ["rice", "wheat", "potato", "urea", "fertilizer", "seed", "धान", "चावल", "गेहूं", "गेहूँ", "आलू", "यूरिया", "खाद", "बीज"]
-        for it in items_list:
-            if it in prompt.lower():
-                item_val = it
-                break
+        # Try to extract the item coming right after the quantity (e.g. "5 kg cotton", "1 bag urea")
+        item_match = re.search(r"\b\d+\s*(?:kilo|kg|kilos|kila|किलो|किग्रा|bags|bag|बोरी|बोरा|unit|units|लीटर|litre|l|liters)\s+(?:of\s+)?([a-zA-Z\u0900-\u097F]+)", prompt, re.IGNORECASE)
+        if item_match:
+            item_val = item_match.group(1).strip()
+        else:
+            # Fallback to predefined lists
+            items_list = ["rice", "wheat", "potato", "cotton", "urea", "fertilizer", "seed", "pesticide", "धान", "चावल", "गेहूं", "गेहूँ", "आलू", "कपास", "यूरिया", "खाद", "बीज", "कीटनाशक"]
+            for it in items_list:
+                if it in prompt.lower():
+                    item_val = it
+                    break
         
         type_val = "sale"
-        if any(w in prompt.lower() for w in ["bought", "purchased", "खरीदा", "kharida", "buy", "purchase"]):
+        if any(w in prompt.lower() for w in ["bought", "purchased", "खरीदा", "kharida", "khareeda", "kharid", "khareed", "buy", "purchase"]):
             type_val = "purchase"
-        elif any(w in prompt.lower() for w in ["sold", "becha", "बेचा", "sale", "sell"]):
+        elif any(w in prompt.lower() for w in ["sold", "becha", "बेचा", "sale", "sell", "bech"]):
             type_val = "sale"
             
         data = {
@@ -354,20 +370,45 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None, history=N
                 "type": "sale" if ("बेचा" in prompt_lower or "sold" in prompt_lower) else "purchase"
             }
             response = f"JSON_OUTPUT: {json.dumps(data)}"
-        elif "what were my last messages" in prompt_lower or "last message" in prompt_lower or "pichle message" in prompt_lower or "pichle sandesh" in prompt_lower:
+        elif any(kw in prompt_lower for kw in [
+            "what were my last", "last message", "last question",
+            "pichle message", "pichle sandesh", "pichle sawal",
+            "pichla sawaal", "मेरे पिछले", "पिछले सवाल", "पिछला सवाल",
+            "पिछले संदेश", "पिछला संदेश", "क्या पूछा था", "kya poocha tha",
+            "mera pichla", "what did i ask", "what did i say"
+        ]):
             if history:
                 user_msgs = [msg["content"] for msg in history if msg.get("role") == "user"]
                 if user_msgs:
-                    response += "Your last messages were:\n" + "\n".join(f"- {m}" for m in user_msgs)
+                    numbered = "\n".join(f"{i+1}. {m}" for i, m in enumerate(user_msgs))
+                    response += f"आपने पहले ये सवाल पूछे थे (Your previous questions):\n{numbered}"
                 else:
-                    response += "I don't see any previous messages in our history."
+                    response += "अभी तक कोई पिछला सवाल नहीं मिला। (No previous messages found in history.)"
             else:
-                response += "I don't have access to your chat history right now."
+                response += "मुझे अभी आपकी पिछली बातचीत की जानकारी नहीं है। (I don't have access to your chat history right now.)"
         else:
-            response += (
-                "नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता हूँ।\n"
-                "आप मुझसे गेहूं या आलू की खेती के बारे में सवाल पूछ सकते हैं, या कोई बिक्री दर्ज करने के लिए कह सकते हैं।"
-            )
+            # Context-aware fallback: use history if available, else generic help prompt
+            if history:
+                recent_user_msgs = [msg["content"] for msg in history if msg.get("role") == "user"]
+                recent_bot_msgs  = [msg["content"] for msg in history if msg.get("role") == "assistant"]
+                if recent_user_msgs:
+                    last_q = recent_user_msgs[-1]
+                    response += (
+                        f"मैं आपकी बात समझ रहा हूँ। आपने पहले पूछा था: \"{last_q}\"\n\n"
+                        "कृपया अधिक विवरण दें — जैसे फसल का नाम, समस्या या जानकारी जो आप चाहते हैं, "
+                        "ताकि मैं आपको सटीक सलाह दे सकूँ।\n"
+                        "(Please provide more details — crop name, problem or info needed — so I can give you precise advice.)"
+                    )
+                else:
+                    response += (
+                        "मैं आपकी किस विषय में मदद कर सकता हूँ?\n"
+                        "कृपया बताएं: फसल का नाम, समस्या (जैसे रोग, सिंचाई, खाद) या बहीखाता दर्ज करना।"
+                    )
+            else:
+                response += (
+                    "नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता हूँ।\n"
+                    "आप मुझसे गेहूं या आलू की खेती के बारे में सवाल पूछ सकते हैं, या कोई बिक्री दर्ज करने के लिए कह सकते हैं।"
+                )
         
     for word in response.split(" "):
         yield word + " "
@@ -406,10 +447,10 @@ def generate_llama_cpp(prompt, system="", image_path=None, audio_path=None, hist
                 yield chunk
             return
 
-        # Check if initialization took too long (exceeds 35s limit, indicating slow CPU)
+        # Check if initialization took too long (exceeds 60s limit, indicating slow CPU)
         init_duration = time.time() - start_time
-        if init_duration > 35.0:
-            print(f"[llm.py] Warning: Model loading took {init_duration:.2f}s (exceeded 35s limit). Disabling llama_cpp and falling back to mock backend.")
+        if init_duration > 60.0:
+            print(f"[llm.py] Warning: Model loading took {init_duration:.2f}s (exceeded 60s limit). Disabling llama_cpp and falling back to mock backend.")
             generate_llama_cpp.disabled = True
             for chunk in generate_mock(prompt, system, image_path, audio_path, history):
                 yield chunk
@@ -447,8 +488,8 @@ def generate_llama_cpp(prompt, system="", image_path=None, audio_path=None, hist
             )
             
             # Measure prompt prefill / first token time.
-            # If it takes more than 30 seconds, fall back to mock.
-            first_token_timeout = 30.0
+            # If it takes more than 60 seconds, fall back to mock.
+            first_token_timeout = 60.0
             response_iter = iter(response)
             
             first_chunk_start = time.time()
