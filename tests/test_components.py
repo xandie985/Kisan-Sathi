@@ -95,12 +95,29 @@ def test_contacts_categorized():
     assert "Local (Kanpur Dehat) / स्थानीय संपर्क" in categories
     print("[PASS] Categorized contacts database integrity passed!")
 
+def test_generate_mock_ledger():
+    print("[TEST] Testing generate_mock with ledger extraction query...")
+    stream = llm.generate_mock(
+        prompt="aaj maine 1200 rupay me 5 kg cotton khareeda",
+        system="json format precise data extractor"
+    )
+    result = "".join(list(stream))
+    import json
+    parsed = json.loads(result)
+    assert "cotton" in parsed["item"].lower()
+    assert parsed["price"] == 1200
+    assert "5 kg" in parsed["qty"]
+    assert parsed["type"] == "purchase"
+    assert parsed["date"] != "00 rupay"
+    print("[PASS] generate_mock ledger extraction verified!")
+
 if __name__ == "__main__":
     print("--- Running Kisan-Sathi Core Verification ---")
     try:
         test_llm_mock()
         test_emergency_router()
         test_ledger_parser()
+        test_generate_mock_ledger()
         test_onboarding()
         test_proactive_nudge()
         test_contacts_categorized()

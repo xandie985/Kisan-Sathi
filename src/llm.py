@@ -225,19 +225,29 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None, history=N
     
     # 0. Check if this is a structured data extraction query (from ledger)
     if "precise data extractor" in system.lower() or "json format" in system.lower():
-        date_val = "today"
-        date_match = re.search(r"(\d{1,2}\s+[a-zA-Z]+(?:\s+\d{4})?)", prompt, re.IGNORECASE)
+        import datetime
+        date_val = datetime.date.today().strftime("%Y-%m-%d")
+        
+        # Months pattern to avoid matching rupees or other words as dates
+        months_pattern = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december|जनवरी|फ़रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर)"
+        date_match = re.search(r"(\d{1,2}\s+" + months_pattern + r"(?:\s+\d{4})?)", prompt, re.IGNORECASE)
+        
         if date_match:
             date_val = date_match.group(1)
         else:
-            if "कल" in prompt:
-                date_val = "yesterday"
-            elif "आज" in prompt:
-                date_val = "today"
+            # Check for standard date formats
+            fmt_match = re.search(r"(\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})", prompt)
+            if fmt_match:
+                date_val = fmt_match.group(1)
+            else:
+                if any(w in prompt.lower() for w in ["yesterday", "kal", "कल"]):
+                    date_val = (datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+                elif any(w in prompt.lower() for w in ["today", "aaj", "आज"]):
+                    date_val = datetime.date.today().strftime("%Y-%m-%d")
                 
         price_val = 0
         numbers = re.findall(r"\b\d+\b", prompt)
-        price_match = re.search(r"(\d+)\s*(?:rupees|rs|me|में|रुपये|रूपए|रूपये|\s|$)", prompt, re.IGNORECASE)
+        price_match = re.search(r"(\d+)\s*(?:rupees|rupee|rupay|rs|inr|me|में|रुपये|रुपए|रुपयों|रू|रु|\s|$)", prompt, re.IGNORECASE)
         if price_match:
             price_val = int(price_match.group(1))
         elif numbers:
@@ -246,7 +256,7 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None, history=N
                 price_val = valid_nums[-1]
                 
         qty_val = "1 unit"
-        qty_match = re.search(r"(\d+\s*(?:kilo|kg|kilo|किलो|किग्रा|bags|बोरी|बोरा|unit|लीटर|litre|l))", prompt, re.IGNORECASE)
+        qty_match = re.search(r"(\d+\s*(?:kilo|kg|kilos|kila|किलो|किग्रा|bags|bag|बोरी|बोरा|unit|units|लीटर|litre|l|liters))", prompt, re.IGNORECASE)
         if qty_match:
             qty_val = qty_match.group(1)
         elif numbers:
@@ -255,16 +265,22 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None, history=N
                 qty_val = f"{valid_nums[0]} unit"
                 
         item_val = "Crop"
-        items_list = ["rice", "wheat", "potato", "urea", "fertilizer", "seed", "धान", "चावल", "गेहूं", "गेहूँ", "आलू", "यूरिया", "खाद", "बीज"]
-        for it in items_list:
-            if it in prompt.lower():
-                item_val = it
-                break
+        # Try to extract the item coming right after the quantity (e.g. "5 kg cotton", "1 bag urea")
+        item_match = re.search(r"\b\d+\s*(?:kilo|kg|kilos|kila|किलो|किग्रा|bags|bag|बोरी|बोरा|unit|units|लीटर|litre|l|liters)\s+(?:of\s+)?([a-zA-Z\u0900-\u097F]+)", prompt, re.IGNORECASE)
+        if item_match:
+            item_val = item_match.group(1).strip()
+        else:
+            # Fallback to predefined lists
+            items_list = ["rice", "wheat", "potato", "cotton", "urea", "fertilizer", "seed", "pesticide", "धान", "चावल", "गेहूं", "गेहूँ", "आलू", "कपास", "यूरिया", "खाद", "बीज", "कीटनाशक"]
+            for it in items_list:
+                if it in prompt.lower():
+                    item_val = it
+                    break
         
         type_val = "sale"
-        if any(w in prompt.lower() for w in ["bought", "purchased", "खरीदा", "kharida", "buy", "purchase"]):
+        if any(w in prompt.lower() for w in ["bought", "purchased", "खरीदा", "kharida", "khareeda", "kharid", "khareed", "buy", "purchase"]):
             type_val = "purchase"
-        elif any(w in prompt.lower() for w in ["sold", "becha", "बेचा", "sale", "sell"]):
+        elif any(w in prompt.lower() for w in ["sold", "becha", "बेचा", "sale", "sell", "bech"]):
             type_val = "sale"
             
         data = {
