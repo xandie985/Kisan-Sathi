@@ -559,11 +559,11 @@ async def post_ask(
             history=history_list,
             stream=True
         )
-        
+        import re
         for chunk in response_stream:
             if chunk.startswith("JSON_OUTPUT:"):
                 continue
-            cleaned_chunk = chunk.replace("<|im_end|>", "")
+            cleaned_chunk = re.sub(r'\|?<\|im_(?:end|start)\|>', '', chunk)
             yield cleaned_chunk
             await asyncio.sleep(0.01)
             
