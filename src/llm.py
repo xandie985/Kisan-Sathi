@@ -370,20 +370,45 @@ def generate_mock(prompt, system="", image_path=None, audio_path=None, history=N
                 "type": "sale" if ("बेचा" in prompt_lower or "sold" in prompt_lower) else "purchase"
             }
             response = f"JSON_OUTPUT: {json.dumps(data)}"
-        elif "what were my last messages" in prompt_lower or "last message" in prompt_lower or "pichle message" in prompt_lower or "pichle sandesh" in prompt_lower:
+        elif any(kw in prompt_lower for kw in [
+            "what were my last", "last message", "last question",
+            "pichle message", "pichle sandesh", "pichle sawal",
+            "pichla sawaal", "मेरे पिछले", "पिछले सवाल", "पिछला सवाल",
+            "पिछले संदेश", "पिछला संदेश", "क्या पूछा था", "kya poocha tha",
+            "mera pichla", "what did i ask", "what did i say"
+        ]):
             if history:
                 user_msgs = [msg["content"] for msg in history if msg.get("role") == "user"]
                 if user_msgs:
-                    response += "Your last messages were:\n" + "\n".join(f"- {m}" for m in user_msgs)
+                    numbered = "\n".join(f"{i+1}. {m}" for i, m in enumerate(user_msgs))
+                    response += f"आपने पहले ये सवाल पूछे थे (Your previous questions):\n{numbered}"
                 else:
-                    response += "I don't see any previous messages in our history."
+                    response += "अभी तक कोई पिछला सवाल नहीं मिला। (No previous messages found in history.)"
             else:
-                response += "I don't have access to your chat history right now."
+                response += "मुझे अभी आपकी पिछली बातचीत की जानकारी नहीं है। (I don't have access to your chat history right now.)"
         else:
-            response += (
-                "नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता हूँ।\n"
-                "आप मुझसे गेहूं या आलू की खेती के बारे में सवाल पूछ सकते हैं, या कोई बिक्री दर्ज करने के लिए कह सकते हैं।"
-            )
+            # Context-aware fallback: use history if available, else generic help prompt
+            if history:
+                recent_user_msgs = [msg["content"] for msg in history if msg.get("role") == "user"]
+                recent_bot_msgs  = [msg["content"] for msg in history if msg.get("role") == "assistant"]
+                if recent_user_msgs:
+                    last_q = recent_user_msgs[-1]
+                    response += (
+                        f"मैं आपकी बात समझ रहा हूँ। आपने पहले पूछा था: \"{last_q}\"\n\n"
+                        "कृपया अधिक विवरण दें — जैसे फसल का नाम, समस्या या जानकारी जो आप चाहते हैं, "
+                        "ताकि मैं आपको सटीक सलाह दे सकूँ।\n"
+                        "(Please provide more details — crop name, problem or info needed — so I can give you precise advice.)"
+                    )
+                else:
+                    response += (
+                        "मैं आपकी किस विषय में मदद कर सकता हूँ?\n"
+                        "कृपया बताएं: फसल का नाम, समस्या (जैसे रोग, सिंचाई, खाद) या बहीखाता दर्ज करना।"
+                    )
+            else:
+                response += (
+                    "नमस्ते! मैं आपका किसान साथी हूँ। मैं आपको फसल प्रबंधन, सिंचाई, और बहीखाता (ledger) में मदद कर सकता हूँ।\n"
+                    "आप मुझसे गेहूं या आलू की खेती के बारे में सवाल पूछ सकते हैं, या कोई बिक्री दर्ज करने के लिए कह सकते हैं।"
+                )
         
     for word in response.split(" "):
         yield word + " "
