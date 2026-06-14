@@ -447,10 +447,10 @@ def generate_llama_cpp(prompt, system="", image_path=None, audio_path=None, hist
                 yield chunk
             return
 
-        # Check if initialization took too long (exceeds 60s limit, indicating slow CPU)
+        # Check if initialization took too long (exceeds 120s limit, indicating slow CPU)
         init_duration = time.time() - start_time
-        if init_duration > 60.0:
-            print(f"[llm.py] Warning: Model loading took {init_duration:.2f}s (exceeded 60s limit). Disabling llama_cpp and falling back to mock backend.")
+        if init_duration > 120.0:
+            print(f"[llm.py] Warning: Model loading took {init_duration:.2f}s (exceeded 120s limit). Disabling llama_cpp and falling back to mock backend.")
             generate_llama_cpp.disabled = True
             for chunk in generate_mock(prompt, system, image_path, audio_path, history):
                 yield chunk
@@ -488,8 +488,8 @@ def generate_llama_cpp(prompt, system="", image_path=None, audio_path=None, hist
             )
             
             # Measure prompt prefill / first token time.
-            # If it takes more than 60 seconds, fall back to mock.
-            first_token_timeout = 60.0
+            # If it takes more than 120 seconds, fall back to mock.
+            first_token_timeout = 120.0
             response_iter = iter(response)
             
             first_chunk_start = time.time()
