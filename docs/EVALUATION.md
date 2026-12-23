@@ -105,5 +105,5 @@ Search takes about 2 ms.
 
 ## Not measured
 
-Real farmers, field recordings, phones, long conversations, dialects such as Awadhi and Bhojpuri, and
+Real farmers, field recordings, speed or accuracy on a phone, long conversations, dialects such as Awadhi and Bhojpuri, and
 any effect on yield or income.

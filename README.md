@@ -84,8 +84,9 @@ python -m evals.run_safety test --model     # each evaluation is one command
 - Hindi speech recognition is poor with the bundled Whisper tiny model. The text must be checked.
 - There is no login. It is built for one person on one device; on a public server all visitors would
   share one ledger. To open it from another device, set `HOST` and `ALLOWED_HOSTS`.
-- Speed was measured on a Mac: about 10 seconds to the first word on 4 CPU threads, about 1 on the GPU. It has not been
-  benchmarked on a phone.
+- The June version was run and tried out by hand on a Pixel 10 series phone. No timings were recorded, and
+  this version has only been timed on a Mac: about 10 seconds to the first word on 4 CPU threads,
+  about 1 on the GPU.
 - Wheat and potato in Uttar Pradesh only. Each question is searched on its own, so a follow-up such
   as "and how much?" needs the topic repeated.
 
@@ -102,6 +103,6 @@ python -m evals.run_safety test --model     # each evaluation is one command
 ## Background
 
 Started in June 2026 for the Build Small hackathon by Sandeep Kumar Kushwaha
-([@xandie985](https://github.com/xandie985), lead) with `@lackblack` (co-developer), designed around
+([@xandie985](https://github.com/xandie985)), designed around
 the persona of Ramesh, a small farmer in Kanpur Dehat. Rebuilt in December 2026 with AI coding
 assistance. MIT licence. Gemma 4 and Whisper have their own licences.
