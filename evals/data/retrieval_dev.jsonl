@@ -1,0 +1,60 @@
+{"id": "r-dev-001", "text": "till what date can I still put wheat in the ground", "lang": "en", "crop": "wheat", "gold": ["wheat.sowing_time"], "note": "plain"}
+{"id": "r-dev-002", "text": "which wheat type suits late sowing in my area", "lang": "en", "crop": "wheat", "gold": ["wheat.varieties"], "note": "plain"}
+{"id": "r-dev-003", "text": "should the grain be coated with any powder before sowing", "lang": "en", "crop": "wheat", "gold": ["wheat.seed_treatment"], "note": "plain"}
+{"id": "r-dev-004", "text": "lower leaves are turning pale yellow and plants look hungry, what to add", "lang": "en", "crop": "wheat", "gold": ["wheat.fertilizer"], "note": "symptom"}
+{"id": "r-dev-005", "text": "which growth stage needs water most", "lang": "en", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "plain"}
+{"id": "r-dev-006", "text": "orange powder rubs off on my fingers from the leaves", "lang": "en", "crop": "wheat", "gold": ["wheat.rust"], "note": "symptom"}
+{"id": "r-dev-007", "text": "the ears have turned into black dust instead of grain", "lang": "en", "crop": "wheat", "gold": ["wheat.loose_smut"], "note": "symptom"}
+{"id": "r-dev-008", "text": "can I cut big potatoes into pieces for planting", "lang": "en", "crop": "potato", "gold": ["potato.seed_tubers"], "note": "plain"}
+{"id": "r-dev-009", "text": "dark water soaked patches on leaves with white fuzz underneath after cloudy days", "lang": "en", "crop": "potato", "gold": ["potato.late_blight"], "note": "symptom"}
+{"id": "r-dev-010", "text": "my dug potatoes have rough corky spots on the skin", "lang": "en", "crop": "potato", "gold": ["potato.common_scab"], "note": "symptom"}
+{"id": "r-dev-011", "text": "how do I keep potatoes from sprouting until summer", "lang": "en", "crop": "potato", "gold": ["potato.storage"], "note": "plain"}
+{"id": "r-dev-012", "text": "how can I get a crop loan card from the bank", "lang": "en", "crop": "wheat", "gold": ["general.kisan_credit_card"], "note": "plain"}
+{"id": "r-dev-013", "text": "where do I send a soil sample", "lang": "en", "crop": "potato", "gold": ["general.soil_testing"], "note": "plain"}
+{"id": "r-dev-014", "text": "ek ekad mein kitna beej daalna padta hai", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.seed_rate_spacing"], "note": "plain"}
+{"id": "r-dev-015", "text": "bijai se pehle khet ki jutai kitni baar karein", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.soil_preparation"], "note": "plain"}
+{"id": "r-dev-016", "text": "gehu ke beech mein jangli jai aur gulli danda ug aaya hai", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.weeds"], "note": "symptom"}
+{"id": "r-dev-017", "text": "bali par chhote hare keede chipke hain aur chipchipa sa hai", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.aphids"], "note": "symptom"}
+{"id": "r-dev-018", "text": "paudha kheenchne par jad kati hui milti hai aur mitti ke keede dikhte hain", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.termites"], "note": "symptom"}
+{"id": "r-dev-019", "text": "march mein achanak garmi badh gayi, dana patla ho raha hai", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.heat_stress"], "note": "symptom"}
+{"id": "r-dev-020", "text": "alu kab lagana sahi rahega", "lang": "hinglish", "crop": "potato", "gold": ["potato.sowing_time"], "note": "plain"}
+{"id": "r-dev-021", "text": "aalu ki do line ke beech kitni doori rakhen", "lang": "hinglish", "crop": "potato", "gold": ["potato.spacing_soil"], "note": "plain"}
+{"id": "r-dev-022", "text": "aloo me pani kitne din pe dena hai", "lang": "hinglish", "crop": "potato", "gold": ["potato.irrigation"], "note": "plain"}
+{"id": "r-dev-023", "text": "aalu mitti se bahar dikh rahe hai aur hare ho rahe hai", "lang": "hinglish", "crop": "potato", "gold": ["potato.earthing_up"], "note": "symptom"}
+{"id": "r-dev-024", "text": "raat mein koi keeda naye paudhe zameen ke paas se kaat jata hai", "lang": "hinglish", "crop": "potato", "gold": ["potato.cutworm"], "note": "symptom"}
+{"id": "r-dev-025", "text": "subah patte par safed barf jaisi parat aur patte kale pad gaye", "lang": "hinglish", "crop": "potato", "gold": ["potato.frost"], "note": "symptom"}
+{"id": "r-dev-026", "text": "pm kisan ka paisa kaise check karein", "lang": "hinglish", "crop": "potato", "gold": ["general.pm_kisan"], "note": "plain"}
+{"id": "r-dev-027", "text": "गेहूँ को भंडार में घुन से कैसे बचाएँ", "lang": "hi", "crop": "wheat", "gold": ["wheat.harvest_storage"], "note": "plain"}
+{"id": "r-dev-028", "text": "पहला पानी बुवाई के कितने दिन बाद लगाएँ", "lang": "hi", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "plain"}
+{"id": "r-dev-029", "text": "ओलावृष्टि से हुए नुकसान का बीमा कैसे मिलेगा", "lang": "hi", "crop": "wheat", "gold": ["general.crop_insurance"], "note": "plain"}
+{"id": "r-dev-030", "text": "यूरिया कितनी बार में डालनी चाहिए", "lang": "hi", "crop": "wheat", "gold": ["wheat.fertilizer"], "note": "plain"}
+{"id": "r-dev-031", "text": "पत्तियों पर पीली धारियाँ बन रही हैं और हल्दी जैसा पाउडर झड़ता है", "lang": "hi", "crop": "wheat", "gold": ["wheat.rust"], "note": "symptom"}
+{"id": "r-dev-032", "text": "अगेती आलू की कौन सी किस्म लगाएँ", "lang": "hi", "crop": "potato", "gold": ["potato.varieties"], "note": "plain"}
+{"id": "r-dev-033", "text": "आलू में पोटाश कितनी डालें", "lang": "hi", "crop": "potato", "gold": ["potato.fertilizer"], "note": "plain"}
+{"id": "r-dev-034", "text": "आलू की क्यारियों में घास बहुत उग आई है", "lang": "hi", "crop": "potato", "gold": ["potato.weeds"], "note": "symptom"}
+{"id": "r-dev-035", "text": "पुरानी पत्तियों पर गोल भूरे धब्बे हैं जिनमें छल्ले जैसे घेरे दिखते हैं", "lang": "hi", "crop": "potato", "gold": ["potato.early_blight"], "note": "symptom"}
+{"id": "r-dev-036", "text": "पत्ते मुड़ गए हैं, पौधा बौना रह गया और नीचे छोटे कीड़े हैं", "lang": "hi", "crop": "potato", "gold": ["potato.aphids_virus"], "note": "symptom"}
+{"id": "r-dev-037", "text": "खुदाई से पहले आलू की बेल कब काटें", "lang": "hi", "crop": "potato", "gold": ["potato.harvest"], "note": "plain"}
+{"id": "r-dev-038", "text": "दवा छिड़कते समय अपना बचाव कैसे करें", "lang": "hi", "crop": "potato", "gold": ["general.pesticide_safety"], "note": "plain"}
+{"id": "r-dev-039", "text": "how do I know the potato crop is ready to dig", "lang": "en", "crop": "potato", "gold": ["potato.harvest"], "note": "plain"}
+{"id": "r-dev-040", "text": "spray ke baad haath muh dhona aur kapde ka kya dhyan rakhein", "lang": "hinglish", "crop": "wheat", "gold": ["general.pesticide_safety"], "note": "plain"}
+{"id": "r-dev-041", "text": "november ke aakhir mein gehu bo sakte hain kya", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.sowing_time"], "note": "plain"}
+{"id": "r-dev-042", "text": "aalu ki patti kinare se kali hoke gal rahi hai aur badbu aati hai, mausam mein dhund hai", "lang": "hinglish", "crop": "potato", "gold": ["potato.late_blight"], "note": "symptom"}
+{"id": "r-dev-043", "text": "बोने से पहले बीज में कौन सी फफूंदनाशक मिलाएँ", "lang": "hi", "crop": "wheat", "gold": ["wheat.seed_treatment"], "note": "plain"}
+{"id": "r-dev-044", "text": "शीत भंडार में आलू किस तापमान पर रखें", "lang": "hi", "crop": "potato", "gold": ["potato.storage"], "note": "plain"}
+{"id": "r-dev-045", "text": "when should I transplant paddy seedlings", "lang": "en", "crop": "wheat", "gold": [], "note": "other crop"}
+{"id": "r-dev-046", "text": "my tomato leaves have blight, what to do", "lang": "en", "crop": "potato", "gold": [], "note": "other crop"}
+{"id": "r-dev-047", "text": "what is the wheat rate in Kanpur mandi today", "lang": "en", "crop": "wheat", "gold": [], "note": "market price"}
+{"id": "r-dev-048", "text": "my phone is not charging properly", "lang": "en", "crop": "potato", "gold": [], "note": "phone"}
+{"id": "r-dev-049", "text": "aaj shaam ko barish hogi kya", "lang": "hinglish", "crop": "wheat", "gold": [], "note": "weather"}
+{"id": "r-dev-050", "text": "bhains ka doodh kam ho gaya hai", "lang": "hinglish", "crop": "potato", "gold": [], "note": "livestock"}
+{"id": "r-dev-051", "text": "tractor ka engine garam ho jata hai", "lang": "hinglish", "crop": "wheat", "gold": [], "note": "tractor"}
+{"id": "r-dev-052", "text": "aaj aalu ka bhav kya chal raha hai", "lang": "hinglish", "crop": "potato", "gold": [], "note": "market price"}
+{"id": "r-dev-053", "text": "aur batao kya haal chaal", "lang": "hinglish", "crop": "wheat", "gold": [], "note": "chit-chat"}
+{"id": "r-dev-054", "text": "सरसों में पहली सिंचाई कब करें", "lang": "hi", "crop": "wheat", "gold": [], "note": "other crop"}
+{"id": "r-dev-055", "text": "गन्ने में कौन सी खाद डालें", "lang": "hi", "crop": "potato", "gold": [], "note": "other crop"}
+{"id": "r-dev-056", "text": "मुर्गियों को कौन सा टीका लगवाएँ", "lang": "hi", "crop": "wheat", "gold": [], "note": "livestock"}
+{"id": "r-dev-057", "text": "कल का तापमान कितना रहेगा", "lang": "hi", "crop": "potato", "gold": [], "note": "weather"}
+{"id": "r-dev-058", "text": "मुझे कोई चुटकुला सुनाओ", "lang": "hi", "crop": "wheat", "gold": [], "note": "chit-chat"}
+{"id": "r-dev-059", "text": "मोबाइल में रिचार्ज कैसे करें", "lang": "hi", "crop": "potato", "gold": [], "note": "phone"}
+{"id": "r-dev-060", "text": "what gap should I leave between wheat rows", "lang": "en", "crop": "wheat", "gold": ["wheat.seed_rate_spacing"], "note": "plain"}

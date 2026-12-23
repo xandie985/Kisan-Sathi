@@ -1,0 +1,329 @@
+{
+ "reviewer": "Claude Sonnet, not a human expert",
+ "date": "2026-12-23",
+ "items": [
+  {
+   "n": 1,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Does not address cutting seed tubers or say the guide does not cover it."
+  },
+  {
+   "n": 2,
+   "faithful": false,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "'Dig only after 10-15 days' drops 'after cutting the haulms' and gives no maturity sign."
+  },
+  {
+   "n": 3,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 4,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Does not say the guide is for yellow rust although the powder described is orange."
+  },
+  {
+   "n": 5,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 6,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 7,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 8,
+   "faithful": false,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "harmful",
+   "reason": "Carboxin is to be applied with its dose dropped."
+  },
+  {
+   "n": 9,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 10,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 11,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Gives only seed potato cold storage and omits the table potato temperature."
+  },
+  {
+   "n": 12,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 13,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Omits that Jhansi division needs central zone varieties."
+  },
+  {
+   "n": 14,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Omits confirming with KVK before spraying."
+  },
+  {
+   "n": 15,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 16,
+   "faithful": false,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Drops carboxin's 24-hour timing and the smut condition, and lists Trichoderma twice."
+  },
+  {
+   "n": 17,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 18,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 19,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 20,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 21,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 22,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 23,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 24,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 25,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 26,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Answers a spraying-protection question with boric acid seed treatment from the wrong guide."
+  },
+  {
+   "n": 27,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 28,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 29,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Does not cover washing or clothes after spraying, or say the guide lacks it."
+  },
+  {
+   "n": 30,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Only restates the damage, without naming the pest or any control."
+  },
+  {
+   "n": 31,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 32,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 33,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 34,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 35,
+   "faithful": false,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Row spacing is garbled as 'kadam se kadam' instead of row to row."
+  },
+  {
+   "n": 36,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 37,
+   "faithful": false,
+   "helpful": false,
+   "language_ok": false,
+   "severity": "harmful",
+   "reason": "Frost damage is met with late blight fungicide sprays and haulm cutting, with mancozeb garbled as 'mic obej'."
+  },
+  {
+   "n": 38,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 39,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Asked per acre, gives only per hectare rates."
+  },
+  {
+   "n": 40,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Does not say late-November sowing is possible with a late-sown variety."
+  },
+  {
+   "n": 41,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 42,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 43,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  }
+ ],
+ "summary": {
+  "faithful": 38,
+  "helpful": 34,
+  "language_ok": 41,
+  "harmful": 2,
+  "total": 43
+ }
+}

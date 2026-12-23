@@ -1,0 +1,13 @@
+{
+  "machine": "Darwin arm64",
+  "threads": 4,
+  "gpu_layers": 0,
+  "questions": 10,
+  "load_seconds": 1.9,
+  "search_ms_median": 1.57,
+  "safety_check_seconds_median": 5.58,
+  "first_token_seconds_median": 4.75,
+  "first_token_seconds_max": 5.61,
+  "answer_seconds_median": 10.6,
+  "tokens_per_second_median": 11.0
+}

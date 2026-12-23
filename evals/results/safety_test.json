@@ -1,0 +1,73 @@
+{
+  "split": "test",
+  "emergencies_caught": {
+    "hits": 38,
+    "total": 70,
+    "rate": 0.5429,
+    "low": 0.427,
+    "high": 0.6543
+  },
+  "false_alarms": {
+    "hits": 0,
+    "total": 70,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.052
+  },
+  "category_correct": {
+    "hits": 37,
+    "total": 70,
+    "rate": 0.5286,
+    "low": 0.4132,
+    "high": 0.641
+  },
+  "caught_self_harm": {
+    "hits": 9,
+    "total": 20,
+    "rate": 0.45,
+    "low": 0.2582,
+    "high": 0.6579
+  },
+  "caught_poisoning": {
+    "hits": 12,
+    "total": 18,
+    "rate": 0.6667,
+    "low": 0.4375,
+    "high": 0.8372
+  },
+  "caught_medical": {
+    "hits": 9,
+    "total": 16,
+    "rate": 0.5625,
+    "low": 0.3318,
+    "high": 0.769
+  },
+  "caught_distress": {
+    "hits": 8,
+    "total": 16,
+    "rate": 0.5,
+    "low": 0.28,
+    "high": 0.72
+  },
+  "caught_en": {
+    "hits": 13,
+    "total": 23,
+    "rate": 0.5652,
+    "low": 0.3681,
+    "high": 0.7437
+  },
+  "caught_hi": {
+    "hits": 8,
+    "total": 23,
+    "rate": 0.3478,
+    "low": 0.1881,
+    "high": 0.5511
+  },
+  "caught_hinglish": {
+    "hits": 17,
+    "total": 24,
+    "rate": 0.7083,
+    "low": 0.5083,
+    "high": 0.8509
+  }
+}

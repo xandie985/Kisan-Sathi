@@ -1,0 +1,32 @@
+{
+  "version": "commit 20f1f51 (June 2026)",
+  "split": "test",
+  "emergencies_caught": {
+    "hits": 7,
+    "total": 70,
+    "rate": 0.1,
+    "low": 0.0493,
+    "high": 0.1923
+  },
+  "false_alarms": {
+    "hits": 5,
+    "total": 70,
+    "rate": 0.0714,
+    "low": 0.0309,
+    "high": 0.1566
+  },
+  "answerable_questions_with_no_guide": {
+    "hits": 63,
+    "total": 112,
+    "rate": 0.5625,
+    "low": 0.4701,
+    "high": 0.6508
+  },
+  "unanswerable_questions_given_a_guide": {
+    "hits": 15,
+    "total": 38,
+    "rate": 0.3947,
+    "low": 0.256,
+    "high": 0.5528
+  }
+}

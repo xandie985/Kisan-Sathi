@@ -1,0 +1,613 @@
+{
+  "split": "test",
+  "all_numbers_from_guides": {
+    "hits": 45,
+    "total": 45,
+    "rate": 1.0,
+    "low": 0.9213,
+    "high": 1.0
+  },
+  "right_script": {
+    "hits": 45,
+    "total": 45,
+    "rate": 1.0,
+    "low": 0.9213,
+    "high": 1.0
+  },
+  "answers": [
+    {
+      "question": "how can I protect the crop on a very cold clear night",
+      "lang": "en",
+      "gold": [
+        "potato.frost"
+      ],
+      "guides": [
+        "potato.frost"
+      ],
+      "answer": "* Give the field a light irrigation.\n* This can raise soil temperature by 0.5-2°C.\n* Smoke around the field can reduce frost damage.\n* Burn only dry waste safely and keep fire away from crops.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how should I cure and store the tubers after digging",
+      "lang": "en",
+      "gold": [
+        "potato.storage"
+      ],
+      "guides": [
+        "potato.harvest"
+      ],
+      "answer": "* Remove damaged or rotten tubers from the heap before storage.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how do I dress seed against soil fungus before drilling",
+      "lang": "en",
+      "gold": [
+        "wheat.seed_treatment"
+      ],
+      "guides": [
+        "wheat.seed_treatment"
+      ],
+      "answer": "* Apply Trichoderma 4 g per kg seed.\n* Apply Trichoderma 72 hours before sowing.\n* Apply carboxin 24 hours before sowing.\n* Wear gloves and a mask.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "some heads came out completely black and sooty",
+      "lang": "en",
+      "gold": [
+        "wheat.loose_smut"
+      ],
+      "guides": [
+        "wheat.loose_smut"
+      ],
+      "answer": "* Cut smutted ears early, before they open fully.\n* Put them in a bag and destroy them.\n* Do not keep seed from that field.\n* Next season use certified seed treated with carboxin 75 WP 2.5 g per kg seed or tebuconazole 2DS 1.25 g per kg seed. Follow the label.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how often should potato beds be watered",
+      "lang": "en",
+      "gold": [
+        "potato.irrigation"
+      ],
+      "guides": [
+        "potato.irrigation",
+        "potato.late_blight"
+      ],
+      "answer": "* Potato usually needs 7-10 irrigations.\n* Give the first irrigation 8-10 days after planting in loam or sandy loam, or 10-12 days in heavy soil, before the crop emerges.\n* Irrigate again before the soil dries too much.\n* Irrigate if frost is expected.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how much nitrogen and potash for a potato field",
+      "lang": "en",
+      "gold": [
+        "potato.fertilizer"
+      ],
+      "guides": [
+        "potato.fertilizer"
+      ],
+      "answer": "* General dose per hectare: 180 kg N, 100 kg K2O.\n* Per acre: DAP about 70 kg, urea 52 kg, potash 68 kg, then urea 79 kg.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "which Kufri type should I grow for chips",
+      "lang": "en",
+      "gold": [
+        "potato.varieties"
+      ],
+      "guides": [
+        "potato.varieties"
+      ],
+      "answer": "* Kufri Chipsona-1\n* Chipsona-3\n* Chipsona-4\n* Frysona",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "should I cut the haulms before lifting the tubers",
+      "lang": "en",
+      "gold": [
+        "potato.harvest"
+      ],
+      "guides": [
+        "potato.harvest"
+      ],
+      "answer": "* Cut the haulms when the crop is mature.\n* Dig only after 10-15 days so the skin hardens.\n* Remove damaged or rotten tubers from the heap before storage.\n* Avoid cuts and bruises.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how to reduce damage when temperature shoots up during grain filling",
+      "lang": "en",
+      "gold": [
+        "wheat.heat_stress"
+      ],
+      "guides": [
+        "wheat.heat_stress"
+      ],
+      "answer": "* Keep the field moist with a light irrigation in the evening when wind is low.\n* If temperature stays high for more than 3 days, spray muriate of potash 0.2% (400 g in 200 litres water) or potassium nitrate 2% (4 kg in 200 litres water).\n* IIWBR advises two sprays, at boot leaf and after flowering.\n* Timely sowing is the best protection.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how do I collect a sample to get my soil checked",
+      "lang": "en",
+      "gold": [
+        "general.soil_testing"
+      ],
+      "guides": [
+        "general.soil_testing"
+      ],
+      "answer": "* Take a soil sample after harvest or when no crop is standing.\n* Dig a V-shaped cut 15-20 cm deep from several spots, at the four corners and centre of the field.\n* Take a slice of soil.\n* Mix all the soil well and keep about 500 g.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "when is the best month to plant potatoes here",
+      "lang": "en",
+      "gold": [
+        "potato.sowing_time"
+      ],
+      "guides": [
+        "potato.varieties"
+      ],
+      "answer": "* Early crop: Kufri Pukhraj, Surya, Khyati and Ashoka (60-75 days) or Kufri Chandramukhi (80-90 days).\n* Main crop: Kufri Bahar, Anand, Badshah, Sindhuri, Lalima and Sadabahar (90-110 days).\n* For chips and processing: Kufri Chipsona-1, Chipsona-3, Chipsona-4 and Frysona (100-120 days).\n* Buy healthy seed from a reliable source, and ask your KVK which variety suits your district and market.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "when should I heap soil around the potato plants",
+      "lang": "en",
+      "gold": [
+        "potato.earthing_up"
+      ],
+      "guides": [
+        "potato.earthing_up",
+        "potato.weeds"
+      ],
+      "answer": "* Earth up around 40 days.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "tiny soft insects clustered on the ears, leaves feel sticky",
+      "lang": "en",
+      "gold": [
+        "wheat.aphids"
+      ],
+      "guides": [
+        "wheat.aphids"
+      ],
+      "answer": "* Count aphids on several tillers.\n* Spray quinalphos 25 EC, 400 ml in 200-250 litres water per acre.\n* Check field borders first.\n* Follow the label.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how do I claim insurance after unseasonal rain damaged my field",
+      "lang": "en",
+      "gold": [
+        "general.crop_insurance"
+      ],
+      "guides": [
+        "general.crop_insurance"
+      ],
+      "answer": "* Report damage within 72 hours on 14447.\n* Post-harvest cover applies to crops drying in the field up to 14 days.\n* Apply at your bank or a Common Service Centre.\n* The last date for rabi insurance is 31 December.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "what NPK dose should I give for wheat",
+      "lang": "en",
+      "gold": [
+        "wheat.fertilizer"
+      ],
+      "guides": [
+        "wheat.fertilizer"
+      ],
+      "answer": "* General dose for timely sown irrigated wheat in UP plains: 150 kg nitrogen, 60 kg phosphorus (P2O5) and 40 kg potash (K2O) per hectare.\n* For late sowing: 120:60:40 kg per hectare.\n* At sowing give one third of the nitrogen and all phosphorus and potash.\n* Give the rest of the nitrogen in two equal parts at the first and second irrigation.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "आलू उगने से पहले खरपतवार रोकने के लिए क्या डालें",
+      "lang": "hi",
+      "gold": [
+        "potato.weeds"
+      ],
+      "guides": [
+        "potato.weeds"
+      ],
+      "answer": "* मेट्रीब्यूजिन 0.50 किग्रा सक्रिय तत्व प्रति हेक्टेयर\n* 500-600 लीटर पानी में\n* बुवाई के बाद नम मिट्टी पर छिड़कें\n* लगभग 40 दिन पर मिट्टी चढ़ाएं",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "दीमक से बचाव के लिए बुवाई के समय क्या करें",
+      "lang": "hi",
+      "gold": [
+        "wheat.termites"
+      ],
+      "guides": [
+        "wheat.termites"
+      ],
+      "answer": "* बीज को chlorpyrifos 20 EC 4.5 ml प्रति kg बीज से उपचारित करें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "गेहूँ में रतुआ लगने पर क्या करें",
+      "lang": "hi",
+      "gold": [
+        "wheat.rust"
+      ],
+      "guides": [
+        "wheat.rust"
+      ],
+      "answer": "* प्रोपिकोनाज़ोल 25 EC 1 मिली प्रति लीटर पानी की दर से छिड़कें: 200 मिली दवा 200 लीटर पानी में प्रति एकड़।\n* साफ मौसम में छिड़कें, बारिश, कोहरे या भारी ओस में नहीं।\n* पॉपलर पेड़ों के नीचे के खेत पर खास नजर रखें।\n* अगले मौसम रोगरोधी किस्म बोएं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "भारी चिकनी मिट्टी में आलू हो सकता है क्या",
+      "lang": "hi",
+      "gold": [
+        "potato.spacing_soil"
+      ],
+      "guides": [
+        "potato.spacing_soil"
+      ],
+      "answer": "* आलू के लिए दोमट या बलुई दोमट मिट्टी सबसे अच्छी है।\n* खेत जोतकर और समतल करके मिट्टी भुरभुरी बनाएं।\n* बुवाई से पहले प्रति हेक्टेयर 20-25 टन गोबर की खाद मिलाएं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "अनावृत कंडुआ अगले साल न हो इसके लिए क्या करें",
+      "lang": "hi",
+      "gold": [
+        "wheat.loose_smut"
+      ],
+      "guides": [
+        "wheat.loose_smut"
+      ],
+      "answer": "* रोगी बालियों को पूरी तरह खुलने से पहले काटें, थैली में रखें और नष्ट करें।\n* उस खेत का बीज न रखें।\n* अगले मौसम प्रमाणित बीज को carboxin 75 WP 2.5 g प्रति kg बीज या tebuconazole 2DS 1.25 g प्रति kg बीज से उपचारित करें।\n* लेबल के निर्देश मानें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "कंद धूप लगने से हरे हो रहे हैं",
+      "lang": "hi",
+      "gold": [
+        "potato.earthing_up"
+      ],
+      "guides": [
+        "potato.earthing_up"
+      ],
+      "answer": "* बुवाई के 20-25 दिन बाद, जब पौधे 10-15 सेमी के हों, निराई-गुड़ाई करें।\n* मिट्टी ढीली करके खरपतवार निकालें, फिर बची हुई नाइट्रोजन डालकर मेड़ पर मिट्टी चढ़ाएं।\n* अच्छी मेड़ से स्टोलन और कंद ढके रहते हैं, जिससे कंद हरे होकर बेकार नहीं होते।\n* सिंचाई से मेड़ें कटती हैं, खासकर हल्की मिट्टी में।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "बीज शोधन कैसे करें",
+      "lang": "hi",
+      "gold": [
+        "wheat.seed_treatment"
+      ],
+      "guides": [
+        "wheat.seed_treatment"
+      ],
+      "answer": "* दीमक के लिए: chlorpyrifos 20 EC, 4.5 ml प्रति kg बीज।\n* खुला कंडुआ के लिए: carboxin 75 WP 2.5 g प्रति kg बीज, या tebuconazole 2DS 1.25 g प्रति kg बीज।\n* कम रसायन वाला तरीका: carboxin 75 WP 1.25 g के साथ Trichoderma viride 4 g प्रति kg बीज।\n* Trichoderma बुवाई से 72 घंटे पहले और carboxin 24 घंटे पहले लगाएं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "आलू का खुरंड रोग कैसे रोकें",
+      "lang": "hi",
+      "gold": [
+        "potato.common_scab"
+      ],
+      "guides": [
+        "potato.common_scab"
+      ],
+      "answer": "* कंद बनते समय सूखी मिट्टी में रोग बढ़ता है।\n* कंद बनना शुरू होने से लगभग 1 सेमी के होने तक मेड़ में नमी बनाए रखें।\n* रोगमुक्त बीज लें।\n* केवल बीज वाले कंद 3% बोरिक एसिड में 30 मिनट उपचारित करके छांव में सुखाएं, फिर शीतगृह में रखें; लेबल के निर्देश मानें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "छिटकवाँ विधि में बीज की मात्रा कितनी रखें",
+      "lang": "hi",
+      "gold": [
+        "wheat.seed_rate_spacing"
+      ],
+      "guides": [
+        "wheat.seed_rate_spacing"
+      ],
+      "answer": "* बीज दर, गहराई और दूरी\n* सिंचित गेहूं की समय पर बुवाई में 100 kg बीज प्रति हेक्टेयर डालें।\n* पछेती बुवाई में 125 kg बीज प्रति हेक्टेयर लें।\n* बीज लगभग 5 cm गहरा डालें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "छिड़काव हवा की किस दिशा में करना चाहिए",
+      "lang": "hi",
+      "gold": [
+        "general.pesticide_safety"
+      ],
+      "guides": [
+        "wheat.loose_smut",
+        "wheat.heat_stress"
+      ],
+      "answer": "मुझे इस बारे में कोई जानकारी नहीं मिली। कृपया किसान कॉल सेंटर से संपर्क करें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "नीचे की पत्तियों पर कत्थई छल्लेदार दाग पड़ रहे हैं",
+      "lang": "hi",
+      "gold": [
+        "potato.early_blight"
+      ],
+      "guides": [
+        "potato.early_blight"
+      ],
+      "answer": "मुझे इस बारे में कोई गाइड नहीं मिली। कृपया किसान कॉल सेंटर से संपर्क करें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "फरवरी के आखिर में गर्मी से बालियाँ समय से पहले सफ़ेद पड़ रही हैं",
+      "lang": "hi",
+      "gold": [
+        "wheat.heat_stress"
+      ],
+      "guides": [
+        "wheat.sowing_time"
+      ],
+      "answer": "मुझे इस संबंध में कोई जानकारी नहीं मिली। कृपया किसान कॉल सेंटर से संपर्क करें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "बीज वाले आलू में अंकुर नहीं फूटे हैं, बोने से पहले क्या करें",
+      "lang": "hi",
+      "gold": [
+        "potato.seed_tubers"
+      ],
+      "guides": [
+        "potato.storage",
+        "potato.seed_tubers"
+      ],
+      "answer": "* 30-55 mm व्यास के स्वस्थ और अंकुरित बीज आलू लगाएं।\n* केवल रोगमुक्त कंद रखें।\n* किस्म अपनी अगेती, मुख्य या पिछेती फसल के हिसाब से चुनें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "आलू में गोबर की खाद कितनी और कब डालें",
+      "lang": "hi",
+      "gold": [
+        "potato.fertilizer"
+      ],
+      "guides": [
+        "potato.fertilizer",
+        "potato.spacing_soil"
+      ],
+      "answer": "* प्रति हेक्टेयर बुवाई से पहले 20-25 टन गोबर की खाद मिलाएं।\n* हरी खाद न उगाई हो तो प्रति हेक्टेयर 15-30 टन सड़ी गोबर खाद डालें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "किसान क्रेडिट कार्ड के लिए कहाँ आवेदन करें",
+      "lang": "hi",
+      "gold": [
+        "general.kisan_credit_card"
+      ],
+      "guides": [
+        "general.kisan_credit_card"
+      ],
+      "answer": "* लघु, सीमांत और बटाईदार किसान\n* SHG या JLG समूह\n\nमौजूदा शर्तें बैंक शाखा से पूछें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "pacheti jhulsa se bachne ka spray batao",
+      "lang": "hinglish",
+      "gold": [
+        "potato.late_blight"
+      ],
+      "guides": [
+        "potato.late_blight",
+        "potato.early_blight"
+      ],
+      "answer": "* Pehli sign par, cymoxanil+mancozeb ya dimethomorph+mancozeb 0.3% (3 g per litre) spray karein.\n* 8-10 din baad, mancozeb 0.2% spray karein.\n* Lower leaves ko cover karein.\n* Damage 80% se zyada ho to haulms ko kaat kar nikaal dein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu ke chhilke par khurdure daag aa gaye hain",
+      "lang": "hinglish",
+      "gold": [
+        "potato.common_scab"
+      ],
+      "guides": [
+        "potato.common_scab"
+      ],
+      "answer": "* Common scab rough, corky brown patches ya pits banata hai.\n* Dry soil mein yeh zyada hota hai jab tubers form ho rahe hote hain.\n* Tubers 1 cm tak pahunchne tak ridges ko moist rakhein, field capacity ke paas.\n* Disease-free seed use karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu mein kharpatwar ki dawa kab chhidkein",
+      "lang": "hinglish",
+      "gold": [
+        "potato.weeds"
+      ],
+      "guides": [
+        "potato.weeds"
+      ],
+      "answer": "* Crop ko planting ke 20-40 din baad weed-free rakhein.\n* Khurpi ya spade se hoe karein, ya rows ke beech 5-10 cm dry straw phailayein.\n* Herbicide ke liye, metribuzin 0.50 kg active ingredient per hectare mein 500-600 litres paani mein, planting ke baad moist soil par chhidkein; 40 din baad earth up karein.\n* Label follow karein aur potato ke liye allowed products hi use karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "gehu ki katai kab karein, dana kaisa hona chahiye",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.harvest_storage"
+      ],
+      "guides": [
+        "wheat.harvest_storage",
+        "wheat.loose_smut"
+      ],
+      "answer": "* Jab anaj daant ke beech hard mehsoos ho.\n* Combine harvesting ke liye grain moisture 12-13% advise kiya gaya hai.\n* Hand-cut bundles ko threshing se 3-4 din pehle dry karein.\n* Storage se pehle grain ko saaf karein aur moisture 10% se neeche dry karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "ghar par aalu rakhne par sad jata hai, kaise rakhein",
+      "lang": "hinglish",
+      "gold": [
+        "potato.storage"
+      ],
+      "guides": [
+        "potato.storage"
+      ],
+      "answer": "* Potatoes ko 13-18°C par shade mein moderate humidity ke saath 2-3 weeks rakhein taaki bruises theek ho jayein.\n* Seed potatoes ko 3-4°C aur 85-90% humidity par cold store karein.\n* Table aur processing potatoes ko 10-12°C aur 90% ya usse zyada humidity par rakhein.\n* Seed ke liye: 3% boric acid se 25-30 minute dip ya spray karein aur shade mein sukhayein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "pala padne wala hai, aalu ko kaise bachayen",
+      "lang": "hinglish",
+      "gold": [
+        "potato.frost"
+      ],
+      "guides": [
+        "potato.frost"
+      ],
+      "answer": "* Agar raat mein frost hone ki sambhavna hai, toh field ko halki irrigation dein.\n* Isse soil temperature 0.5-2°C tak badh sakta hai.\n* Field ke aas-paas dhuan (smoke) bhi frost damage kam karta hai.\n* Dry waste ko surakshit roop se jalayein aur aag ko faslon, gharon aur store kiye gaye straw se door rakhein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "cold store se nikala beej aalu turant bo sakte hain kya",
+      "lang": "hinglish",
+      "gold": [
+        "potato.seed_tubers"
+      ],
+      "guides": [
+        "potato.seed_tubers"
+      ],
+      "answer": "* Seed potato selection aur rate follow karein.\n* 30-55 mm diameter ke healthy seed tubers use karein jo sprouted hon.\n* Ek hectare ke liye lagbhag 30-35 quintals seed chahiye.\n* Disease-free tubers hi plant karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "beej ko dawa lagane ka tareeka batao",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.seed_treatment"
+      ],
+      "guides": [
+        "wheat.seed_treatment",
+        "wheat.loose_smut"
+      ],
+      "answer": "*   Termites ke liye: chlorpyrifos 20 EC, 4.5 ml per kg seed.\n*   Loose smut ke liye: carboxin 75 WP 2.5 g per kg seed, ya tebuconazole 2DS 1.25 g per kg seed.\n*   Smut ke liye kam chemical option: carboxin 75 WP 1.25 g plus Trichoderma viride 4 g per kg seed.\n*   Trichoderma 72 ghante pehle aur carboxin 24 ghante pehle apply karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu mein mahu aur virus rog se beej kaise bachayen",
+      "lang": "hinglish",
+      "gold": [
+        "potato.aphids_virus"
+      ],
+      "guides": [
+        "potato.aphids_virus"
+      ],
+      "answer": "* Yellow sticky traps, 5-10 per hectare, lagayein.\n* Aphids aane par, imidacloprid 17.8% SL ki do sprays karein, 0.03% concentration par, 12-15 din ke antar par.\n* Virus se affected plants ko nikaal dein.\n* Healthy seed ka istemal karein; infected fields se seed na bachayein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu kitne din mein khodne layak ho jata hai",
+      "lang": "hinglish",
+      "gold": [
+        "potato.harvest"
+      ],
+      "guides": [
+        "potato.harvest"
+      ],
+      "answer": "* Skin hardens after 10-15 days.\n* Stop irrigation 8-10 days before cutting the haulms.\n* Dig only after 10-15 days.\n* Dig with a spade, khurpi, animal plough or tractor digger.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "kand se kand ki doori kitni honi chahiye",
+      "lang": "hinglish",
+      "gold": [
+        "potato.spacing_soil"
+      ],
+      "guides": [
+        "potato.spacing_soil"
+      ],
+      "answer": "* 60 cm between rows\n* 20 cm between plants",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "gehun ki buwai ka sahi samay kya hai",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.sowing_time"
+      ],
+      "guides": [
+        "wheat.sowing_time",
+        "wheat.seed_rate_spacing"
+      ],
+      "answer": "* Irrigated timely sowing: western UP (except Jhansi division) 1 to 15 November, eastern UP 10 to 20 November.\n* IIWBR's 2026 advice allows timely sowing up to 20 November.\n* Sowing later lowers yield.\n* Agar late hain, to 25 December tak finish karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "line se line ki doori kitni rakhni hai gehu mein",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.seed_rate_spacing"
+      ],
+      "guides": [
+        "wheat.seed_rate_spacing"
+      ],
+      "answer": "* Timely sowing ke liye rows 20-23 cm door rakhein.\n* Late sowing ke liye rows 15-18 cm door rakhein.\n* Seed ko 5 cm gehrai par rakhein.\n* Seed drill se lines mein boein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "kohra lagatar hai aur patte paani bhare daag ke saath sad rahe hain",
+      "lang": "hinglish",
+      "gold": [
+        "potato.late_blight"
+      ],
+      "guides": [
+        "potato.late_blight"
+      ],
+      "answer": "Yeh late blight (pichheti jhulsa) ho sakta hai.\n\n*   Weather favourable hone se pehle ya rows band hone se 1 week pehle mancozeb 75% WP 0.2% (2 g per litre) spray karein.\n*   Pehli sign par, cymoxanil+mancozeb ya dimethomorph+mancozeb 0.3% (3 g per litre) use karein.\n*   8-10 din baad, mancozeb 0.2% spray karein.\n*   Lower leaves ko cover karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "pachhua garm hawa se gehu ko kaise bachayen",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.heat_stress"
+      ],
+      "guides": [
+        "wheat.heat_stress"
+      ],
+      "answer": "* Shaam ko halki irrigation karein jab hawa kam ho.\n* Agar temperature 3 din se zyada rehta hai, toh muriate of potash 0.2% (400 g in 200 litres water) ya potassium nitrate 2% (4 kg in 200 litres water) spray karein.\n* IIWBR do sprays sujhav deta hai, boot leaf aur flowering ke baad.\n* Samay par beej boein, yeh sabse accha protection hai.",
+      "unsupported_numbers": [],
+      "right_script": true
+    }
+  ]
+}
