@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisan-Sathi: farming answers that work offline</title>
+<meta name="description" content="An open-source assistant for wheat and potato growers in Uttar Pradesh. It answers in Hindi, Hinglish and English on the device, with no internet.">
+<style>
+:root { --ink: #101114; --night: #101114; --line: #34363d; --soft: #b9bbc3; --paper: #fffdf6; --orange: #ff6a2b; --wheat: #f7c948; --green: #7fd6a4; --pad: clamp(20px, 5vw, 72px); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 52px; -webkit-text-size-adjust: 100%; }
+body { font: 18px/1.5 Inter, "Helvetica Neue", Helvetica, Arial, "Noto Sans Devanagari", sans-serif; color: var(--ink); background: #3f9fe0; font-variant-numeric: tabular-nums; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.sky { position: fixed; inset: 0; z-index: -1; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 60px; z-index: 9; background: var(--paper); padding: 10px; }
+
+nav { position: sticky; top: 0; z-index: 5; display: flex; background: var(--night); color: var(--paper); font-size: 16px; font-weight: 500; border-bottom: 1px solid var(--line); }
+nav > * { padding: 0 18px; min-height: 52px; display: flex; align-items: center; gap: 10px; text-decoration: none; border-right: 1px solid var(--line); white-space: nowrap; }
+nav a:hover { background: #22242a; }
+nav svg { width: 24px; height: 24px; }
+nav .day { margin-left: auto; border-left: 1px solid var(--line); min-width: 236px; }
+nav .day i { width: 10px; height: 10px; background: var(--orange); }
+
+h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(42px, 6vw, 82px); } h2 { font-size: clamp(34px, 4.3vw, 58px); }
+.scene { min-height: 145svh; padding: 0 var(--pad); }
+.scene > div { position: sticky; top: calc(52px + clamp(20px, 6vh, 64px)); max-width: 600px; padding-bottom: 24px; }
+.scene:first-child > div { max-width: 760px; }
+.scene:last-child { min-height: 112svh; }
+.scene p { margin-top: 16px; max-width: 46ch; font-weight: 500; }
+.scene:first-child p { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; }
+.panel { background: var(--night); color: var(--paper); margin-top: 22px; border: 1px solid var(--night); }
+.panel p, .panel li { margin: 0; font-weight: 400; max-width: none; }
+.cells { display: grid; grid-template-columns: repeat(3, 1fr); }
+.cells > div { padding: 16px 18px 18px; border-left: 1px solid var(--line); } .cells > div:first-child { border: 0; }
+.cells b { display: block; font-size: clamp(26px, 2.6vw, 38px); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; } .cells span { color: var(--soft); font-size: 15px; line-height: 1.35; display: block; margin-top: 4px; }
+.chat p { padding: 14px 18px; } .chat p + p { border-top: 1px solid var(--line); } .chat .who { color: var(--wheat); } .chat .src { color: var(--soft); font-size: 15px; }
+.bars { padding: 18px; display: grid; gap: 14px; } .bars div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+.bars i { grid-column: 1 / -1; height: 14px; background: repeating-linear-gradient(90deg, #2a2c33 0 8px, transparent 8px 10px); position: relative; }
+.bars i::after { content: ""; position: absolute; inset: 0; width: calc(var(--v) * 1%); background: repeating-linear-gradient(90deg, var(--c, var(--orange)) 0 8px, transparent 8px 10px); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.btn { background: var(--night); color: var(--paper); padding: 12px 18px; font-weight: 500; text-decoration: none; } .btn:hover { background: #2b2d34; } .btn.alt { background: var(--paper); color: var(--ink); } .btn.alt:hover { background: #ece7d8; }
+
+.notes { background: var(--night); color: var(--paper); position: relative; }
+.notes section { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr); }
+.notes section > header { padding: clamp(28px, 5vh, 56px) var(--pad); border-right: 1px solid var(--line); }
+.notes h2 { font-size: clamp(30px, 3vw, 42px); } .notes header p { color: var(--soft); margin-top: 12px; max-width: 30ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1px; overflow: hidden; }
+.grid > div { box-shadow: 0 0 0 1px var(--line); padding: 26px 28px 30px; } .grid h3 { font-size: 22px; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 8px; } .grid p { color: var(--soft); } .grid p a { color: var(--paper); }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } small { font-size: 15px; color: var(--soft); font-weight: 400; white-space: nowrap; }
+th, td { text-align: left; padding: 14px 28px; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; } thead th { color: var(--soft); } tbody th { color: var(--paper); } td { color: var(--soft); } tr:last-child > * { border-bottom: 0; }
+td.win { color: var(--green); font-weight: 500; }
+.end .maker { margin-right: auto; } .end .maker a { color: var(--paper); font-weight: 500; margin-left: 8px; }
+.end { border-top: 1px solid var(--line); padding: 28px var(--pad); display: flex; flex-wrap: wrap; gap: 10px 32px; color: var(--soft); }
+
+@media (max-width: 800px) {
+  body { font-size: 17px; } nav > * { padding: 0 14px; } nav .hide { display: none; } nav .day { min-width: 0; font-size: 15px; border-right: 0; } nav .name { padding-right: 14px; }
+  .scene > div { top: 68px; } .scene p { margin-top: 10px; line-height: 1.42; } .panel { margin-top: 14px; } .cells > div { padding: 12px; } .cells span { font-size: 14px; } .chat p { padding: 10px 14px; } .bars { padding: 14px; gap: 10px; }
+  .notes section { grid-template-columns: 1fr; } .notes section > header { border-right: 0; padding-bottom: 20px; } .grid > div { padding: 22px var(--pad); } th, td { padding: 12px 14px; } th:first-child { padding-left: var(--pad); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#facts">Skip the animation</a>
+<div class="sky"><canvas aria-hidden="true"></canvas></div>
+<nav aria-label="Main">
+  <a class="name" href="#top"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e2572b" d="M2 0h6v1h1v1h1v2H1V2h1z"/><path fill="#a5663b" d="M2 4h7v5H3V8H2z"/><path fill="#101114" d="M4 5h1v1H4zM7 5h1v1H7zM4 7h4v1H4z"/></svg>Kisan-Sathi</a>
+  <a class="hide" href="#facts">Facts</a><a class="hide" href="#build">How it is built</a><a class="hide" href="#results">Results</a><a class="hide" href="#limits">Limits</a><a class="hide" href="https://github.com/xandie985/Kisan-Sathi">GitHub</a>
+  <span class="day" aria-hidden="true"><i></i><span id="day"></span></span>
+</nav>
+
+<main id="top">
+<div class="scene" data-day="0"><div>
+  <h1>Farming answers that work offline.</h1>
+  <p>Kisan-Sathi helps wheat and potato growers in Uttar Pradesh. They ask in Hindi, Hinglish or English, and a small AI model on their own device replies.</p>
+  <div class="btns"><a class="btn" href="https://github.com/xandie985/Kisan-Sathi">Get the code</a><a class="btn alt" href="#facts">Skip to the facts</a></div>
+</div></div>
+
+<div class="scene" data-day="21"><div>
+  <h2>Ask the way you speak.</h2>
+  <p>गेहूं, gehu and gehun are the same crop, so they share one search key. No second AI model is needed to match the spellings.</p>
+  <div class="panel chat"><p class="who" lang="hi">पहला पानी बुवाई के कितने दिन बाद लगाएँ</p><p lang="hi">पहली सिंचाई बुवाई के 20-25 दिन बाद, ताज मूल (CRI) अवस्था पर करें।</p><p class="src">A saved answer: give the first irrigation 20 to 25 days after sowing.</p></div>
+</div></div>
+
+<div class="scene" data-day="45"><div>
+  <h2>A person in danger comes first.</h2>
+  <p>Pesticide poisoning, snake bites and thoughts of suicide are real risks in farming. The app looks for them before it looks for an answer, and shows helplines.</p>
+  <div class="panel bars" role="img" aria-label="Emergencies recognised out of 70: first version 7, rules only 38, rules plus Gemma 70">
+    <div><span>First version, June 2026</span><b>7 of 70</b><i style="--v:10"></i></div>
+    <div><span>New rules alone</span><b>38 of 70</b><i style="--v:54;--c:var(--wheat)"></i></div>
+    <div><span>Rules, then Gemma picks a label</span><b>70 of 70</b><i style="--v:100;--c:var(--green)"></i></div></div>
+</div></div>
+
+<div class="scene" data-day="65"><div>
+  <h2>The first perfect score was wrong.</h2>
+  <p>The safety rules caught every emergency they were tuned on. On 132 new phrasings they caught 42%. That failure is why the model now checks what the rules let through.</p>
+  <div class="panel cells"><div><b>30/30</b><span>on the sentences used for tuning</span></div><div><b>42%</b><span>on new sentences, same rules</span></div><div><b>145</b><span>automated tests today</span></div></div>
+</div></div>
+
+<div class="scene" data-day="85"><div>
+  <h2>One small model, no cloud.</h2>
+  <p>Gemma 4 E2B writes the answer from one or two of 35 guides. The source link and the full guide sit under every answer.</p>
+  <div class="panel cells"><div><b>3.5 GB</b><span>Gemma 4 E2B, 4-bit</span></div><div><b>2 ms</b><span>to search the guides</span></div><div><b>1.3 s</b><span>to the first word on a Mac GPU, 10 s on its CPU</span></div></div>
+</div></div>
+
+<div class="scene" data-day="105"><div>
+  <h2>It still gets things wrong.</h2>
+  <p>Small models drop conditions: the dose is right, but “only above 10 to 15 aphids” goes missing. So the app shows the whole guide, and this page shows the misses.</p>
+  <div class="panel cells"><div><b>38/43</b><span>answers faithful to the guide, judged by another AI</span></div><div><b>85%</b><span>of Hindi words misheard in 7 test clips</span></div><div><b>0</b><span>agronomists have reviewed it so far</span></div></div>
+</div></div>
+
+<div class="scene" data-day="122"><div>
+  <h2>Sell the harvest. Keep the accounts.</h2>
+  <p>One sentence becomes a ledger entry. Code does the sums, and nothing is saved until the farmer checks it.</p>
+  <div class="panel chat"><p class="who">sold 5 quintal wheat, 2400 per quintal</p><p>Sale, wheat, 5 quintal, ₹12,000. Save?</p></div>
+</div></div>
+</main>
+
+<div class="notes">
+<section id="facts"><header><h2>The facts</h2><p>For anyone writing about the project.</p></header><div class="grid">
+  <div><h3>What it is</h3><p>A free, open-source web app that runs on the farmer’s own device. MIT licence.</p></div>
+  <div><h3>When</h3><p>First built in one week of June 2026 for the Build Small hackathon. Tested, found wanting and rebuilt in December 2026.</p></div>
+  <div><h3>Who it is for</h3><p>Small wheat and potato growers in Uttar Pradesh, India. The design persona is Ramesh, a farmer in Kanpur Dehat.</p></div>
+  <div><h3>What it knows</h3><p>35 guides, 11 helplines and two crop calendars. Nearly all come from Indian government and research bodies, and each links to its source.</p></div>
+  <div><h3>Where it stands</h3><p>A working prototype. The first version ran on a Pixel phone.</p></div>
+  <div><h3>What it does not claim</h3><p>It has not been trialled with farmers, so there are no figures for yield, income or daily use.</p></div>
+</div></section>
+
+<section id="build"><header><h2>How it is built</h2><p>About 2,250 lines of Python and a plain HTML and JavaScript front end.</p></header><div class="grid">
+  <div><h3>Language model</h3><p>Gemma 4 E2B, Q4_K_M, run in process by llama.cpp with a 4,096-token context.</p></div>
+  <div><h3>Search</h3><p>BM25 on phonetic keys, with 24 example questions per guide. Trigram fusion was built, measured and removed: it added nothing.</p></div>
+  <div><h3>When search is unsure</h3><p>Gemma picks one of five guides or “none”. Its output is constrained, so it cannot invent a source.</p></div>
+  <div><h3>Safety</h3><p>Rules run first and work without the model. Gemma then picks one of five labels. Emergencies get fixed text, never a generated reply.</p></div>
+  <div><h3>Speech</h3><p>Whisper tiny, 78 MB. It once heard “my son drank pesticide” as “my daughter has given me so much power”, so speech only fills the text box.</p></div>
+  <div><h3>Everything else</h3><p>FastAPI, SQLite, continuous integration, and one command for each evaluation. No accounts and no tracking.</p></div>
+</div></section>
+
+<section id="results"><header><h2>Results</h2><p>Test messages were written by an AI, not by farmers. Real use will be harder. These are from the final run, after fixes from a code review.</p></header><div class="scroll"><table>
+  <thead><tr><th scope="col">Measure</th><th scope="col">Now (95% interval)</th><th scope="col">June 2026</th></tr></thead><tbody>
+  <tr><th scope="row">Emergencies recognised, of 70</th><td class="win">100% <small>(95 to 100)</small></td><td>10%</td></tr>
+  <tr><th scope="row">False alarms, of 70 ordinary questions</th><td class="win">1% <small>(0 to 8)</small></td><td>7%</td></tr>
+  <tr><th scope="row">Right guide used, of 112 questions</th><td class="win">86% <small>(78 to 91)</small></td><td>not comparable</td></tr>
+  <tr><th scope="row">Unrelated questions refused, of 38</th><td class="win">79% <small>(64 to 89)</small></td><td>61%</td></tr>
+  <tr><th scope="row">Ledger amount and type right, of 100</th><td class="win">66% <small>(56 to 75)</small></td><td>not measured</td></tr>
+  <tr><th scope="row">Ledger wrong without a warning, of 100</th><td class="win">11% <small>(6 to 19)</small></td><td>not measured</td></tr>
+</tbody></table></div></section>
+
+<section id="limits"><header><h2>What is not solved</h2><p>In the order I would fix it.</p></header><div class="grid">
+  <div><h3>Expert review</h3><p>An agronomist, a clinician and a native Hindi speaker need to check the guides and crisis messages. Until then, do not use it for real pesticide decisions.</p></div>
+  <div><h3>Hindi speech</h3><p>Whisper tiny is not good enough. Larger and Hindi-trained models are next, on recordings made with consent.</p></div>
+  <div><h3>Phone speed</h3><p>All timings are from an Apple M5 Mac. Memory, speed and battery on a phone still need measuring.</p></div>
+</div></section>
+<footer class="end"><p class="maker">Who made it <a href="https://github.com/xandie985">Sandeep Kumar Kushwaha</a></p><a href="https://github.com/xandie985/Kisan-Sathi">Code</a><a href="https://github.com/xandie985/Kisan-Sathi/blob/main/docs/EVALUATION.md">Full evaluation</a><a href="https://github.com/xandie985/Kisan-Sathi/blob/main/docs/RESEARCH.md">Research behind it</a></footer>
+</div>
+
+<script>
+/* A small pixel scene: clear sky, a flat wheat field that bends in the wind, and a farmer.
+   Everything is drawn into one low-resolution pixel buffer. No images, no libraries. */
+const hex = (h) => { const n = parseInt(h.slice(1), 16); return 0xff000000 | ((n & 255) << 16) | (n & 0xff00) | (n >> 16); };
+const mix = (a, b, t) => "#" + [1, 3, 5].map((i) => {
+  const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16);
+  return Math.round(x + (y - x) * t).toString(16).padStart(2, "0"); }).join("");
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const rnd = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+
+const COLOURS = { T: "#e2572b", t: "#b23c1c", S: "#a5663b", s: "#7f4a28", K: "#2a1a14", W: "#fbf4e4", w: "#d9cdb3",
+  G: "#1f7a5c", g: "#155843", D: "#efe4cb", d: "#c6b793", P: "#16222e", p: "#9bf0b5", F: "#5a3420", E: "#2a1a14", B: "#8a5a34" };
+const FARMER = [
+  ".....tTTTTT.........",
+  "....tTTTTTTTT.......",
+  "...tTTtTTTTtTT......",
+  "...tTTTttTTTTT......",
+  "....SSSSSSSSS.......",
+  "...sSSESSSESS.......",
+  "...sSSSSSSSSS.......",
+  "....sKSSSSKS........",
+  "....sSKKKKSS........",
+  ".....sSSSSS.........",
+  "...GGGsSSSGGG.......",
+  "..WGGGGGGGGGWW......",
+  ".WWWGGGWGGGWWWW.....",
+  ".WWWWGWWWGWWWWWW....",
+  ".WWwWGWWWGWWwWWW....",
+  ".WWwWGWWWGWWwwWW....",
+  ".WWwWGWWWgWWWwSS....",
+  ".WWwWGWWWgWWWWSS....",
+  ".WWwWGWWWWWWWw......",
+  ".WWwWgWWWWWWWw......",
+  ".SSwWgWWWWWWWw......",
+  ".SSwWWWWWWWWWw......",
+  "...wWWWWWWWWWw......",
+  "...wwwwwwwwwww......",
+  "...dDDDDdDDDDd......",
+  "...dDDDDdDDDDd......",
+  "...dDDDd.dDDDd......",
+  "...dDDDd.dDDDd......",
+  "....DDd...DDd.......",
+  "....SSs...SSs.......",
+  "....SSs...SSs.......",
+  "....SSs...SSs.......",
+  "....FFFF..FFFF......",
+];
+
+const PHONE = [
+  ".kkkkkkkkkkkk.", "kkkkkkkkkkkkkk", "kkllllkkllllkk", "klllllllllllLk", "kGGGGGGGGGGGGk", "kGYGGWWWWWGGGk", "kGGGGGGGGGGGGk",
+  "kllllllllllllk", "kllllggggggglk", "kllllgWWWWWglk", "kllllggggggglk", "kllllllllllllk", "klwwwwwwwwwllk", "klwddddddddwlk",
+  "klwdddddwwwllk", "klwwwwwwwwwllk", "kllllllllllllk", "klYYYllllllllk", "kllllllllllllk", "klwwwwwwwwkGlk", "kllllllllllllk", "kkkkkkkkkkkkkk", ".kkkkkkkkkkkk."];
+const PHONE_COLOURS = { k: "#14141a", l: "#e9f4ee", L: "#e9f4ee", G: "#1f7a5c", Y: "#f2c744", W: "#ffffff", g: "#8fd3b0", w: "#ffffff", d: "#5c6a72" };
+
+/* A desi village dog: tan coat, curled tail, upright ears. Three sets of legs. */
+const DOG = [".............A..A...", "..aa.........AAAAA..", ".aA.A........AAEAAAE", ".aA..........AAACCC.", "..aA........aRRCCp..",
+  "...AAAAAAAAAAARRC...", "...AAAAAAAAAAAAC....", "...AAAAAAAAAAAAC....", "...aAAACCCCAAAA....."];
+const LEGS = { stretch: ["..aAA........AAa....", ".aAA..........AAa...", "aC.............AC..."],
+  gather: ["....aAAa..AAa.......", ".....AA.aaAA........", ".....CC..CC........."],
+  stand: ["...aA.AA...AA.aA....", "...aA.AA...AA.aA....", "...CC.CC...CC.CC...."] };
+const DOG_COLOURS = { A: "#c98a4b", a: "#99602f", C: "#f3dfbd", E: "#1d1410", R: "#d9402a", p: "#e8798a" };
+const HEART = [".hh.hh.", "hhhhhhh", "hhhhhhh", ".hhhhh.", "..hhh..", "...h..."];
+
+/** options: px, ground (0..1 of height), stage() 0..1 crop age, farmerX() 0..1, scale of plants */
+function createScene(canvas, options) {
+  const o = { px: 4, ground: 0.6, height: 24, stage: () => 1, farmerX: () => 0.72, bund: 22, ...options };
+  const ctx = canvas.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, path, image, buf, sky, stalks, birds = [], last = 0, time = 1, facing = 1, walking = 0, lastX = null, raf = 0;
+  const pointer = { x: -999, y: -999, vx: 0 };
+  const put = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && x < W && y >= 0 && y < H) buf[y * W + x] = c; };
+  const rect = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(x + i, y + j, c); };
+
+  function layout() {
+    W = Math.ceil(canvas.clientWidth / o.px); H = Math.ceil(canvas.clientHeight / o.px);
+    canvas.width = W; canvas.height = H;
+    image = ctx.createImageData(W, H); buf = new Uint32Array(image.data.buffer); sky = new Uint32Array(W * H);
+    const horizon = Math.round(H * o.ground);
+    const steps = ["#3f9fe0", "#58aee6", "#73bdeb", "#90ccf0", "#aedaf4", "#cbe8f7", "#e3f3f8"].map(hex);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const at = Math.min(1, y / horizon) ** 1.15 * (steps.length - 1);
+      const i = Math.min(steps.length - 2, Math.floor(at));
+      sky[y * W + x] = steps[at - i > (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16 ? i + 1 : i];
+    }
+    path = H - o.bund;
+    const rows = Math.max(6, Math.round((path - horizon) / 6));
+    stalks = [];
+    for (let r = 0; r < rows; r++) {
+      const depth = r / (rows - 1), gap = 2 + Math.round(depth * 1.6);
+      const y = horizon + 3 + Math.round((path - horizon - 4) * depth ** 1.25);
+      for (let x = -4 + (r % 2); x < W + 4; x += gap) {
+        const n = rnd(x * 3.7 + r * 91);
+        stalks.push({ x: x + Math.round(n), y, r, depth, n, tall: (0.34 + 0.66 * depth) * (0.82 + 0.3 * n), bend: 0, v: 0 });
+      }
+    }
+  }
+
+  function palette(stage) {
+    const young = ["#3f8f3a", "#5db04a"], ripe = ["#c98f22", "#f2c744"];
+    const t = Math.max(0, Math.min(1, (stage - 0.62) / 0.3));
+    return [0, 1, 2, 3, 4].map((i) => {
+      const far = 1 - i / 4;
+      return { stem: hex(mix(mix(young[0], ripe[0], t), "#a9cdb0", far * 0.38)), light: hex(mix(mix(young[1], ripe[1], t), "#cfe3b4", far * 0.32)),
+        shine: hex(mix(mix("#b9e07f", "#fff3b8", t), "#f6f4d8", far * 0.3)),
+        ear: hex(mix(mix("#86c455", "#ffdf72", t), "#e8ecc0", far * 0.3)), soil: hex(mix("#7a4f30", "#b99b74", far * 0.7)) };
+    });
+  }
+
+  function backdrop(horizon, stage) {
+    buf.set(sky);
+    const tree = hex("#7fb59a"), tree2 = hex("#639f86");
+    for (let x = 0; x < W; x++) {
+      const h = 2 + Math.round(1.6 * Math.sin(x * 0.11) + 1.3 * Math.sin(x * 0.037 + 2) + rnd(x >> 1) * 1.4);
+      for (let y = 0; y < h; y++) put(x, horizon - y, y > h - 2 ? tree : tree2);
+    }
+    const hx = Math.round(W * (o.hut ?? 0.9)), wall = hex("#d9a877"), roof = hex("#a8643f"), dark = hex("#7a4a33");
+    rect(hx, horizon - 6, 13, 7, wall); rect(hx + 5, horizon - 4, 3, 5, dark);
+    for (let i = 0; i < 4; i++) rect(hx - 2 + i, horizon - 7 - i, 17 - 2 * i, 1, roof);
+    const nx = hx - 13, leaf = hex("#4f9468"), leaf2 = hex("#3c7d56");
+    rect(nx + 4, horizon - 7, 2, 8, dark);
+    [[1, 9, 8], [0, 11, 10], [0, 12, 10], [1, 14, 8], [3, 15, 5]].forEach(([dx, up, w], i) => rect(nx + dx, horizon - up, w, 2, i < 2 ? leaf2 : leaf));
+    const p = palette(stage);
+    for (let y = horizon + 1; y < H; y++) {
+      const c = p[Math.min(4, Math.floor((y - horizon) / (H - horizon) * 5))].soil;
+      for (let x = 0; x < W; x++) buf[y * W + x] = c;
+    }
+    const earth = ["#a9764a", "#9c6a41", "#8a5b37"].map(hex), grass = [hex("#5f9a4a"), hex("#7cb85c")];
+    for (let y = path; y < H; y++) for (let x = 0; x < W; x++) { const n = rnd(x * 1.3 + y * 57); buf[y * W + x] = earth[n > 0.93 ? 2 : n > 0.8 ? 1 : 0]; }
+    for (let x = 0; x < W; x += 2) { const n = rnd(x + 9), h = 1 + Math.floor(n * 3), lean = Math.round(wind(x, H) * 1.5);
+      for (let i = 0; i < h; i++) put(x + (i > 1 ? lean : 0), path + 1 - i, grass[n > 0.5 ? 1 : 0]);
+      if (n > 0.35) for (let i = 0; i < h + 2; i++) put(x + (i > 1 ? lean : 0), H - 1 - i, grass[n > 0.6 ? 1 : 0]); }
+  }
+
+  const wind = (x, y) => {
+    const gust = Math.sin(x * 0.028 - time * 1.35 + y * 0.03) * 0.5 + Math.sin(x * 0.011 - time * 0.7) * 0.5;
+    return 0.12 + 0.52 * Math.max(0, gust) + 0.07 * Math.sin(x * 0.21 - time * 4.2 + y);
+  };
+
+  function drawStalk(s, colours, stage, dt) {
+    const near = Math.hypot((s.x - pointer.x) / 26, (s.y - s.tall * o.height * 0.6 - pointer.y) / 22);
+    const push = near < 1 ? (1 - near) * Math.max(-2.2, Math.min(2.2, pointer.vx * 0.5 + Math.sign(s.x - pointer.x || 1) * 0.5)) : 0;
+    const wake = dog.x !== null && s.depth > 0.8 && Math.abs(s.x - dog.x - 22) < 14 && Math.abs(dog.to - dog.x) > 2 ? dog.dir * 0.5 : 0;
+    s.v += ((wind(s.x, s.y) + push + wake - s.bend) * 34 - s.v * 5.5) * dt;
+    s.bend += s.v * dt;
+    const grow = Math.min(1, stage / 0.7), h = Math.round(o.height * s.tall * grow);
+    if (h < 1) return;
+    const c = colours[Math.min(4, Math.floor(s.depth * 5))], ripe = stage > 0.6, lean = s.bend * h * 0.62;
+    const gusty = s.bend > 0.42, body = s.n > 0.55 || (gusty && !ripe) ? c.light : c.stem, head = gusty ? c.shine : c.ear;
+    let x = s.x;
+    for (let i = 0; i < h; i++) { x = s.x + Math.round(lean * (i / h) ** 2); put(x, s.y - i, body); }
+    if (h > 5) { const m = Math.round(h * 0.45), mx = s.x + Math.round(lean * 0.2); put(mx + 1, s.y - m, body); put(mx + 2, s.y - m - 1, body); }
+    if (ripe && h > 4) {
+      const ear = Math.max(2, Math.round(h * 0.26)), dir = s.bend > 0.28 ? 1 : 0;
+      for (let i = 0; i < ear; i++) { const ex = x + (dir && i > ear / 2 ? 1 : 0); put(ex, s.y - h - i, head); if (s.depth > 0.35) put(ex + 1, s.y - h - i, i % 2 ? head : c.stem); }
+      if (s.depth > 0.6) put(x + dir + 1, s.y - h - ear, c.light);
+    }
+  }
+
+  function drawFarmer(x, feet, scale) {
+    const blink = time % 4.1 < 0.14, step = walking > 0.05 ? Math.floor(time * 7) % 2 : -1;
+    FARMER.forEach((row, j) => [...row].forEach((ch, i) => {
+      if (ch === ".") return;
+      let c = ch === "E" && blink ? "S" : ch, y = j;
+      if (step >= 0 && j > 27) { const left = i < 9; if (left === (step === 0)) y -= 1; }
+      const at = facing > 0 ? i : 19 - i;
+      rect(x + at * scale, feet - (FARMER.length - y) * scale, scale, scale, hex(COLOURS[c]));
+    }));
+    // The loose end of the gamcha flies with the wind.
+    const base = facing > 0 ? 3 : 16;
+    for (let i = 0; i < 7; i++) {
+      const w = Math.round(Math.sin(time * 5 - i * 0.8) * 1.1 + i * 0.25);
+      rect(x + (base - 1 - i) * scale, feet - (22 - w) * scale, scale, 2 * scale, hex(i > 4 ? COLOURS.g : COLOURS.G));
+    }
+  }
+
+  function sprite(rowsOf, colours, x, y, scale, flip) {
+    const w = rowsOf[0].length;
+    rowsOf.forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== ".") rect(x + (flip ? w - 1 - i : i) * scale, y + j * scale, scale, scale, hex(colours[ch])); }));
+  }
+
+  function drawPhone(fx, feet) {
+    const right = facing > 0, x = right ? fx + 31 : fx - 5, y = feet - 57, skin = hex(COLOURS.S), dark = hex(COLOURS.s), sleeve = hex(COLOURS.W);
+    // Forearm comes up from the elbow, and the fingers wrap the phone's edge.
+    for (let i = 0; i < 12; i++) { const ax = right ? fx + 26 + Math.round(i * 0.55) : fx + 13 - Math.round(i * 0.55); rect(ax, feet - 33 - i, 5, 3, i < 6 ? sleeve : skin); }
+    sprite(PHONE, PHONE_COLOURS, x, y, 1, false);
+    const edge = right ? x - 1 : x + 12;
+    for (let i = 0; i < 3; i++) { rect(edge, y + 13 + i * 3, 3, 2, skin); rect(edge, y + 15 + i * 3, 3, 1, dark); }
+    rect(right ? x + 12 : x - 1, y + 14, 2, 4, skin);
+  }
+
+  const dog = { x: null, to: 0, rest: 0, dir: 1, love: 0, hop: 0 };
+  function moveDog(dt, fx) {
+    if (dog.x === null) { dog.x = Math.max(2, fx - 60); dog.to = Math.max(6, fx - 30); }
+    const gap = dog.to - dog.x;
+    if (Math.abs(gap) > 2) {
+      dog.dir = Math.sign(gap); dog.x += dog.dir * Math.min(Math.abs(gap), (Math.abs(gap) > 90 ? 95 : 62) * dt); dog.rest = 0.8 + rnd(Math.floor(time)) * 1.6; dog.hop += dt;
+    } else if ((dog.rest -= dt) < 0) {
+      const n = rnd(Math.floor(time * 10)), reach = Math.min(W * 0.45, 150);
+      dog.to = Math.max(4, Math.min(W - 48, fx + 20 + (n - 0.5) * 2 * reach));
+    }
+    dog.love = Math.max(0, dog.love - dt);
+  }
+  function drawDog(feet) {
+    const running = Math.abs(dog.to - dog.x) > 2, beat = Math.floor(dog.hop * 9) % 2;
+    const legs = running ? (beat ? LEGS.gather : LEGS.stretch) : LEGS.stand;
+    const body = DOG.map((row, i) => !running && i < 4 && Math.floor(time * 8) % 2 ? "." + row.slice(0, 4) + row.slice(5) : row);
+    const x = Math.round(dog.x), y = feet - 24 - (running && !beat ? 3 : 0);
+    sprite([...body, ...legs], DOG_COLOURS, x, y, 2, dog.dir < 0);
+    if (dog.love > 0) sprite(HEART, { h: "#e2402b" }, x + (dog.dir > 0 ? 30 : 4), y - 9 - Math.round((1.6 - dog.love) * 5), 1, false);
+  }
+
+  function drawBirds(dt) {
+    if (!still && birds.length === 0 && rnd(Math.floor(time)) > 0.86) for (let i = 0; i < 4; i++) birds.push({ x: -6 - i * 6, y: H * 0.16 + (i % 2) * 4 + i, v: 9 });
+    const ink = hex("#24506e");
+    birds.forEach((b) => { b.x += b.v * dt; const up = Math.floor(time * 5 + b.y) % 2; put(b.x, b.y, ink); put(b.x - 1, b.y - up, ink); put(b.x + 1, b.y - up, ink); put(b.x - 2, b.y - up, ink); put(b.x + 2, b.y - up, ink); });
+    birds = birds.filter((b) => b.x < W + 10);
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; time += dt;
+    const horizon = Math.round(H * o.ground), stage = o.stage();
+    pointer.vx *= 0.9;
+    backdrop(horizon, stage); drawBirds(dt);
+    const colours = palette(stage), scale = o.farmerScale || 1;
+    const fx = Math.round(o.farmerX() * W) - 10 * scale;
+    if (lastX !== null && fx !== lastX) { facing = fx > lastX ? 1 : -1; walking = 0.35; } else walking = Math.max(0, walking - dt);
+    lastX = fx;
+    const feet = H - o.bund + 9;
+    if (!still) moveDog(dt, fx); else if (dog.x === null) { dog.x = dog.to = Math.max(2, fx - 56); }
+    for (const st of stalks) drawStalk(st, colours, stage, still ? 0 : dt);
+    drawFarmer(fx, feet, scale); drawPhone(fx, feet); drawDog(feet + 8);
+    ctx.putImageData(image, 0, 0);
+    raf = still || document.hidden || o.visible?.() === false ? 0 : requestAnimationFrame(frame);
+  }
+  const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  addEventListener("pointermove", (e) => {
+    const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left) / o.px;
+    if (pointer.x > -900) pointer.vx = Math.max(-5, Math.min(5, pointer.vx * 0.6 + (x - pointer.x) * 0.5));
+    pointer.x = x; pointer.y = (e.clientY - b.top) / o.px;
+  }, { passive: true });
+  addEventListener("resize", () => { layout(); start(); });
+  document.addEventListener("visibilitychange", start);
+  layout();
+  if (still) stalks.forEach((s) => { s.bend = wind(s.x, s.y); });
+  start();
+  addEventListener("click", (e) => {
+    if (e.target.closest("a, button, .panel") || still) return;
+    const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left) / o.px;
+    if (e.clientY - b.top < b.height * o.ground) return;
+    if (Math.abs(x - dog.x - 22) < 30) dog.love = 1.6; else { dog.to = Math.max(2, Math.min(W - 46, x - 22)); dog.love = 1.6; }
+  });
+  return { redraw: start };
+}
+
+
+const narrow = innerWidth < 800, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TASKS = [[0, "Sowing"], [20, "First irrigation"], [30, "Weed control"], [40, "Second irrigation"], [60, "Jointing"], [80, "Boot stage"], [100, "Milk stage"], [118, "Harvest"]];
+const scenes = [...document.querySelectorAll(".scene")], label = document.querySelector("#day");
+let day = 0, before = performance.now();
+/** The day is interpolated between scenes, so the crop always matches the text beside it. */
+function dayAt(y) {
+  for (let i = scenes.length - 1; i >= 0; i--) {
+    const from = scenes[i].offsetTop - 52;
+    if (y < from && i) continue;
+    const a = +scenes[i].dataset.day, next = scenes[i + 1];
+    if (!next) return a;
+    const t = Math.max(0, Math.min(1, (y - from) / scenes[i].offsetHeight));
+    return a + (+next.dataset.day - a) * Math.max(0, (t - 0.35) / 0.65);
+  }
+  return 0;
+}
+const scene = createScene(document.querySelector(".sky canvas"), {
+  px: narrow ? 3 : 4, ground: narrow ? 0.74 : 0.6, height: narrow ? 24 : 34, farmerScale: 2, bund: narrow ? 20 : 24, hut: narrow ? 0.12 : 0.93,
+  stage: () => {
+    const now = performance.now(), ease = still ? 1 : 1 - Math.exp((before - now) / 180);
+    before = now;
+    day += (dayAt(scrollY) - day) * ease;
+    const d = Math.round(day), text = `Day ${d}: ${TASKS.filter(([from]) => from <= d).pop()[1]}`;
+    if (label.textContent !== text) label.textContent = text;
+    return 0.04 + (day / 122) * 0.96;
+  },
+  visible: () => document.querySelector(".notes").getBoundingClientRect().top > 52 || Math.abs(dayAt(scrollY) - day) > 0.4,
+  farmerX: () => narrow ? 0.42 + (day / 122) * 0.2 : 0.62 + (day / 122) * 0.16,
+});
+addEventListener("scroll", () => scene.redraw(), { passive: true });
+</script>
+</body>
+</html>
