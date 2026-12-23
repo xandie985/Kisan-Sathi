@@ -37,7 +37,7 @@ stay because they are instant and still work without the model.
 | **Search, model picks when unsure (the app)** | **86% (CI 78-91)** | **2% (CI 0-6)** | **79% (CI 64-89)** |
 
 With the model: English 86%, Hindi 79%, Hinglish 92%. The right guide is in the first three results
-95% of the time. About one unrelated question in five still gets a guide; the prompt then tells the
+96% of the time. About one unrelated question in five still gets a guide; the prompt then tells the
 model to say that the guide does not answer it.
 
 The June version had other guides, so its hit rate cannot be compared. It found nothing for 56% of

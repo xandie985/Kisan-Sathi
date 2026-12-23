@@ -33,3 +33,8 @@ def test_naming_the_other_crop_switches_guides() -> None:
 )
 def test_unrelated_questions_return_nothing(question: str) -> None:
     assert INDEX.search(question, "wheat") == []
+
+
+def test_ordinals_do_not_block_an_answer() -> None:
+    hits = GuideIndex.from_folder(DATA_DIR).search("gehu mein pehli sinchai kab", "wheat")
+    assert hits[0].guide["id"] == "wheat.irrigation"

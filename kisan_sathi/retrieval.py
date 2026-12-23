@@ -27,6 +27,7 @@ class Thresholds:
 
 
 _STOP_TEXT = """
+first second pehli pahli pehla pahla pehle pahle पहली पहला दूसरी दूसरा doosri dusri doosra
 a an the is are was were be been do does did can could should would will shall may i my me we our us you your it its
 this that these those there of in on at to for from with by and or if when what which who how why where much many any
 some have has had get got give tell please about need want best good right time make use using after before now still
