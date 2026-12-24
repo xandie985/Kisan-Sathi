@@ -215,3 +215,21 @@ def test_sowing_in_the_past_is_not_overdue(client: TestClient, days_ago: int, st
         "Planting" in n["text"] and n["state"] == "overdue"
         for n in client.get("/api/nudges").json()
     )
+
+
+@pytest.mark.parametrize(
+    ("question", "lang"),
+    [
+        ("how much seed for 2 acres", "en"),
+        ("do acre mein kitna beej lagega", "hinglish"),
+        ("2 एकड़ के लिए कितना बीज चाहिए", "hi"),
+    ],
+)
+def test_the_model_never_sees_the_area(
+    client: TestClient, model: FakeModel, question: str, lang: str
+) -> None:
+    history = json.dumps([{"role": "user", "content": "I have 7 acres"}])
+    events = ask(client, question, lang=lang, crop="wheat", history=history)
+    assert events[0]["items"][0]["id"] == "wheat.seed_rate_spacing"
+    assert " 81 " in events[1]["lines"][0]
+    assert not any("acre" in m["content"] or "एकड़" in m["content"] for m in model.prompts[0][1:])

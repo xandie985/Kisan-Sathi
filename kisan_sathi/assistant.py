@@ -7,6 +7,7 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
+from kisan_sathi.land import amounts, take_land
 from kisan_sathi.llm import ChatModel, Message, ModelUnavailable
 from kisan_sathi.messages import ABSTAIN, DEMO_NOTE, SAFETY
 from kisan_sathi.retrieval import GuideIndex, Hit
@@ -109,7 +110,9 @@ class Assistant:
             return
 
         yield {"type": "status", "step": "search"}
-        hits = find_guides(question, crop, self.index, self.model)
+        history = [{**turn, "content": take_land(turn["content"], lang)[0]} for turn in history]
+        hits = find_guides(take_land(question, None)[0], crop, self.index, self.model)
+        question, land = take_land(question, lang)
         if not hits:
             contacts = self.contacts_for("abstain")
             yield {"type": "abstain", "text": ABSTAIN[lang], "contacts": contacts}
@@ -130,6 +133,9 @@ class Assistant:
                 for h in hits
             ],
         }
+        worked_out = amounts(hits[0].guide, land, lang)
+        if worked_out:
+            yield {"type": "amounts", **worked_out}
         if self.model is None:
             body = hits[0].guide["body"]["hi" if lang == "hi" else "en"]
             yield {"type": "token", "text": f"{DEMO_NOTE[lang]}\n\n{body}"}

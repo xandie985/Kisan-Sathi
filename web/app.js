@@ -453,6 +453,10 @@ function newTurn(message) {
             el("details", {}, el("summary", {}, t("fullGuide")), el("p", {}, s.body))))),
         el("p", { class: "caution" }, t("caution")));
       bot.append(sources);
+    } else if (ev.type === "amounts") {
+      answer.before(el("div", { class: "amounts" }, el("strong", {}, ev.title),
+        el("ul", {}, ...ev.lines.map((line) => el("li", {}, line))),
+        ev.note ? el("p", { class: "muted" }, ev.note) : null));
     } else if (ev.type === "token") {
       status.remove();
       turn.answer += ev.text;

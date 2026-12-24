@@ -28,7 +28,7 @@ Blind test sets, run after tuning was finished. "June" is the first version of t
 | Emergencies recognised (70 messages) | 10% | **100%** (95% CI 95-100) |
 | False alarms (70 ordinary questions) | 7% | **3%** (1-10) |
 | Farming question matched to the right guide (112) | not comparable | **87%** (79-92) |
-| Unrelated question refused (38) | 61% | **89%** (76-96) |
+| Unrelated question refused (38) | 61% | **87%** (73-94) |
 
 The test messages were written by a language model, not collected from farmers, so real use will be
 harder. [Evaluation](docs/EVALUATION.md) has the method, the failures and the speed measurements.
@@ -57,6 +57,8 @@ flowchart TD
 - **It fails in the open.** With no model the app says so. Demo mode shows guide text, labelled as such.
 - **Ledger.** "kal 3 bori urea kharidi, 270 rupaye bori" becomes a dated entry of ₹810. Rules read
   it, code multiplies, and the farmer confirms before saving.
+- **Amounts for your land.** "Seed for 2 acres" is worked out by code from the guide's rate, never by
+  the model.
 - **Crop calendar.** Tasks and reminders counted in days from the sowing date. The day numbers come
   from ICAR publications; the harvest dates are approximate, because they depend on the variety.
 

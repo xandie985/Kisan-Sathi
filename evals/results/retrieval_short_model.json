@@ -43,11 +43,11 @@
     "high": 0.0602
   },
   "correctly_abstained": {
-    "hits": 20,
+    "hits": 21,
     "total": 24,
-    "rate": 0.8333,
-    "low": 0.6415,
-    "high": 0.9332
+    "rate": 0.875,
+    "low": 0.69,
+    "high": 0.9566
   },
   "right_guide_en": {
     "hits": 34,

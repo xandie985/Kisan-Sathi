@@ -34,7 +34,7 @@ stay because they are instant and still work without the model.
 | Test set | Right guide used (112) | Wrongly refused (112) | Unrelated question refused (38) |
 |---|---|---|---|
 | Search only | 79% (CI 70-85) | 10% (CI 6-17) | 82% (CI 67-91) |
-| **Search, model picks when unsure (the app)** | **87% (CI 79-92)** | **0% (CI 0-3)** | **89% (CI 76-96)** |
+| **Search, model picks when unsure (the app)** | **87% (CI 79-92)** | **0% (CI 0-3)** | **87% (CI 73-94)** |
 
 With the model: English 94%, Hindi 82%, Hinglish 84%.
 
@@ -46,7 +46,7 @@ everyday questions was written before the fix:
 | 84 short questions | Right guide used (60) | Unrelated question refused (24) |
 |---|---|---|
 | Before | 83% (50/60, CI 72-91) | 50% (12/24, CI 31-69) |
-| **After** | **95% (57/60, CI 86-98)** | **83% (20/24, CI 64-93)** |
+| **After** | **95% (57/60, CI 86-98)** | **88% (21/24, CI 69-96)** |
 
 The fix has two parts. Every guide got everyday English aliases. And search is now trusted only when
 a guide's title or aliases match, or at least three words of its text; otherwise the model picks from
@@ -77,6 +77,11 @@ Giving the trigram ranking the example questions too brought fusion to 93%, two 
 BM25. That is noise at this size, so the simpler method was kept.
 
 ## Answers
+
+**Amounts for the farmer's land.** Asked how much seed 2 acres need, the model once read 2 acres as 2
+hectares and said 200 kg; the right figure is about 80 kg. The checks below missed it, because no test
+question named an area. Code now works out seed and fertilizer amounts, and the model never sees the
+area. A bigha differs between districts, so it is not converted. Doses of chemicals are not worked out.
 
 Two automatic checks on 45 test questions: every number came from the guides (45/45) and the script was
 right (45/45). **These checks are not enough.** Claude Sonnet then read each answer against its guide:
