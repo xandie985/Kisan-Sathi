@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <title>Kisan-Sathi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1C11 20 4 13 4 5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M10 14v6"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="brand">
+      <strong class="name" data-i18n="appName">Kisan-Sathi</strong>
+      <span class="place" id="place"></span>
+    </div>
+    <span class="badge" id="demoBadge" hidden data-i18n="demoBadge">Demo</span>
+    <button type="button" class="btn icon" id="settingsBtn" data-i18n-label="settings">
+      <svg aria-hidden="true"><use href="#i-settings"/></svg>
+    </button>
+  </header>
+
+  <nav class="tabs" data-i18n-label="navLabel">
+    <a href="#ask"><svg aria-hidden="true"><use href="#i-ask"/></svg><span data-i18n="tabAsk">Ask</span></a>
+    <a href="#ledger"><svg aria-hidden="true"><use href="#i-ledger"/></svg><span data-i18n="tabLedger">Ledger</span></a>
+    <a href="#calendar"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="tabCalendar">Calendar</span></a>
+    <a href="#contacts"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="tabContacts">Contacts</span></a>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <p class="notice error" id="appError" role="alert" hidden></p>
+
+    <section id="view-ask" class="view" aria-labelledby="h-ask">
+      <h1 id="h-ask" data-i18n="askTitle">Ask</h1>
+      <div id="nudges" class="nudges" aria-live="polite"></div>
+      <div class="field inline">
+        <label for="crop" data-i18n="crop">Crop</label>
+        <select id="crop"></select>
+      </div>
+      <div id="chat" class="chat"></div>
+      <div id="presets" class="presets" data-i18n-label="presetsLabel" role="group"></div>
+      <p id="announce" class="sr-only" aria-live="polite"></p>
+      <form id="askForm" class="composer">
+        <p id="voiceStatus" class="voice-status" role="status" hidden></p>
+        <label for="question" class="sr-only" data-i18n="questionLabel">Your question</label>
+        <textarea id="question" rows="2" maxlength="1000" data-i18n-ph="questionPh"></textarea>
+        <div class="row">
+          <button type="button" class="btn" id="micBtn" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-mic"/></svg><span id="micText"></span>
+          </button>
+          <button type="button" class="btn" id="micCancel" hidden data-i18n="cancel">Cancel</button>
+          <button type="submit" class="btn primary grow" id="sendBtn" data-i18n="send">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-ledger" class="view" aria-labelledby="h-ledger" hidden>
+      <h1 id="h-ledger" data-i18n="ledgerTitle">Ledger</h1>
+      <dl class="totals">
+        <div><dt data-i18n="income">Income</dt><dd id="sumIncome">-</dd></div>
+        <div><dt data-i18n="expense">Expense</dt><dd id="sumExpense">-</dd></div>
+        <div><dt data-i18n="balance">Balance</dt><dd id="sumBalance">-</dd></div>
+      </dl>
+
+      <form id="parseForm" class="card">
+        <label for="ledgerText" data-i18n="ledgerTextLabel">Write the transaction</label>
+        <textarea id="ledgerText" rows="2" maxlength="500" required data-i18n-ph="ledgerTextPh"></textarea>
+        <button type="submit" class="btn primary" data-i18n="parse">Read details</button>
+        <p class="notice error" id="parseError" role="alert" hidden></p>
+      </form>
+
+      <form id="entryForm" class="card confirm" hidden>
+        <h2 data-i18n="verifyTitle">Check before saving</h2>
+        <p class="chip" id="parseMethod"></p>
+        <ul class="notice warn" id="parseWarnings" hidden></ul>
+        <div class="grid">
+          <label><span data-i18n="date">Date</span><input type="date" name="date" required></label>
+          <label><span data-i18n="type">Type</span>
+            <select name="type" required>
+              <option value="" data-i18n="choose">Choose</option>
+              <option value="sale" data-i18n="sale">Sale</option>
+              <option value="purchase" data-i18n="purchase">Purchase</option>
+            </select>
+          </label>
+          <label class="wide"><span data-i18n="item">Item</span><input name="item" required maxlength="100"></label>
+          <label><span data-i18n="quantity">Quantity</span><input type="number" name="quantity" min="0" step="any" inputmode="decimal"></label>
+          <label><span data-i18n="unit">Unit</span><input name="unit" maxlength="30"></label>
+          <label class="wide"><span data-i18n="amount">Amount (₹)</span><input type="number" name="amount" min="0" step="any" inputmode="decimal" required></label>
+        </div>
+        <p class="notice error" id="saveError" role="alert" hidden></p>
+        <div class="row">
+          <button type="button" class="btn" id="discardBtn" data-i18n="cancel">Cancel</button>
+          <button type="submit" class="btn primary grow" id="saveBtn" data-i18n="save">Save</button>
+        </div>
+      </form>
+      <p class="notice ok" id="ledgerOk" role="status" hidden></p>
+
+      <div class="head-row">
+        <h2 data-i18n="entriesTitle">All transactions</h2>
+        <a class="btn" href="/api/ledger/export" download="kisan-ledger.csv" data-i18n="exportCsv">Export CSV</a>
+      </div>
+      <ul class="list" id="entries"></ul>
+    </section>
+
+    <section id="view-calendar" class="view" aria-labelledby="h-calendar" hidden>
+      <h1 id="h-calendar" data-i18n="calendarTitle">Crop calendar</h1>
+      <div id="calendars"></div>
+      <form id="calForm" class="card">
+        <h2 data-i18n="addCalendar">Add a crop calendar</h2>
+        <div class="grid">
+          <label><span data-i18n="crop">Crop</span><select name="crop" id="calCrop" required></select></label>
+          <label><span data-i18n="variety">Variety</span><input name="variety" maxlength="60" data-i18n-ph="varietyPh"></label>
+          <label class="wide"><span data-i18n="sowDate">Sowing date</span><input type="date" name="sow_date" required></label>
+        </div>
+        <p class="notice error" id="calError" role="alert" hidden></p>
+        <button type="submit" class="btn primary" data-i18n="createCalendar">Create calendar</button>
+      </form>
+    </section>
+
+    <section id="view-contacts" class="view" aria-labelledby="h-contacts" hidden>
+      <h1 id="h-contacts" data-i18n="contactsTitle">Contacts</h1>
+      <p data-i18n="contactsDesc"></p>
+      <div id="contacts"></div>
+    </section>
+  </main>
+
+  <dialog id="profileDialog" aria-labelledby="profileTitle">
+    <form id="profileForm">
+      <h2 id="profileTitle"></h2>
+      <p id="profileIntro" data-i18n="onboardIntro"></p>
+      <label><span data-i18n="language">Language</span>
+        <select name="language" id="language">
+          <option value="hi">हिन्दी</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label><span data-i18n="yourName">Your name</span><input name="name" required maxlength="60" autocomplete="name"></label>
+      <label><span data-i18n="district">District</span><input name="district" required maxlength="60"></label>
+      <label><span data-i18n="state">State</span><input name="state" required maxlength="60" value="Uttar Pradesh"></label>
+      <p class="notice error" id="profileError" role="alert" hidden></p>
+      <div class="row">
+        <button type="button" class="btn" id="closeProfile" data-i18n="close">Close</button>
+        <button type="submit" class="btn primary grow" data-i18n="save">Save</button>
+      </div>
+      <div class="danger-zone" id="dangerZone">
+        <p data-i18n="resetDesc"></p>
+        <button type="button" class="btn danger" id="resetBtn" data-i18n="reset">Delete all data</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

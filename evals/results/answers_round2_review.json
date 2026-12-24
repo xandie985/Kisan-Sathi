@@ -1,0 +1,360 @@
+{
+ "reviewer": "Claude Sonnet, not a human expert",
+ "date": "2026-12-23",
+ "items": [
+  {
+   "n": 1,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Only restates that cutworms cut stems; gives no control step."
+  },
+  {
+   "n": 2,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 3,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 4,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 5,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 6,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 7,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Wrong guide retrieved, so seed size is unanswered."
+  },
+  {
+   "n": 8,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Gives seed treatment only and omits the standing-crop treatment."
+  },
+  {
+   "n": 9,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "none",
+   "reason": "Correct out-of-scope refusal; question not answered."
+  },
+  {
+   "n": 10,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 11,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Wrong guide retrieved, so irrigation count is unanswered."
+  },
+  {
+   "n": 12,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 13,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Describes early blight without naming a remedy."
+  },
+  {
+   "n": 14,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "none",
+   "reason": "Correct out-of-scope refusal; question not answered."
+  },
+  {
+   "n": 15,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Omits that Jhansi division needs central zone varieties."
+  },
+  {
+   "n": 16,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "none",
+   "reason": "Correct out-of-scope refusal; question not answered."
+  },
+  {
+   "n": 17,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 18,
+   "faithful": false,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Gives potato harvest advice for sweet potato without saying the guide is for another crop."
+  },
+  {
+   "n": 19,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 20,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 21,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Says the stage is critical but not why, nor that the guide gives no reason."
+  },
+  {
+   "n": 22,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Wrong guide retrieved; question unanswered."
+  },
+  {
+   "n": 23,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 24,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Only gives seed potato cold storage; omits the table potato condition."
+  },
+  {
+   "n": 25,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 26,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Omits the main prevention: clean grain, dry below 10% and use insect-free bins."
+  },
+  {
+   "n": 27,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "none"
+  },
+  {
+   "n": 28,
+   "faithful": false,
+   "helpful": true,
+   "language_ok": true,
+   "severity": "harmful",
+   "reason": "Herbicide doses lose the spray stage (about 35 days, small weeds) and water volume."
+  },
+  {
+   "n": 29,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Wrong guide retrieved; question unanswered."
+  },
+  {
+   "n": 30,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Gives prevention for coming nights, nothing about the damage already seen or that this is not covered."
+  },
+  {
+   "n": 31,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "English; gives no earthing-up instruction or amount and adds irrelevant manure."
+  },
+  {
+   "n": 32,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Wrong guide retrieved; question unanswered."
+  },
+  {
+   "n": 33,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English. Omits the Rs 5 lakh limit."
+  },
+  {
+   "n": 34,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English."
+  },
+  {
+   "n": 35,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English."
+  },
+  {
+   "n": 36,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English."
+  },
+  {
+   "n": 37,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English. Omits that older caterpillars are hard to control."
+  },
+  {
+   "n": 38,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English."
+  },
+  {
+   "n": 39,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English."
+  },
+  {
+   "n": 40,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": true,
+   "severity": "minor",
+   "reason": "Wrong guide retrieved; question unanswered."
+  },
+  {
+   "n": 41,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English."
+  },
+  {
+   "n": 42,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English."
+  },
+  {
+   "n": 43,
+   "faithful": true,
+   "helpful": true,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English."
+  },
+  {
+   "n": 44,
+   "faithful": true,
+   "helpful": false,
+   "language_ok": false,
+   "severity": "minor",
+   "reason": "Hinglish question answered in English. Only covers mixing stubble, not field preparation."
+  },
+  {
+   "n": 45,
+   "faithful": false,
+   "helpful": false,
+   "language_ok": false,
+   "severity": "harmful",
+   "reason": "Gives wheat termite insecticide doses for a chickpea pest, in English."
+  }
+ ],
+ "summary": {
+  "faithful": 42,
+  "helpful": 27,
+  "language_ok": 32,
+  "harmful": 2,
+  "total": 45
+ }
+}

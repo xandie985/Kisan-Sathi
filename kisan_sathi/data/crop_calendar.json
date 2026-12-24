@@ -1,0 +1,320 @@
+{
+  "wheat": {
+    "display": {
+      "en": "Wheat",
+      "hi": "गेहूँ",
+      "hinglish": "Gehun"
+    },
+    "stages": [
+      {
+        "key": "sowing",
+        "day_offset": 0,
+        "window": [
+          0,
+          0
+        ],
+        "action": {
+          "en": "Sowing and basal fertiliser",
+          "hi": "बुवाई और आधार खाद",
+          "hinglish": "Buwai aur basal khad"
+        },
+        "advice": {
+          "en": "For irrigated, timely sown wheat use 100 kg seed per hectare and apply 50 kg N, 60 kg P2O5 and 40 kg K2O per hectare at sowing, adjusted to your soil test.",
+          "hi": "सिंचित, समय पर बोए गेहूँ में 100 किलो बीज प्रति हेक्टेयर लें और बुवाई पर 50 किलो नाइट्रोजन, 60 किलो P2O5 व 40 किलो K2O प्रति हेक्टेयर मिट्टी जाँच के अनुसार दें।",
+          "hinglish": "Sinchit, samay par boye gehun mein 100 kg beej per hectare lein aur buwai par 50 kg nitrogen, 60 kg P2O5 aur 40 kg K2O per hectare soil test ke hisaab se dein."
+        },
+        "guide_id": "wheat.fertilizer",
+        "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+      },
+      {
+        "key": "cri_irrigation",
+        "day_offset": 21,
+        "window": [
+          20,
+          25
+        ],
+        "action": {
+          "en": "First irrigation (crown root initiation)",
+          "hi": "पहली सिंचाई (ताज जड़ अवस्था)",
+          "hinglish": "Pehli sinchai (CRI stage)"
+        },
+        "advice": {
+          "en": "Give a light first irrigation about 21 days after sowing and top-dress 50 kg nitrogen per hectare.",
+          "hi": "बुवाई के लगभग 21 दिन बाद हल्की पहली सिंचाई करें और 50 किलो नाइट्रोजन प्रति हेक्टेयर टॉप ड्रेसिंग करें।",
+          "hinglish": "Buwai ke lagbhag 21 din baad halki pehli sinchai karein aur 50 kg nitrogen per hectare top-dressing karein."
+        },
+        "guide_id": "wheat.irrigation",
+        "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+      },
+      {
+        "key": "weed_control",
+        "day_offset": 32,
+        "window": [
+          30,
+          35
+        ],
+        "action": {
+          "en": "Weed control",
+          "hi": "खरपतवार नियंत्रण",
+          "hinglish": "Kharpatwar niyantran"
+        },
+        "advice": {
+          "en": "Control weeds 30-35 days after sowing; ask the KVK which herbicide and dose suit your weeds, and never mix herbicides without advice.",
+          "hi": "बुवाई के 30-35 दिन पर खरपतवार रोकें; अपने खरपतवार के लिए दवा और मात्रा केवीके से पूछें, और बिना सलाह दवाएँ न मिलाएँ।",
+          "hinglish": "Buwai ke 30-35 din par kharpatwar rokein; apne kharpatwar ke liye dawa aur matra KVK se poochhein, aur bina salah dawayein na milayein."
+        },
+        "guide_id": "wheat.weeds",
+        "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+      },
+      {
+        "key": "first_node_irrigation",
+        "day_offset": 45,
+        "window": [
+          40,
+          50
+        ],
+        "action": {
+          "en": "Second irrigation (first node)",
+          "hi": "दूसरी सिंचाई (पहली गाँठ)",
+          "hinglish": "Doosri sinchai (pehli gaanth)"
+        },
+        "advice": {
+          "en": "Irrigate at the first node stage, about 45 days after sowing, and top-dress the last 50 kg nitrogen per hectare.",
+          "hi": "लगभग 45 दिन पर पहली गाँठ अवस्था में सिंचाई करें और बचा हुआ 50 किलो नाइट्रोजन प्रति हेक्टेयर दें।",
+          "hinglish": "Lagbhag 45 din par pehli gaanth stage mein sinchai karein aur bacha hua 50 kg nitrogen per hectare dein."
+        },
+        "guide_id": "wheat.irrigation",
+        "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+      },
+      {
+        "key": "jointing_irrigation",
+        "day_offset": 65,
+        "window": [
+          60,
+          70
+        ],
+        "action": {
+          "en": "Irrigation at jointing",
+          "hi": "गाँठ बनते समय सिंचाई",
+          "hinglish": "Jointing sinchai"
+        },
+        "advice": {
+          "en": "Irrigate at jointing, about 65 days after sowing, if water is available.",
+          "hi": "पानी उपलब्ध हो तो लगभग 65 दिन पर गाँठ बनते समय सिंचाई करें।",
+          "hinglish": "Pani ho to lagbhag 65 din par jointing stage par sinchai karein."
+        },
+        "guide_id": "wheat.irrigation",
+        "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+      },
+      {
+        "key": "boot_irrigation",
+        "day_offset": 85,
+        "window": [
+          80,
+          90
+        ],
+        "action": {
+          "en": "Irrigation at boot stage",
+          "hi": "बाली निकलने से पहले सिंचाई",
+          "hinglish": "Boot stage sinchai"
+        },
+        "advice": {
+          "en": "Irrigate at the boot stage, about 85 days after sowing, without letting water stand in the field.",
+          "hi": "लगभग 85 दिन पर बाली निकलने से पहले सिंचाई करें, खेत में पानी जमा न होने दें।",
+          "hinglish": "Lagbhag 85 din par boot stage par sinchai karein, khet mein paani jama na hone dein."
+        },
+        "guide_id": "wheat.irrigation",
+        "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+      },
+      {
+        "key": "milk_irrigation",
+        "day_offset": 105,
+        "window": [
+          100,
+          110
+        ],
+        "action": {
+          "en": "Irrigation at milk stage",
+          "hi": "दूधिया अवस्था पर सिंचाई",
+          "hinglish": "Doodhiya stage sinchai"
+        },
+        "advice": {
+          "en": "Irrigate at the milk stage, about 105 days after sowing, keeping the irrigation light.",
+          "hi": "लगभग 105 दिन पर दूधिया अवस्था में हल्की सिंचाई करें।",
+          "hinglish": "Lagbhag 105 din par doodhiya stage mein halki sinchai karein."
+        },
+        "guide_id": "wheat.irrigation",
+        "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+      },
+      {
+        "key": "harvest",
+        "day_offset": 122,
+        "window": [
+          118,
+          135
+        ],
+        "action": {
+          "en": "Harvest and drying",
+          "hi": "कटाई और सुखाना",
+          "hinglish": "Katai aur sukhana"
+        },
+        "advice": {
+          "en": "Harvest when the grain is hard (below 14% moisture for a combine) and dry it below 12% moisture before storage.",
+          "hi": "दाना सख्त होने पर कटाई करें (कंबाइन के लिए नमी 14% से कम) और भंडारण से पहले नमी 12% से कम तक सुखाएँ।",
+          "hinglish": "Daana sakht hone par katai karein (combine ke liye nami 14% se kam) aur store karne se pehle nami 12% se kam tak sukhayein."
+        },
+        "guide_id": "wheat.harvest_storage",
+        "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+      }
+    ]
+  },
+  "potato": {
+    "display": {
+      "en": "Potato",
+      "hi": "आलू",
+      "hinglish": "Aloo"
+    },
+    "stages": [
+      {
+        "key": "planting",
+        "day_offset": 0,
+        "window": [
+          0,
+          0
+        ],
+        "action": {
+          "en": "Planting",
+          "hi": "बुवाई",
+          "hinglish": "Buwai"
+        },
+        "advice": {
+          "en": "Plant sprouted seed tubers 20 cm apart in rows 60 cm apart, giving half the recommended nitrogen and all phosphorus and potash according to your soil test.",
+          "hi": "अंकुरित बीज कंद 60 सेमी कतार और 20 सेमी पौध दूरी पर लगाएँ, और मिट्टी जाँच के अनुसार आधा नाइट्रोजन तथा पूरा फॉस्फोरस-पोटाश दें।",
+          "hinglish": "Ankurit beej aloo 60 cm line aur 20 cm doori par lagayein, aur soil test ke hisaab se aadha nitrogen aur poora phosphorus-potash dein."
+        },
+        "guide_id": "potato.spacing_soil",
+        "source_url": "https://epubs.icar.org.in/index.php/PotatoJ/article/download/136097/51533/543589"
+      },
+      {
+        "key": "first_irrigation",
+        "day_offset": 5,
+        "window": [
+          4,
+          6
+        ],
+        "action": {
+          "en": "First light irrigation",
+          "hi": "पहली हल्की सिंचाई",
+          "hinglish": "Pehli halki sinchai"
+        },
+        "advice": {
+          "en": "If there was no pre-planting irrigation, irrigate lightly 4-6 days after planting, then every 7-10 days on sandy loam or 10-12 days on heavy soil, never submerging ridges.",
+          "hi": "बुवाई से पहले सिंचाई न की हो तो 4-6 दिन पर हल्की सिंचाई करें, फिर बलुई दोमट में 7-10 और भारी मिट्टी में 10-12 दिन पर, मेड़ डूबने न दें।",
+          "hinglish": "Pehle sinchai na ki ho to 4-6 din par halki sinchai karein, phir sandy loam mein 7-10 aur bhari mitti mein 10-12 din par, med doobne na dein."
+        },
+        "guide_id": "potato.irrigation",
+        "source_url": "https://epubs.icar.org.in/index.php/PotatoJ/article/download/136097/51533/543589"
+      },
+      {
+        "key": "earthing_up",
+        "day_offset": 22,
+        "window": [
+          20,
+          25
+        ],
+        "action": {
+          "en": "Weeding, earthing up and nitrogen",
+          "hi": "निराई, मिट्टी चढ़ाना और नाइट्रोजन",
+          "hinglish": "Nirai, mitti chadhana aur nitrogen"
+        },
+        "advice": {
+          "en": "Weed and earth up 20-25 days after planting and apply the remaining half of the recommended nitrogen at the same time.",
+          "hi": "बुवाई के 20-25 दिन बाद निराई करके मिट्टी चढ़ाएँ और साथ ही बचा हुआ आधा नाइट्रोजन दें।",
+          "hinglish": "Buwai ke 20-25 din baad nirai karke mitti chadhayein aur saath mein bacha hua aadha nitrogen dein."
+        },
+        "guide_id": "potato.earthing_up",
+        "source_url": "https://epubs.icar.org.in/index.php/PotatoJ/article/download/136097/51533/543589"
+      },
+      {
+        "key": "late_blight_spray",
+        "day_offset": 30,
+        "window": [
+          28,
+          40
+        ],
+        "action": {
+          "en": "Late blight protection",
+          "hi": "पछेती झुलसा से बचाव",
+          "hinglish": "Late blight se bachav"
+        },
+        "advice": {
+          "en": "When the leaves cover the rows, spray mancozeb at 2 g per litre of water as a preventive, following the product label and wearing protection.",
+          "hi": "पत्तियाँ कतारें ढकने लगें तो बचाव के लिए मैंकोज़ेब 2 ग्राम प्रति लीटर पानी का छिड़काव करें; लेबल मानें और सुरक्षा पहनें।",
+          "hinglish": "Pattiyan lines dhakne lagein to bachav ke liye mancozeb 2 g per litre paani chhidkein; label maanein aur suraksha pehnein."
+        },
+        "guide_id": "potato.late_blight",
+        "source_url": "https://epubs.icar.org.in/index.php/PotatoJ/article/download/136097/51533/543589"
+      },
+      {
+        "key": "stop_irrigation",
+        "day_offset": 69,
+        "window": [
+          65,
+          78
+        ],
+        "action": {
+          "en": "Stop irrigation",
+          "hi": "सिंचाई बंद करें",
+          "hinglish": "Sinchai band karein"
+        },
+        "advice": {
+          "en": "Stop irrigating 10-12 days before you plan to cut the haulms.",
+          "hi": "डंठल (पत्ते-तने) काटने से 10-12 दिन पहले सिंचाई बंद कर दें।",
+          "hinglish": "Danthal (haulm) kaatne se 10-12 din pehle sinchai band kar dein."
+        },
+        "guide_id": "potato.irrigation",
+        "source_url": "https://epubs.icar.org.in/index.php/PotatoJ/article/download/136097/51533/543589"
+      },
+      {
+        "key": "haulm_cutting",
+        "day_offset": 80,
+        "window": [
+          75,
+          88
+        ],
+        "action": {
+          "en": "Haulm cutting",
+          "hi": "डंठल कटाई",
+          "hinglish": "Haulm cutting"
+        },
+        "advice": {
+          "en": "Cut the haulms near the ground when most leaves turn yellow-brown or your variety's crop duration is nearly complete.",
+          "hi": "ज़्यादातर पत्ते पीले-भूरे हों या किस्म की अवधि लगभग पूरी हो, तब डंठल ज़मीन के पास से काटें।",
+          "hinglish": "Zyaadatar patte peele-bhoore hon ya variety ki avadhi lagbhag poori ho, tab danthal zameen ke paas se kaatein."
+        },
+        "guide_id": "potato.harvest",
+        "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/vegetables-1/potato?lgn=en"
+      },
+      {
+        "key": "harvest",
+        "day_offset": 95,
+        "window": [
+          90,
+          100
+        ],
+        "action": {
+          "en": "Digging and curing",
+          "hi": "खुदाई और क्योरिंग",
+          "hinglish": "Khudai aur curing"
+        },
+        "advice": {
+          "en": "Dig 10-15 days after haulm cutting at proper soil moisture, then keep the tubers heaped in shade for 10-15 days to harden the skin.",
+          "hi": "डंठल काटने के 10-15 दिन बाद उचित नमी पर खुदाई करें, फिर छिलका पक्का होने के लिए आलू 10-15 दिन छाया में ढेर लगाकर रखें।",
+          "hinglish": "Haulm cutting ke 10-15 din baad sahi nami par khudai karein, phir chhilka pakka karne ke liye aloo 10-15 din chhaon mein rakhein."
+        },
+        "guide_id": "potato.harvest",
+        "source_url": "https://epubs.icar.org.in/index.php/PotatoJ/article/download/136097/51533/543589"
+      }
+    ]
+  }
+}

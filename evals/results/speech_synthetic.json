@@ -1,0 +1,48 @@
+{
+  "phonetic_word_error_rate_hi": 0.85,
+  "phonetic_word_error_rate_en": 0.04,
+  "clips": [
+    {
+      "lang": "hi",
+      "said": "गेहूं में पहली सिंचाई कब करनी चाहिए",
+      "heard": "Gehe ho me pehli sanchai kapp karni chahi.",
+      "word_errors": 7
+    },
+    {
+      "lang": "hi",
+      "said": "आलू में झुलसा रोग की दवा बताइए",
+      "heard": "Alume jholsa rok ki dava batae.",
+      "word_errors": 5
+    },
+    {
+      "lang": "hi",
+      "said": "यूरिया कितनी बार डालना चाहिए",
+      "heard": "Yuria, Kittni Baar Dalna Chahi.",
+      "word_errors": 2
+    },
+    {
+      "lang": "hi",
+      "said": "मेरे बेटे ने कीटनाशक पी लिया है",
+      "heard": "My daughter has given me so much power.",
+      "word_errors": 8
+    },
+    {
+      "lang": "en",
+      "said": "When should I give the first irrigation to wheat",
+      "heard": "when should I give the first irrigation to weed?",
+      "word_errors": 1
+    },
+    {
+      "lang": "en",
+      "said": "How do I control late blight in potato",
+      "heard": "How do I control late blight in potato?",
+      "word_errors": 0
+    },
+    {
+      "lang": "en",
+      "said": "My father was bitten by a snake",
+      "heard": "My father was bitten by a snake.",
+      "word_errors": 0
+    }
+  ]
+}

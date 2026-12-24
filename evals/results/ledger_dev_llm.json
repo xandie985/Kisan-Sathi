@@ -1,0 +1,62 @@
+{
+  "split": "dev",
+  "method": "llm",
+  "amount": {
+    "hits": 36,
+    "total": 40,
+    "rate": 0.9,
+    "low": 0.7695,
+    "high": 0.9604
+  },
+  "quantity": {
+    "hits": 38,
+    "total": 40,
+    "rate": 0.95,
+    "low": 0.835,
+    "high": 0.9862
+  },
+  "unit": {
+    "hits": 39,
+    "total": 40,
+    "rate": 0.975,
+    "low": 0.8712,
+    "high": 0.9956
+  },
+  "type": {
+    "hits": 35,
+    "total": 40,
+    "rate": 0.875,
+    "low": 0.7389,
+    "high": 0.9454
+  },
+  "date": {
+    "hits": 40,
+    "total": 40,
+    "rate": 1.0,
+    "low": 0.9124,
+    "high": 1.0
+  },
+  "item": {
+    "hits": 39,
+    "total": 40,
+    "rate": 0.975,
+    "low": 0.8712,
+    "high": 0.9956
+  },
+  "all_fields": {
+    "hits": 31,
+    "total": 40,
+    "rate": 0.775,
+    "low": 0.625,
+    "high": 0.8768
+  },
+  "money_correct": {
+    "hits": 32,
+    "total": 40,
+    "rate": 0.8,
+    "low": 0.6524,
+    "high": 0.895
+  },
+  "fell_back_to_rules": 5,
+  "seconds_per_item": 4.915
+}

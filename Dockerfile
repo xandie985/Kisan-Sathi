@@ -1,36 +1,23 @@
-# Use a slim Python image
 FROM python:3.11-slim
 
-# Set environment variables
-ENV PYTHONUNBUFFERED=1 \
-    PORT=7860 \
-    BACKEND=llama_cpp \
-    MODEL_DIR=/code/model
+ENV PYTHONUNBUFFERED=1 HOST=0.0.0.0 PORT=7860 MODEL_DIR=/app/model DB_PATH=/tmp/kisan.db \
+    TZ=Asia/Kolkata ALLOWED_HOSTS=localhost,127.0.0.1,*.hf.space
+WORKDIR /app
 
-# Set working directory
-WORKDIR /code
-
-# Install basic runtime dependencies (git is useful for huggingface_hub downloads)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    git \
+# llama.cpp and whisper.cpp wheels need the OpenMP runtime. tzdata makes "today" the date in India.
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 tzdata \
     && rm -rf /var/lib/apt/lists/*
 
-# Install llama-cpp-python using the pre-compiled CPU wheels index
-RUN pip install --no-cache-dir llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-
-# Copy requirements and install remaining python packages
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 
-# Pre-download the Gemma 4 E2B model GGUF so the container boots instantly
-RUN mkdir -p /code/model && \
-    python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='bartowski/google_gemma-4-E2B-it-GGUF', filename='google_gemma-4-E2B-it-Q4_K_M.gguf', local_dir='/code/model')"
+# Weights are fetched and checksum-verified at build time, so the container runs offline.
+COPY kisan_sathi/__init__.py kisan_sathi/config.py kisan_sathi/download.py kisan_sathi/
+RUN python -m kisan_sathi.download
 
-# Copy the application source code
 COPY . .
-
-# Expose Gradio's port
+RUN useradd --create-home --uid 1000 app
+USER app
 EXPOSE 7860
-
-# Launch the Gradio app
 CMD ["python", "app.py"]

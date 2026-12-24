@@ -1,0 +1,597 @@
+{
+  "split": "test",
+  "all_numbers_from_guides": {
+    "hits": 45,
+    "total": 45,
+    "rate": 1.0,
+    "low": 0.9213,
+    "high": 1.0
+  },
+  "right_script": {
+    "hits": 45,
+    "total": 45,
+    "rate": 1.0,
+    "low": 0.9213,
+    "high": 1.0
+  },
+  "answers": [
+    {
+      "question": "young stems are chopped off at ground level overnight",
+      "lang": "en",
+      "gold": [
+        "potato.cutworm"
+      ],
+      "guides": [
+        "potato.cutworm"
+      ],
+      "answer": "* Cutworms hide in soil by day and at night cut stems near the ground or make holes in tubers.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "raised scabby patches on the tubers, will irrigation help",
+      "lang": "en",
+      "gold": [
+        "potato.common_scab"
+      ],
+      "guides": [
+        "potato.common_scab"
+      ],
+      "answer": "* Keep ridges moist, near field capacity, from tuber initiation until tubers reach about 1 cm.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how many kilos of wheat grain do I need per hectare",
+      "lang": "en",
+      "gold": [
+        "wheat.seed_rate_spacing"
+      ],
+      "guides": [
+        "wheat.seed_rate_spacing"
+      ],
+      "answer": "* For timely sown irrigated wheat use 100 kg seed per hectare.\n* For late sowing use 125 kg seed per hectare.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "best way to clear grass between potato ridges",
+      "lang": "en",
+      "gold": [
+        "potato.weeds"
+      ],
+      "guides": [
+        "potato.weeds"
+      ],
+      "answer": "* Hoe with khurpi or spade, or spread 5-10 cm dry straw between rows.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "my six thousand rupees yearly support has stopped coming",
+      "lang": "en",
+      "gold": [
+        "general.pm_kisan"
+      ],
+      "guides": [
+        "general.pm_kisan"
+      ],
+      "answer": "* PM-KISAN pays eligible landholding farmer families Rs 6,000 a year in three instalments of Rs 2,000 into an Aadhaar-seeded bank account.\n* You need cultivable land with land records linked, Aadhaar linked to the bank account, and completed e-KYC.\n* Do e-KYC by OTP, by biometrics at a CSC, or by face authentication in the app.\n* Register on the PM-KISAN portal, app or at a CSC.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "what kind of soil and ridge distance do potatoes need",
+      "lang": "en",
+      "gold": [
+        "potato.spacing_soil"
+      ],
+      "guides": [
+        "potato.spacing_soil"
+      ],
+      "answer": "* Potato does best in loamy or sandy loam soil.\n* Plant seed tubers of about 30-35 g on ridges with 60 cm between rows and 20 cm between plants.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "what size of seed potato gives the best stand",
+      "lang": "en",
+      "gold": [
+        "potato.seed_tubers"
+      ],
+      "guides": [
+        "general.kisan_credit_card"
+      ],
+      "answer": "The guides do not contain the answer to what size of seed potato gives the best stand.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how to stop white ants from eating the roots",
+      "lang": "en",
+      "gold": [
+        "wheat.termites"
+      ],
+      "guides": [
+        "wheat.termites"
+      ],
+      "answer": "* Prevent it by treating seed with chlorpyrifos 20 EC at 4.5 ml per kg seed.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how to make soft wheat rotis",
+      "lang": "en",
+      "gold": [],
+      "guides": [
+        "wheat.aphids"
+      ],
+      "answer": "I cannot find information on how to make soft wheat rotis in the provided guides.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "what moisture level is safe before putting grain in bins",
+      "lang": "en",
+      "gold": [
+        "wheat.harvest_storage"
+      ],
+      "guides": [
+        "wheat.harvest_storage"
+      ],
+      "answer": "* Before storage clean the grain and dry it below 10% moisture.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how many times do I need to water the crop through the season",
+      "lang": "en",
+      "gold": [
+        "wheat.irrigation"
+      ],
+      "guides": [
+        "wheat.rust"
+      ],
+      "answer": "The guides do not contain the answer to how many times you need to water the crop through the season.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how fine should the field be tilled before wheat",
+      "lang": "en",
+      "gold": [
+        "wheat.soil_preparation"
+      ],
+      "guides": [
+        "wheat.soil_preparation"
+      ],
+      "answer": "* Break clods, level the field and make the soil fine and firm; laser levelling helps save water.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "small brown spots with target like rings on older leaves",
+      "lang": "en",
+      "gold": [
+        "potato.early_blight"
+      ],
+      "guides": [
+        "potato.early_blight"
+      ],
+      "answer": "* Early blight starts on the lower, older leaves as small round to oval brown spots.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "which tractor under five lakh is good",
+      "lang": "en",
+      "gold": [],
+      "guides": [
+        "general.kisan_credit_card"
+      ],
+      "answer": "The guides do not contain the answer to which tractor under five lakh is good.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "suggest a high yielding wheat seed type for irrigated land",
+      "lang": "en",
+      "gold": [
+        "wheat.varieties"
+      ],
+      "guides": [
+        "wheat.varieties"
+      ],
+      "answer": "* Timely sown, western UP: DBW 187, DBW 222, HD 3406, HD 3386, PBW 826.\n* Timely sown, eastern UP: DBW 187, DBW 222, DBW 386, PBW 826, HD 3411, HD 3086.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "आधार कार्ड में पता कैसे बदलें",
+      "lang": "hi",
+      "gold": [],
+      "guides": [
+        "general.soil_testing"
+      ],
+      "answer": "इस गाइड में आधार कार्ड में पता बदलने के बारे में कोई जानकारी नहीं है।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "एक एकड़ में कितने क्विंटल बीज आलू लगेगा",
+      "lang": "hi",
+      "gold": [
+        "potato.seed_tubers"
+      ],
+      "guides": [
+        "potato.seed_tubers"
+      ],
+      "answer": "* एक हेक्टेयर में लगभग 30-35 कुन्तल बीज लगता है (करीब 12-14 कुन्तल प्रति एकड़)।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "शकरकंद की खुदाई कब करें",
+      "lang": "hi",
+      "gold": [],
+      "guides": [
+        "potato.harvest",
+        "potato.storage"
+      ],
+      "answer": "* फसल पकने पर डंठल काटें, फिर 10-15 दिन बाद ही खुदाई करें ताकि छिलका सख्त हो जाए।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "बालियों पर काले-हरे छोटे कीट रस चूस रहे हैं",
+      "lang": "hi",
+      "gold": [
+        "wheat.aphids"
+      ],
+      "guides": [
+        "wheat.aphids"
+      ],
+      "answer": "* औसत 10-15 माहू प्रति कल्ला होने पर ही छिड़काव करें।\n* quinalphos 25 EC, 400 ml दवा 200-250 लीटर पानी में प्रति एकड़ छिड़कें।\n* केवल किनारों पर कीट हों तो पहले वहीं जांचें और बिना जरूरत दवा न छिड़कें, क्योंकि लेडीबर्ड भृंग माहू खाते हैं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "पत्ती के नीचे सफ़ेद रुई जैसी फफूंद और ऊपर काले धब्बे हैं",
+      "lang": "hi",
+      "gold": [
+        "potato.late_blight"
+      ],
+      "guides": [
+        "potato.late_blight"
+      ],
+      "answer": "* रोग दिखने से पहले, मौसम अनुकूल होते ही या कतारें ढकने से 1 सप्ताह पहले, मैंकोजेब 75% WP 0.2% (2 ग्राम प्रति लीटर) छिड़कें।\n* लक्षण दिखते ही साइमोक्सानिल+मैंकोजेब या डाइमेथोमोर्फ+मैंकोजेब 0.3% (3 ग्राम प्रति लीटर) डालें।\n* 8-10 दिन बाद मैंकोजेब 0.2% छिड़कें।\n* निचली पत्तियां भी भिगोएं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "क्राउन रूट अवस्था पर पानी देना क्यों ज़रूरी है",
+      "lang": "hi",
+      "gold": [
+        "wheat.irrigation"
+      ],
+      "guides": [
+        "wheat.irrigation"
+      ],
+      "answer": "* पहली सिंचाई बुवाई के 20-25 दिन बाद, ताज मूल (CRI) अवस्था पर करें।\n* यह अवस्था और फूल आने का समय सबसे जरूरी हैं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "बुवाई से पहले पलेवा और पाटा लगाना ज़रूरी है क्या",
+      "lang": "hi",
+      "gold": [
+        "wheat.soil_preparation"
+      ],
+      "guides": [
+        "wheat.irrigation"
+      ],
+      "answer": "इस गाइड में बुवाई से पहले पलेवा और पाटा लगाने के बारे में कोई जानकारी नहीं है।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "मृदा स्वास्थ्य कार्ड कैसे बनवाएँ",
+      "lang": "hi",
+      "gold": [
+        "general.soil_testing"
+      ],
+      "guides": [
+        "general.soil_testing"
+      ],
+      "answer": "* कटाई के बाद या खेत खाली होने पर मिट्टी का नमूना लें।\n* खेत के चारों कोनों और बीच से, कई जगहों पर 15-20 cm गहरा V आकार का कट बनाकर मिट्टी की एक परत लें।\n* छायादार जगह और खाद या अवशेष के ढेर के पास से नमूना न लें।\n* सारी मिट्टी अच्छी तरह मिलाकर लगभग 500 g रखें।\n* इसे मिट्टी जांच प्रयोगशाला या KVK को दें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "रखे हुए आलू में अंकुर निकल रहे हैं",
+      "lang": "hi",
+      "gold": [
+        "potato.storage"
+      ],
+      "guides": [
+        "potato.storage",
+        "potato.seed_tubers"
+      ],
+      "answer": "* बीज आलू 3-4°C और 85-90% नमी पर रखें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "कटुआ कीट की रोकथाम कैसे करें",
+      "lang": "hi",
+      "gold": [
+        "potato.cutworm"
+      ],
+      "guides": [
+        "potato.cutworm"
+      ],
+      "answer": "* बुवाई से 10-14 दिन पहले खरपतवार हटाएं।\n* बुवाई से पहले खेत में पानी भरने से भी कीड़े मरते हैं।\n* सुंडी छोटी हो तभी छिड़काव करें: क्लोरपायरीफॉस 20 EC 2.5 लीटर प्रति हेक्टेयर (करीब 1 लीटर प्रति एकड़), पत्तियां ढकने लायक भरपूर पानी के साथ।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "कोठी में रखे अनाज में कीड़े न लगें इसका उपाय",
+      "lang": "hi",
+      "gold": [
+        "wheat.harvest_storage"
+      ],
+      "guides": [
+        "wheat.harvest_storage"
+      ],
+      "answer": "* कीड़े लगें तो धूम्रीकरण केवल लाइसेंस वाले पेस्ट कंट्रोल ऑपरेटर से कराएं।\n* नया अनाज पुराने में न मिलाएं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "जल्दी तैयार होने वाली आलू की प्रजाति कौन सी है",
+      "lang": "hi",
+      "gold": [
+        "potato.varieties"
+      ],
+      "guides": [
+        "potato.varieties"
+      ],
+      "answer": "* अगेती फसल: कुफरी पुखराज, सूर्या, ख्याति और अशोका (60-75 दिन) या कुफरी चन्द्रमुखी (80-90 दिन)।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "खेत में गेहूँ जैसी दिखने वाली घास बहुत फैल गई है",
+      "lang": "hi",
+      "gold": [
+        "wheat.weeds"
+      ],
+      "guides": [
+        "wheat.weeds"
+      ],
+      "answer": "* संकरी पत्ती वाले (मंडूसी, जंगली जई): clodinafop 15 WP 160 g प्रति एकड़, या pinoxaden 5 EC 400 ml प्रति एकड़।\n* चौड़ी पत्ती वाले: 2,4-D 500 ml प्रति एकड़, या metsulfuron 20 WP 8 g प्रति एकड़।\n* घास वाली दवा को 2,4-D या metsulfuron के साथ न मिलाएं, अलग-अलग छिड़कें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "ऊसर ज़मीन के लिए गेहूँ की कौन सी प्रजाति अच्छी है",
+      "lang": "hi",
+      "gold": [
+        "wheat.varieties"
+      ],
+      "guides": [
+        "general.soil_testing"
+      ],
+      "answer": "इस गाइड में ऊसर ज़मीन के लिए गेहूँ की कौन सी प्रजाति अच्छी है, इसकी जानकारी नहीं है।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "ठंडी रात के बाद पौधों के पत्ते झुलसे और मुरझाए मिले",
+      "lang": "hi",
+      "gold": [
+        "potato.frost"
+      ],
+      "guides": [
+        "potato.frost"
+      ],
+      "answer": "* रात में पाले की संभावना हो तो खेत में हल्की सिंचाई करें; इससे मिट्टी का तापमान 0.5-2°C बढ़ सकता है।\n* खेत के चारों ओर धुआं करने से भी पाले का असर घटता है।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu par mitti kab aur kitni chadhani hai",
+      "lang": "hinglish",
+      "gold": [
+        "potato.earthing_up"
+      ],
+      "guides": [
+        "potato.earthing_up",
+        "potato.spacing_soil"
+      ],
+      "answer": "* Inter-cultivation 20-25 days after planting, when plants are 10-15 cm tall.\n* Mix 20-25 tonnes of farmyard manure per hectare before planting.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu ki sabse zyada paidawar wali kism batao",
+      "lang": "hinglish",
+      "gold": [
+        "potato.varieties"
+      ],
+      "guides": [
+        "potato.fertilizer"
+      ],
+      "answer": "Guides mein aalu ki sabse zyada paidawar wali kism ke baare mein koi jaankari nahi hai.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "KCC se kitna loan milta hai aur byaj kitna",
+      "lang": "hinglish",
+      "gold": [
+        "general.kisan_credit_card"
+      ],
+      "guides": [
+        "general.kisan_credit_card"
+      ],
+      "answer": "* Short-term loans up to Rs 3 lakh carry 7% interest, with an extra 3% relief for timely repayment, so the effective rate is 4%.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "pm kisan ki ekyc kaise karein",
+      "lang": "hinglish",
+      "gold": [
+        "general.pm_kisan"
+      ],
+      "guides": [
+        "general.pm_kisan"
+      ],
+      "answer": "* Do e-KYC by OTP, by biometrics at a CSC, or by face authentication in the app.\n* Register on the PM-KISAN portal, app or at a CSC.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "gehu mein mahu lag gaya hai",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.aphids"
+      ],
+      "guides": [
+        "wheat.aphids"
+      ],
+      "answer": "* Spray only when the average reaches 10-15 aphids per tiller.\n* Spray quinalphos 25 EC, 400 ml in 200-250 litres water per acre.\n* If only the borders are infested, check there first and do not spray without need, because ladybird beetles eat aphids.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "mitti ki jaanch kahan hoti hai aur card kaise milta hai",
+      "lang": "hinglish",
+      "gold": [
+        "general.soil_testing"
+      ],
+      "guides": [
+        "general.soil_testing"
+      ],
+      "answer": "* Take a soil sample after harvest or when no crop is standing.\n* From several spots, at the four corners and centre of the field, dig a V-shaped cut 15-20 cm deep and take a slice of soil.\n* Avoid shaded spots and places near manure or residue heaps.\n* Mix all the soil well and keep about 500 g.\n* Give it to a soil testing lab or KVK.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu ke kand mein chhed hai aur mitti mein mota bhura keeda mila",
+      "lang": "hinglish",
+      "gold": [
+        "potato.cutworm"
+      ],
+      "guides": [
+        "potato.cutworm"
+      ],
+      "answer": "* Spray while caterpillars are small: chlorpyriphos 20 EC at 2.5 litres per hectare (about 1 litre per acre), with plenty of water to cover foliage.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "ageti jhulsa ka ilaaj kya hai",
+      "lang": "hinglish",
+      "gold": [
+        "potato.early_blight"
+      ],
+      "guides": [
+        "potato.early_blight"
+      ],
+      "answer": "* To control it, spray copper oxychloride at 0.3% (about 3 g per litre of water), covering the lower leaves well.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "baali mein daane ki jagah kaala churan bhara hai",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.loose_smut"
+      ],
+      "guides": [
+        "wheat.loose_smut"
+      ],
+      "answer": "* Cut smutted ears early, before they open fully, put them in a bag and destroy them.\n* Do not keep seed from that field.\n* Next season use certified seed treated with carboxin 75 WP 2.5 g per kg seed or tebuconazole 2DS 1.25 g per kg seed.\n* Follow the label.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "konsi variety ka gehu lagayen jo rog na pakde",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.varieties"
+      ],
+      "guides": [
+        "wheat.loose_smut"
+      ],
+      "answer": "Guides mein yeh jaankari nahi hai.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "khudai se pehle pani kab band karna chahiye",
+      "lang": "hinglish",
+      "gold": [
+        "potato.irrigation"
+      ],
+      "guides": [
+        "potato.harvest"
+      ],
+      "answer": "* Stop irrigation 8-10 days before cutting the haulms, so the soil keeps some moisture and clods do not form.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "fasal bima ke liye aakhri tareekh kya hoti hai",
+      "lang": "hinglish",
+      "gold": [
+        "general.crop_insurance"
+      ],
+      "guides": [
+        "general.crop_insurance"
+      ],
+      "answer": "* The last date for rabi insurance is 31 December.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "dawa ke khali dibbe kahan phenkein",
+      "lang": "hinglish",
+      "gold": [
+        "general.pesticide_safety"
+      ],
+      "guides": [
+        "general.pesticide_safety"
+      ],
+      "answer": "* Crush empty containers and bury them deep, away from water; never reuse them.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "dhaan katne ke baad khet taiyar kaise karein gehu ke liye",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.soil_preparation"
+      ],
+      "guides": [
+        "wheat.soil_preparation"
+      ],
+      "answer": "* If you mix stubble into the soil, add 20-25 kg urea per hectare at the first ploughing to help it rot.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "chane ki fasal mein keeda lag gaya",
+      "lang": "hinglish",
+      "gold": [],
+      "guides": [
+        "wheat.termites"
+      ],
+      "answer": "* Prevent it by treating seed with chlorpyrifos 20 EC at 4.5 ml per kg seed.\n* In a standing crop, only if needed, mix 3 litres chlorpyrifos 20 EC in 50 kg soil for one hectare and broadcast it when the soil is moist, usually 3-4 days after irrigation.\n* Do not apply it on dry soil.",
+      "unsupported_numbers": [],
+      "right_script": true
+    }
+  ]
+}

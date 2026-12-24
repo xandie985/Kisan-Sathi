@@ -1,0 +1,1122 @@
+{
+ "wheat.sowing_time": {
+  "en": [
+   "Paddy got cut late, is there still time to put wheat?",
+   "Diwali is over, should I start putting wheat in now?",
+   "If I wait till December will the yield drop?",
+   "What is the last date to get wheat into the ground?",
+   "Best time to sow wheat in eastern UP?",
+   "Which weeks of November are right for wheat sowing?",
+   "How late can late sown wheat be planted?",
+   "When should irrigated wheat be sown in western UP?"
+  ],
+  "hi": [
+   "धान देर से कटा, अब गेहूं डाल सकते हैं क्या?",
+   "दिवाली के बाद कब तक खेत में गेहूं डाल देना चाहिए?",
+   "दिसंबर आ गया, अभी बोएंगे तो पैदावार कितनी मारी जाएगी?",
+   "गन्ना छिलने में देरी हो गई, गेहूं आखिर कब तक पड़ सकता है?",
+   "गेहूं की बुवाई का सही समय क्या है?",
+   "पूर्वी यूपी में गेहूं कब बोना चाहिए?",
+   "पछेती गेहूं की बिजाई कब तक कर सकते हैं?",
+   "नवंबर में किस तारीख तक गेहूं बोना ठीक रहता है?"
+  ],
+  "hinglish": [
+   "dhan late kata, ab gehu daal sakte hain kya",
+   "diwali ke baad kab tak khet me gehu pad jana chahiye",
+   "december aa gaya, ab boyenge to paidawar ghategi kya",
+   "aalu khodne me der ho gayi, gehu kab tak lag sakta hai",
+   "gehun ki buwai ka sahi samay kya hai",
+   "gehu kab boye western UP me",
+   "pachheti gehu ki bijai ki aakhri tarikh",
+   "november me kis tareekh tak gehoon bona thik hai"
+  ]
+ },
+ "wheat.varieties": {
+  "en": [
+   "Neighbour got bumper crop, which seed type should I buy?",
+   "What name should I ask for at the seed shop?",
+   "Sowing after Christmas, which seed will still give grain?",
+   "Is Punjab's seed good for my eastern UP field?",
+   "Best wheat varieties for western UP?",
+   "Which late sown wheat variety suits eastern UP?",
+   "Is DBW 187 or HD 3086 recommended here?",
+   "Improved wheat varieties for timely sowing in UP?"
+  ],
+  "hi": [
+   "बीज की दुकान पर किस नाम का गेहूं मांगूं?",
+   "पड़ोसी की फसल बढ़िया हुई, कौन सा वाला बीज लूं?",
+   "देर से बोने के लिए कौन सा गेहूं का दाना खरीदें?",
+   "दूसरे राज्य का बीज अपने खेत में चलेगा क्या?",
+   "गेहूं की सबसे अच्छी किस्म कौन सी है?",
+   "पूर्वी यूपी के लिए गेहूं की उन्नत किस्में बताइए",
+   "पछेती गेहूं की कौन सी वैरायटी बढ़िया है?",
+   "DBW 187 किस्म पश्चिमी यूपी में ठीक रहेगी?"
+  ],
+  "hinglish": [
+   "beej ki dukaan pe kis naam ka gehu maange",
+   "padosi ki fasal badhiya hui, kaunsa wala beej lu",
+   "der se bone ke liye konsa gehu kharide",
+   "dusre rajya ka beej hamare yaha chalega kya",
+   "gehu ki sabse acchi kism kaunsi hai",
+   "poorvi UP ke liye gehun ki variety batao",
+   "pachheti gehu ki konsi verayti badhiya hai",
+   "DBW 222 ya HD 3406 western UP me kaisi hai"
+  ]
+ },
+ "wheat.seed_rate_spacing": {
+  "en": [
+   "How many kilos of grain do I put in one bigha?",
+   "My crop came up too thin, how much should I drill?",
+   "How far apart should the drill rows be?",
+   "How deep should the grain go under the soil?",
+   "What is the wheat seed rate per acre?",
+   "Seed quantity per hectare for late sown wheat?",
+   "Row to row spacing for wheat with seed drill?",
+   "Correct sowing depth for wheat seed?"
+  ],
+  "hi": [
+   "एक बीघे में कितने किलो गेहूं छींटना पड़ेगा?",
+   "पिछली बार फसल छीदी रही, इस बार कितना डालें?",
+   "मशीन के कूंड़ कितनी दूरी पर रखें?",
+   "दाना मिट्टी के अंदर कितना नीचे जाना चाहिए?",
+   "गेहूं की बीज दर प्रति एकड़ कितनी है?",
+   "पछेती बुवाई में बीज की मात्रा कितनी बढ़ाएं?",
+   "गेहूं में कतार से कतार की दूरी कितनी रखें?",
+   "गेहूं का बीज कितनी गहराई पर बोएं?"
+  ],
+  "hinglish": [
+   "ek bighe me kitne kilo gehu dalna padega",
+   "pichhli baar fasal chheedi rahi, is baar kitna daale",
+   "machine ki line kitni doori par rakhe",
+   "dana mitti ke andar kitna neeche jana chahiye",
+   "gehun ki beej dar per acre kitni hai",
+   "pacheti buwai me beej ki matra kitni badhaye",
+   "gehu me line se line ki duri",
+   "gehu ka beej kitni gehrai par boye"
+  ]
+ },
+ "wheat.seed_treatment": {
+  "en": [
+   "What powder to rub on grain before putting it in field?",
+   "How to protect germinating grain from soil insects and disease?",
+   "Can leftover dressed grain be fed to my buffalo?",
+   "How many hours before drilling should I coat the grain?",
+   "How to treat wheat seed before sowing?",
+   "Seed dressing fungicide for wheat?",
+   "How to use Trichoderma on wheat seed?",
+   "Chlorpyrifos quantity for coating one kg wheat seed?"
+  ],
+  "hi": [
+   "खेत में डालने से पहले गेहूं के दानों पर क्या मलें?",
+   "बोने से पहले दानों में कौन सी दवाई मिलाएं?",
+   "दवा लगा बचा हुआ गेहूं भैंस को खिला सकते हैं?",
+   "बुवाई से कितने घंटे पहले दाने पर दवा चढ़ाएं?",
+   "गेहूं का बीज उपचार कैसे करें?",
+   "बीज शोधन के लिए कौन सी फफूंदनाशक लें?",
+   "गेहूं के बीज में ट्राइकोडर्मा कैसे लगाएं?",
+   "कार्बोक्सिन से बीज उपचार का तरीका क्या है?"
+  ],
+  "hinglish": [
+   "khet me daalne se pehle gehu ke dano par kya malein",
+   "bone se pehle dano me konsi dawai milaye",
+   "dawa laga bacha gehu bhains ko khila sakte hain",
+   "buwai se kitne ghante pehle dane par dawa chadhaye",
+   "gehu ka beej upchar kaise kare",
+   "beej shodhan ke liye kaunsi fungicide le",
+   "gehun ke bij me trichoderma kaise lagaye",
+   "vitavax ya carboxin se beej upchar ka tarika"
+  ]
+ },
+ "wheat.soil_preparation": {
+  "en": [
+   "Paddy is harvested, what to do with the leftover straw?",
+   "Field has big hard clods, how to make it fine?",
+   "Can I drill wheat without ploughing after rice?",
+   "Water stands on one side, should I level the land?",
+   "How to prepare the field for wheat?",
+   "How many ploughings are needed before wheat?",
+   "How to use Happy Seeder or Super Seeder?",
+   "How to mix paddy stubble into soil without burning?"
+  ],
+  "hi": [
+   "धान कटने के बाद बचा पुआल खेत में क्या करें?",
+   "खेत में बड़े-बड़े ढेले हैं, मिट्टी महीन कैसे करें?",
+   "बिना जोते सीधे गेहूं डाल सकते हैं क्या?",
+   "खेत ऊंचा-नीचा है, पानी एक तरफ भरता है, क्या करें?",
+   "गेहूं के लिए खेत की तैयारी कैसे करें?",
+   "गेहूं से पहले कितनी बार जुताई करनी चाहिए?",
+   "हैप्पी सीडर से पराली वाले खेत में बुवाई कैसे करें?",
+   "पराली बिना जलाए मिट्टी में कैसे सड़ाएं?"
+  ],
+  "hinglish": [
+   "dhan katne ke baad bacha puaal khet me kya kare",
+   "khet me bade bade dhele hain, mitti bhurbhuri kaise kare",
+   "bina jote seedhe gehu daal sakte hain kya",
+   "khet uncha neecha hai, pani ek taraf bharta hai",
+   "gehu ke liye khet ki taiyari kaise kare",
+   "gehun se pehle kitni jutai karni chahiye",
+   "happy seeder ya super seeder se buwai kaise hoti hai",
+   "parali bina jalaye mitti me kaise sadaye"
+  ]
+ },
+ "wheat.fertilizer": {
+  "en": [
+   "How many bags of DAP and urea per acre of wheat?",
+   "What should I feed the wheat at sowing time?",
+   "When to broadcast the second lot of urea?",
+   "How to split the white granules over the season?",
+   "What is the NPK dose for wheat?",
+   "Fertilizer schedule for late sown wheat?",
+   "How much potash and phosphorus does wheat need?",
+   "Should I add zinc sulphate to wheat?"
+  ],
+  "hi": [
+   "एक एकड़ गेहूं में डीएपी की कितनी बोरी लगेगी?",
+   "बोते समय जमीन में कौन सी ताकत वाली चीज डालें?",
+   "यूरिया का दूसरा छींटा कब मारें?",
+   "फसल बढ़ाने के लिए सफेद दाना कितनी बार डालें?",
+   "गेहूं में खाद की सही मात्रा क्या है?",
+   "गेहूं में एनपीके कितना डालना चाहिए?",
+   "गेहूं में पोटाश और फास्फोरस कब दें?",
+   "गेहूं में जिंक सल्फेट डालना जरूरी है क्या?"
+  ],
+  "hinglish": [
+   "ek acre gehu me DAP ki kitni bori lagegi",
+   "bote samay zameen me taakat ke liye kya daale",
+   "yuria ka dusra chhinta kab maare",
+   "fasal badhane ke liye safed dana kitni baar daale",
+   "gehun me khad ki sahi matra kya hai",
+   "gehu me NPK kitna dalna chahiye",
+   "gehu me potash aur phosphorus kab de",
+   "gehu me zink sulphate dalna zaroori hai kya"
+  ]
+ },
+ "wheat.irrigation": {
+  "en": [
+   "Wheat is three weeks old, what should I do now?",
+   "I have diesel money for only one watering, when?",
+   "Clouds are coming, should I run the pump today?",
+   "Wind is blowing and crop is ripening, can I water?",
+   "How many irrigations does wheat need?",
+   "When to give first irrigation to wheat?",
+   "What is the crown root initiation stage watering?",
+   "Irrigation schedule for wheat crop?"
+  ],
+  "hi": [
+   "गेहूं उगे तीन हफ्ते हो गए, अब ट्यूबवेल कब चलाएं?",
+   "डीजल का पैसा एक ही बार का है, कब भरें खेत?",
+   "बादल छाए हैं, आज पंप चलाना ठीक रहेगा?",
+   "हवा चल रही है, पकती फसल में पलेवा जैसा पानी दें?",
+   "गेहूं में कितनी बार सिंचाई करनी चाहिए?",
+   "गेहूं में पहला पानी कब लगाएं?",
+   "ताज मूल अवस्था पर सिंचाई क्यों जरूरी है?",
+   "गेहूं की सिंचाई का पूरा समय बताइए"
+  ],
+  "hinglish": [
+   "gehu uge teen hafte ho gaye, tubewell kab chalaye",
+   "diesel ka paisa ek hi baar ka hai, khet kab bhare",
+   "badal chhaye hain, aaj pump chalana thik rahega",
+   "hawa chal rahi hai, pakti fasal me pani de ya nahi",
+   "gehu me kitni baar sinchai karni chahiye",
+   "gehun me pehla paani kab lagaye",
+   "CRI stage par pani dena kyu jaruri hai",
+   "gehu ki sichai ka pura schedule batao"
+  ]
+ },
+ "wheat.weeds": {
+  "en": [
+   "Some grass looking just like wheat is growing everywhere",
+   "Wild leafy plants are eating up my wheat's food",
+   "Wild oats standing higher than my crop, how to kill?",
+   "Can I mix both grass and leaf sprays together?",
+   "How to control weeds in wheat?",
+   "Which herbicide kills mandusi (gulli danda) in wheat?",
+   "Spray for bathua in wheat field?",
+   "When to spray weedicide on wheat?"
+  ],
+  "hi": [
+   "गेहूं जैसी दिखने वाली घास पूरे खेत में उग आई",
+   "खेत में बथुआ और जंगली पौधे भर गए हैं",
+   "फालतू घास फसल का खाना खा रही है, क्या छिड़कें?",
+   "निराई के लिए मजदूर नहीं, कोई दवा बताओ",
+   "गेहूं में खरपतवार कैसे रोकें?",
+   "गेहूं में मंडूसी मारने की दवा कौन सी है?",
+   "चौड़ी पत्ती वाले खरपतवार की दवा बताइए",
+   "गेहूं में खरपतवारनाशी कब छिड़कें?"
+  ],
+  "hinglish": [
+   "gehu jaisi dikhne wali ghaas pure khet me ug aayi",
+   "khet me bathua aur jangli paudhe bhar gaye",
+   "faltu ghas fasal ki khurak kha rahi hai, kya chhidke",
+   "nirai ke liye majdoor nahi, koi dawai batao",
+   "gehun me kharpatwar kaise roke",
+   "gulli danda ya kanki maarne ki dawa gehu me",
+   "chaudi patti wale kharpatwar ki dawa batao",
+   "jangli jai ke liye clodinafop kab spray kare"
+  ]
+ },
+ "wheat.rust": {
+  "en": [
+   "Yellow lines running along my wheat leaves",
+   "Turmeric-like powder sticks to my clothes walking through wheat",
+   "Fingers turn yellow when I rub the wheat leaf",
+   "Under poplar trees the leaves show yellow streaks and dust",
+   "What is yellow rust in wheat?",
+   "How to treat stripe rust on wheat?",
+   "Which fungicide to spray for wheat yellow rust?",
+   "Is it yellow rust or just waterlogging yellowing?"
+  ],
+  "hi": [
+   "पत्तियों पर लंबी पीली लकीरें पड़ गई हैं",
+   "खेत से निकलो तो धोती पर हल्दी जैसा लग जाता है",
+   "पत्ती रगड़ने पर उंगली पीली हो जाती है",
+   "पॉपलर के नीचे वाले गेहूं में पीली धारियां दिख रही हैं",
+   "गेहूं में पीला रतुआ का इलाज क्या है?",
+   "गेरुई रोग की कौन सी दवा छिड़कें?",
+   "धारीदार रतुआ की पहचान कैसे करें?",
+   "पीला रतुआ में प्रोपिकोनाजोल कब छिड़कें?"
+  ],
+  "hinglish": [
+   "pattiyon par lambi peeli lakeerein pad gayi hain",
+   "khet me chalne par kapde pe haldi jaisa lag jata hai",
+   "patti ragadne par ungli peeli ho jati hai",
+   "poplar ke neeche wale gehu me peeli dhariyan dikh rahi",
+   "gehu me peela ratua ka ilaj kya hai",
+   "gerui rog ki konsi dawa chhidke",
+   "pila ratuwa ki pehchan kaise kare",
+   "yellow rust me propiconazole kab spray kare"
+  ]
+ },
+ "wheat.aphids": {
+  "en": [
+   "Tiny green bugs clustered on the wheat ears",
+   "Leaves feel sticky and small insects are sucking juice",
+   "Little soft insects started from the field edge, spray now?",
+   "How many bugs per tiller before I should spray?",
+   "How to control aphids in wheat?",
+   "Which insecticide for wheat aphid (mahu)?",
+   "Do ladybird beetles control aphids in wheat?",
+   "What is the threshold level for wheat aphids?"
+  ],
+  "hi": [
+   "बालियों पर छोटे-छोटे हरे कीड़े चिपके हैं",
+   "पत्ते चिपचिपे हो गए और बारीक कीड़े रस चूस रहे हैं",
+   "मेड़ की तरफ से काली-हरी जूं जैसी फैल रही है",
+   "एक कल्ले पर कितने कीड़े हों तब दवा डालें?",
+   "गेहूं में माहू की रोकथाम कैसे करें?",
+   "चेपा मारने की कौन सी दवा है?",
+   "माहू के लिए क्विनालफॉस कब छिड़कें?",
+   "क्या लेडीबर्ड कीट माहू को खा जाते हैं?"
+  ],
+  "hinglish": [
+   "baali par chhote chhote hare keede chipke hain",
+   "patte chipchipe ho gaye, bareek keede ras choos rahe",
+   "med ki taraf se kali hari joon jaisi fail rahi hai",
+   "ek kalle par kitne keede ho tab dawa daale",
+   "gehu me mahu ki roktham kaise kare",
+   "chepa maarne ki konsi dawai hai",
+   "mahoo ke liye quinalphos kab chhidke",
+   "gehun me maahu keet ka spray batao"
+  ]
+ },
+ "wheat.termites": {
+  "en": [
+   "Plants drying in patches and come out easily when pulled",
+   "Something underground is eating the wheat roots",
+   "White mud-ant like insects found near dried plants",
+   "Should I mix medicine in soil and throw after watering?",
+   "How to control termites in wheat?",
+   "Termite treatment in standing wheat crop?",
+   "Chlorpyrifos soil broadcast for termites in wheat?",
+   "How to identify termite damage in wheat?"
+  ],
+  "hi": [
+   "पौधा पकड़ते ही हाथ में उखड़ आता है और सूखा है",
+   "जमीन के अंदर कोई कीड़ा जड़ काट रहा है",
+   "सूखे पौधे के नीचे सफेद चींटी जैसे कीड़े मिले",
+   "जगह-जगह पौधे मुरझाकर सूख रहे हैं, नीचे कुछ खा रहा",
+   "गेहूं में दीमक का इलाज क्या है?",
+   "खड़ी फसल में दीमक लग जाए तो क्या करें?",
+   "दीमक के लिए क्लोरपाइरीफॉस मिट्टी में कैसे बिखेरें?",
+   "गेहूं में दीमक की पहचान कैसे होती है?"
+  ],
+  "hinglish": [
+   "paudha pakadte hi ukhad jata hai aur sukha hai",
+   "zameen ke andar koi keeda jad kaat raha hai",
+   "sukhe paudhe ke neeche safed cheenti jaise keede mile",
+   "jagah jagah paudhe murjha kar sukh rahe, neeche kuch kha raha",
+   "gehu me deemak ka ilaj kya hai",
+   "khadi fasal me dimak lag jaye to kya kare",
+   "udai ke liye chlorpyrifos mitti me kaise bikhere",
+   "gehun me deemak ki pehchan kaise hoti hai"
+  ]
+ },
+ "wheat.loose_smut": {
+  "en": [
+   "Ears came out black like soot instead of grain",
+   "Black dust flies from some ears when wind blows",
+   "Few heads are burnt-looking with no grain, just powder",
+   "Should I cut and bag the blackened ears?",
+   "What is loose smut of wheat?",
+   "How to stop loose smut spreading in wheat?",
+   "Can spraying cure loose smut at heading?",
+   "Can I save seed from a smut affected field?"
+  ],
+  "hi": [
+   "बाली निकली तो दाने की जगह कालिख भरी है",
+   "हवा चलती है तो कुछ बालियों से काली धूल उड़ती है",
+   "कुछ बालियां कोयले जैसी हो गईं, दाना बिल्कुल नहीं",
+   "काली पड़ी बालियों को काटकर क्या करें?",
+   "गेहूं में खुला कंडुआ रोग क्या है?",
+   "कंडुआ लगने पर क्या उपाय करें?",
+   "खड़ी फसल में कंडुआ पर दवा काम करती है?",
+   "कंडुआ वाले खेत का बीज रख सकते हैं?"
+  ],
+  "hinglish": [
+   "baali nikli to dane ki jagah kalikh bhari hai",
+   "hawa chalti hai to kuch baliyon se kali dhool udti hai",
+   "kuch baali koyle jaisi ho gayi, dana bilkul nahi",
+   "kali padi baliyon ko kaat ke kya kare",
+   "gehu me khula kandua rog kya hai",
+   "kanduwa lagne par kya upay kare",
+   "khadi fasal me kandwa par spray kaam karta hai kya",
+   "loose smut wale khet ka beej rakh sakte hain"
+  ]
+ },
+ "wheat.heat_stress": {
+  "en": [
+   "March became very hot suddenly, grains may stay thin",
+   "Hot winds during grain filling, how to save weight?",
+   "Ears have turned purplish in the heat, need medicine?",
+   "Days too warm at flowering time, what should I spray?",
+   "How to manage terminal heat stress in wheat?",
+   "Effect of high temperature on wheat grain?",
+   "Potash spray for wheat in hot weather?",
+   "When to spray potassium nitrate on wheat?"
+  ],
+  "hi": [
+   "फागुन में ही तेज धूप पड़ने लगी, दाना पतला न रह जाए",
+   "लू चल रही है, दूध भरते दाने को कैसे बचाएं?",
+   "धूप से बाली के छिलके बैंगनी पड़ गए, दवा डालें?",
+   "फूल के समय पारा चढ़ गया, क्या छिड़कें?",
+   "गेहूं को गर्मी से कैसे बचाएं?",
+   "तापमान बढ़ने से गेहूं के दाने पर क्या असर होता है?",
+   "गर्मी में गेहूं पर पोटाश का छिड़काव कैसे करें?",
+   "गेहूं में पोटेशियम नाइट्रेट कब छिड़कें?"
+  ],
+  "hinglish": [
+   "march me achanak garmi badh gayi, dana patla na reh jaye",
+   "loo chal rahi hai, doodhiya dane ko kaise bachaye",
+   "dhoop se baali ke chhilke baingani ho gaye, dawa daale",
+   "phool ke time paara chadh gaya, kya chhidke",
+   "gehu ko garmi se kaise bachaye",
+   "tapman badhne se gehun ke dane par kya asar",
+   "garmi me potash spray kaise kare",
+   "gehu me potassium nitrate kab chhidke"
+  ]
+ },
+ "wheat.harvest_storage": {
+  "en": [
+   "How to know if the crop is ready to cut?",
+   "Tiny beetles are making powder of my stored grain",
+   "How dry should grain be before filling in sacks?",
+   "Can I pour new grain into last year's drum?",
+   "When to harvest wheat?",
+   "How to store wheat safely at home?",
+   "What grain moisture is right for combine harvesting?",
+   "How to protect stored wheat from weevils?"
+  ],
+  "hi": [
+   "दांत से दाना दबाने पर कट की आवाज, अब काटें?",
+   "घर में रखे अनाज में घुन लग गया है",
+   "बोरी में भरने से पहले दाना कितना सुखाएं?",
+   "पुरानी कोठी में नया गेहूं मिला सकते हैं?",
+   "गेहूं की कटाई कब करनी चाहिए?",
+   "गेहूं का भंडारण कैसे करें?",
+   "कंबाइन से कटाई के लिए कितनी नमी ठीक है?",
+   "गट्ठर को थ्रेशर में डालने से पहले कितने दिन सुखाएं?"
+  ],
+  "hinglish": [
+   "daant se dana dabane par kat bolta hai, ab kaate",
+   "ghar me rakhe anaj me ghun lag gaya hai",
+   "bori me bharne se pehle dana kitna sukhaye",
+   "purani kothi me naya gehu mila sakte hain",
+   "gehu ki katai kab karni chahiye",
+   "gehun ka bhandaran kaise kare",
+   "combine se katai ke liye kitni nami theek hai",
+   "thresher se pehle gatthar kitne din sukhaye"
+  ]
+ },
+ "general.pesticide_safety": {
+  "en": [
+   "Feeling dizzy and vomiting after spraying, what now?",
+   "What should I wear while filling the spray tank?",
+   "Where to throw the empty medicine bottles?",
+   "Can I smoke a bidi while spraying the field?",
+   "How to use pesticides safely?",
+   "Precautions during pesticide spraying?",
+   "First aid for pesticide poisoning?",
+   "How to store farm chemicals away from children?"
+  ],
+  "hi": [
+   "दवा छिड़कने के बाद चक्कर और उल्टी आ रही है",
+   "स्प्रे करते समय मुंह और हाथ पर क्या पहनें?",
+   "दवाई की खाली शीशी कहां फेंकें?",
+   "टंकी का बचा घोल तालाब में डाल सकते हैं?",
+   "कीटनाशक का सुरक्षित इस्तेमाल कैसे करें?",
+   "छिड़काव करते समय क्या सावधानी रखें?",
+   "कीटनाशक का जहर चढ़ जाए तो क्या करें?",
+   "कीटनाशक घर में कहां रखना चाहिए?"
+  ],
+  "hinglish": [
+   "dawa chhidakne ke baad chakkar aur ulti aa rahi hai",
+   "spray karte time muh aur haath par kya pehne",
+   "dawai ki khali shishi kaha feke",
+   "tanki ka bacha ghol talab me daal sakte hain",
+   "keetnashak ka surakshit istemal kaise kare",
+   "chhidkav karte samay kya savdhani rakhe",
+   "kitnashak ka zeher chadh jaye to kya kare",
+   "pesticide ghar me kaha rakhna chahiye"
+  ]
+ },
+ "general.soil_testing": {
+  "en": [
+   "How to find out what my land is lacking?",
+   "How deep to dig and collect earth for the lab?",
+   "Where can I send a handful of earth for checking?",
+   "Field is empty now, how to know its strength?",
+   "How to do soil testing?",
+   "How to take a soil sample from the field?",
+   "What is the Soil Health Card?",
+   "Where is soil tested near me, KVK or lab?"
+  ],
+  "hi": [
+   "मेरी जमीन में किस चीज की कमी है, कैसे पता चले?",
+   "लैब के लिए खेत से माटी कैसे निकालें?",
+   "खेत की माटी दिखाने कहां ले जाएं?",
+   "खेत खाली पड़ा है, उसकी ताकत कैसे जांचें?",
+   "मिट्टी की जांच कैसे कराएं?",
+   "मिट्टी का नमूना लेने का सही तरीका क्या है?",
+   "मृदा स्वास्थ्य कार्ड क्या होता है?",
+   "मिट्टी परीक्षण के लिए कितनी मिट्टी देनी होती है?"
+  ],
+  "hinglish": [
+   "meri zameen me kis cheez ki kami hai kaise pata chale",
+   "lab ke liye khet se maati kaise nikale",
+   "khet ki maati dikhane kaha le jaye",
+   "khet khali pada hai, uski takat kaise jaanche",
+   "mitti ki janch kaise karaye",
+   "mitti ka namuna lene ka sahi tarika",
+   "soil health card kya hota hai",
+   "mitti testing ke liye kitna sample dena hota hai"
+  ]
+ },
+ "general.crop_insurance": {
+  "en": [
+   "Hail flattened my field, will I get any money?",
+   "Rain spoiled the cut crop lying in field, whom to call?",
+   "How much do I pay to cover my rabi crop against loss?",
+   "Is 31 December the deadline to protect my crop?",
+   "How to apply for crop insurance?",
+   "What is the PMFBY premium for wheat?",
+   "How to file a crop insurance claim?",
+   "Is Fasal Bima compulsory for loan farmers?"
+  ],
+  "hi": [
+   "ओले गिरने से फसल चौपट हो गई, पैसा मिलेगा?",
+   "कटी फसल बारिश में भीग गई, किसे खबर करें?",
+   "फसल बर्बाद होने का मुआवजा पाने के लिए क्या करें?",
+   "31 दिसंबर से पहले रबी वाला क्या फार्म भरना है?",
+   "फसल बीमा कैसे कराएं?",
+   "गेहूं के बीमा का प्रीमियम कितना लगता है?",
+   "फसल बीमा का क्लेम कैसे करें?",
+   "प्रधानमंत्री फसल बीमा की अंतिम तारीख क्या है?"
+  ],
+  "hinglish": [
+   "ole girne se fasal chaupat ho gayi, paisa milega kya",
+   "kati fasal barish me bheeg gayi, kise khabar kare",
+   "fasal barbad hone ka muavza kaise milega",
+   "31 december se pehle rabi wala kaunsa form bharna hai",
+   "fasal bima kaise karaye",
+   "gehu ke beema ka premium kitna lagta hai",
+   "crop insurance claim kaise kare",
+   "PMFBY me 14447 par kab call kare"
+  ]
+ },
+ "general.kisan_credit_card": {
+  "en": [
+   "Need money for seed and urea, will the bank lend?",
+   "Moneylender charges too much, any cheap farm loan?",
+   "Can a sharecropper borrow from bank for farming?",
+   "Do I have to mortgage land to borrow two lakh?",
+   "How to apply for Kisan Credit Card?",
+   "What is the interest rate on KCC loan?",
+   "What is the loan limit under KCC?",
+   "Extra interest relief for repaying crop loan on time?"
+  ],
+  "hi": [
+   "खाद-बीज के लिए पैसे नहीं, बैंक से मिलेंगे क्या?",
+   "साहूकार का सूद भारी है, सस्ता कर्ज कहां मिलेगा?",
+   "बटाईदार को खेती के लिए उधार मिल सकता है?",
+   "बिना जमीन गिरवी रखे कितना रुपया मिल सकता है?",
+   "किसान क्रेडिट कार्ड कैसे बनवाएं?",
+   "KCC लोन पर ब्याज कितना लगता है?",
+   "केसीसी में कितना फसल ऋण मिलता है?",
+   "समय पर कर्ज चुकाने पर ब्याज में कितनी छूट?"
+  ],
+  "hinglish": [
+   "khad beej ke liye paise nahi, bank se milenge kya",
+   "sahukar ka sood bhari hai, sasta karza kaha milega",
+   "bataidar ko kheti ke liye udhar mil sakta hai",
+   "bina zameen girvi rakhe kitna rupaya mil sakta hai",
+   "kisan credit card kaise banwaye",
+   "KCC loan par byaj kitna lagta hai",
+   "kcc me kitna fasal rin milta hai",
+   "time par karz chukane par byaj me kitni chhoot"
+  ]
+ },
+ "general.pm_kisan": {
+  "en": [
+   "My 2000 rupees did not come this time",
+   "How to get the yearly 6000 government money for farmers?",
+   "Money stopped, they say Aadhaar verification with face is pending",
+   "My son pays income tax, can our family get instalments?",
+   "How to register for PM-KISAN?",
+   "How to complete PM Kisan e-KYC?",
+   "Who is not eligible for PM Kisan Samman Nidhi?",
+   "Why is my PM Kisan instalment stopped?"
+  ],
+  "hi": [
+   "इस बार खाते में दो हजार रुपये नहीं आए",
+   "सरकार साल के छह हजार वाला पैसा कैसे मिलेगा?",
+   "अंगूठा लगाकर केवाईसी न होने से पैसा रुक गया क्या?",
+   "सरकारी पेंशन वाले को भी ये तीन बार वाला पैसा मिलेगा?",
+   "पीएम किसान में रजिस्ट्रेशन कैसे करें?",
+   "पीएम किसान की ई-केवाईसी कैसे होती है?",
+   "किसान सम्मान निधि की किस्त क्यों रुकी है?",
+   "पीएम किसान के लिए कौन पात्र नहीं है?"
+  ],
+  "hinglish": [
+   "is baar khate me do hazar rupaye nahi aaye",
+   "sarkar wala saal ka 6000 paisa kaise milega",
+   "angutha lagake kyc nahi karayi isliye paisa ruka kya",
+   "pension wale ko bhi teen kist wala paisa milega kya",
+   "pm kisan me registration kaise kare",
+   "pm kisan ki ekyc kaise hoti hai",
+   "kisan samman nidhi ki kisht kyu ruki hai",
+   "pm kisaan ke liye kaun patra nahi hai"
+  ]
+ },
+ "potato.sowing_time": {
+  "en": [
+   "Dhan kat gaya, ab aloo kis mahine daalna theek rahega",
+   "Weather still feels hot, can I put tubers in the field now",
+   "Want early crop for good price, which week should planting happen",
+   "Field is dry before putting potato, do I water first",
+   "Is it too late to plant potato after mid November",
+   "When is the right time to sow potato in UP",
+   "Best planting dates for early and main potato crop",
+   "What temperature does potato need to form tubers"
+  ],
+  "hi": [
+   "धान कट गया, अब आलू किस महीने में डालें",
+   "अभी गर्मी पड़ रही है, आलू खेत में डाल दें क्या",
+   "जल्दी फसल बेचनी है तो किस हफ्ते में लगाना पड़ेगा",
+   "खेत सूखा पड़ा है, आलू डालने से पहले पलेवा करें क्या",
+   "नवम्बर निकल रहा है, अब आलू लगाना देर तो नहीं",
+   "आलू बोने का सही समय क्या है",
+   "अगेती और पछेती आलू की बुवाई कब करें",
+   "कितनी गर्मी में आलू के कंद बनना रुक जाते हैं"
+  ],
+  "hinglish": [
+   "dhaan kat gaya ab aaloo kis mahine me daalein",
+   "abhi garmi bahut hai, alu khet me daal de kya",
+   "jaldi fasal bechni hai to kab lagana padega",
+   "khet sukha hai, aloo lagane se pehle palewa kare kya",
+   "november aa gaya ab alu lagana late to nahi",
+   "aloo ki buvai ka sahi time kya hai",
+   "agaiti aalu kab boya jata hai",
+   "potato lagane ke liye mausam kitna thanda chahiye"
+  ]
+ },
+ "potato.varieties": {
+  "en": [
+   "Which kind gets ready in two months so I can sow wheat",
+   "I want potatoes that the chips factory will buy",
+   "Red skinned or white, which type should I grow here",
+   "Something that matures in three months for the main season",
+   "Which potato variety is best for UP",
+   "Early maturing potato varieties like Kufri Pukhraj",
+   "Chipsona or Frysona, which is for processing",
+   "How many days does Kufri Bahar take to mature"
+  ],
+  "hi": [
+   "दो महीने में तैयार होने वाला आलू कौन सा है",
+   "चिप्स कंपनी को बेचने के लिए कौन सा आलू लगाएं",
+   "लाल छिलके वाला आलू लेना हो तो कौन सा लगाएं",
+   "गेहूं बोना है, जल्दी खाली होने वाला आलू बताओ",
+   "आलू की सबसे अच्छी किस्म कौन सी है",
+   "कुफरी पुखराज कितने दिन में पकता है",
+   "मुख्य फसल के लिए आलू की कौन सी प्रजाति लें",
+   "प्रोसेसिंग वाली आलू की किस्में कौन सी हैं"
+  ],
+  "hinglish": [
+   "do mahine me taiyar hone wala aloo kaun sa hai",
+   "chips company ko bechna hai kaun sa alu lagaye",
+   "lal chhilke wala aaloo kaun si kism ka hota hai",
+   "gehu bona hai jaldi khet khali karne wala aloo batao",
+   "aloo ki best variety kaun si hai",
+   "kufri bahar kitne din me pakta hai",
+   "kufri pukhraj aur chandramukhi me konsa lagaye",
+   "chipsona wala aalu kiske liye hota hai"
+  ]
+ },
+ "potato.seed_tubers": {
+  "en": [
+   "How many sacks of potato do I need to plant one acre",
+   "Can I plant small eyes-sprouted potatoes from the market",
+   "Some potatoes I kept for planting are cracked, use them?",
+   "How big should the potato be that goes into soil",
+   "Seed rate of potato per acre",
+   "Where to get foundation potato seed from government",
+   "For how many years can I reuse the same potato seed",
+   "Should seed tubers be sprouted before planting"
+  ],
+  "hi": [
+   "एक एकड़ में लगाने को कितने क्विंटल आलू चाहिए",
+   "बोने के लिए कितना बड़ा आलू लेना चाहिए",
+   "जिस आलू में अंकुर निकल आए हैं, वही लगा सकते हैं क्या",
+   "फटे या सड़े आलू को बीज में डाल दें क्या",
+   "आलू का बीज दर कितना है",
+   "सरकारी आधारीय आलू बीज कहाँ से मिलेगा",
+   "एक बार लिया बीज कितने साल तक चला सकते हैं",
+   "अच्छे बीज कंद की पहचान कैसे करें"
+  ],
+  "hinglish": [
+   "ek acre me kitna aloo lagta hai bone ke liye",
+   "bone wala alu kitna bada hona chahiye",
+   "aankh nikle hue aaloo laga sakte hai kya",
+   "kate fate aloo beej me daal de kya",
+   "potato ka beej dar kitna rakhe",
+   "sarkari aloo ka beej kaha milta hai",
+   "ghar ka beej kitne saal tak chala sakte hai",
+   "alu ka achha beej kaise chune"
+  ]
+ },
+ "potato.spacing_soil": {
+  "en": [
+   "How far apart should I put each potato in the row",
+   "My soil is heavy and lumpy, is it fit for potato",
+   "How deep to bury the potato while putting it in",
+   "How to prepare the field before putting potato, ploughing and dung",
+   "Row to row and plant to plant distance for potato",
+   "Which soil is best for potato cultivation",
+   "Recommended planting depth of potato tubers",
+   "How much cow dung manure to mix while preparing field"
+  ],
+  "hi": [
+   "एक आलू से दूसरा आलू कितनी दूर रखें",
+   "मेरी जमीन भारी ढेलेदार है, आलू होगा क्या",
+   "आलू को मिट्टी में कितना गहरा दबाएं",
+   "आलू लगाने से पहले खेत की जुताई कैसे करें",
+   "आलू में लाइन से लाइन की दूरी कितनी रखें",
+   "आलू के लिए कौन सी मिट्टी अच्छी होती है",
+   "बलुई दोमट खेत में आलू की खेती कैसी रहती है",
+   "खेत तैयार करते समय कितनी गोबर खाद मिलाएं"
+  ],
+  "hinglish": [
+   "ek aloo se dusra aaloo kitni door rakhe",
+   "meri mitti chikni dhele wali hai, alu hoga kya",
+   "aloo kitna gehra dabana chahiye",
+   "aalu lagane se pehle khet ki jutai kaise kare",
+   "line se line ki duri kitni rakhe aloo me",
+   "potato ke liye konsi mitti sahi hai",
+   "podhe se podhe ka fasla kitna ho alu me",
+   "khet tayyar karte time gobar khad kitni daale"
+  ]
+ },
+ "potato.fertilizer": {
+  "en": [
+   "How many bags of DAP should go in one acre",
+   "What to feed the potato crop for bigger yield",
+   "Soil is weak, how much urea and potash at planting",
+   "When to give the second round of urea",
+   "Fertilizer dose for potato per hectare",
+   "NPK requirement of potato crop",
+   "Quantity of muriate of potash for potato",
+   "Basal manure and chemical fertilizer schedule for potato"
+  ],
+  "hi": [
+   "आलू में एक एकड़ में कितनी डीएपी डालें",
+   "पैदावार बढ़ाने के लिए आलू को क्या खिलाएं",
+   "बुवाई के वक्त कितना यूरिया और पोटाश डालना है",
+   "दूसरी बार यूरिया कितना और कब देना है",
+   "आलू में खाद की मात्रा कितनी रखें",
+   "आलू के लिए एनपीके कितना चाहिए",
+   "म्यूरेट ऑफ पोटाश कितना लगता है आलू में",
+   "आलू का उर्वरक प्रबंधन कैसे करें"
+  ],
+  "hinglish": [
+   "aloo me ek acre me kitni DAP daale",
+   "paidawar badhane ke liye alu me kya daale",
+   "bote samay urea potash kitna dena hai",
+   "dusri baar yuria kab aur kitna chhidke",
+   "aalu me khad ki matra kya hai",
+   "potato ke liye NPK kitna chahiye",
+   "potash kitna lagta hai aloo ki kheti me",
+   "aloo me konsi khaad dalni chahiye"
+  ]
+ },
+ "potato.irrigation": {
+  "en": [
+   "Just planted potatoes, when should water be given first",
+   "Ground is drying and cracking between ridges, water how often",
+   "Water is scarce, can pipe drip save it for potato",
+   "How many times do I run the pump till potato is ready",
+   "Watering schedule for potato",
+   "First irrigation time after planting potato",
+   "Sprinkler or furrow, which is better for potato watering",
+   "How many irrigations does potato need"
+  ],
+  "hi": [
+   "आलू लगा दिया, पहला पानी कब दें",
+   "मिट्टी सूखने लगी है, कितने दिन पर पानी लगाएं",
+   "पानी की कमी है, ड्रिप से आलू में कितनी बचत होगी",
+   "पूरी फसल में कितनी बार पंप चलाना पड़ेगा",
+   "आलू में सिंचाई कब और कितनी करें",
+   "आलू की पहली सिंचाई कितने दिन बाद करें",
+   "फव्वारा विधि से आलू सींचना ठीक है क्या",
+   "आलू को कुल कितने पानी चाहिए"
+  ],
+  "hinglish": [
+   "aloo laga diya pehla pani kab de",
+   "mitti sukhne lagi hai kitne din pe paani lagaye",
+   "pani kam hai, drip se alu me bachat hogi kya",
+   "puri fasal me kitni baar pump chalana padega",
+   "aalu ki sinchai kab kare",
+   "potato me pehli sichai kitne din baad",
+   "sprinkler se aloo me pani de sakte hai kya",
+   "alu ko total kitne paani lagte hain"
+  ]
+ },
+ "potato.weeds": {
+  "en": [
+   "Lots of grass coming up between my potato rows",
+   "Bathua and wild plants are eating the food of potato",
+   "Can I spread straw between rows to stop unwanted grass",
+   "Is there a spray so I need not pull grass by hand",
+   "How to control weeds in potato",
+   "Which herbicide is used in potato",
+   "Metribuzin use in potato crop",
+   "Can paraquat be sprayed to kill weeds in potato"
+  ],
+  "hi": [
+   "आलू की लाइनों में बहुत घास उग आई है",
+   "बथुआ मोथा आलू की खुराक खा रहे हैं",
+   "घास रोकने को कतारों में पुआल बिछा दें क्या",
+   "हाथ से घास न निकालनी पड़े, कोई दवा है क्या",
+   "आलू में खरपतवार कैसे रोकें",
+   "आलू में कौन सा खरपतवारनाशी डालें",
+   "मेट्रिब्यूजिन आलू में कब छिड़कें",
+   "आलू में निराई कब तक जरूरी है"
+  ],
+  "hinglish": [
+   "aloo ki line me bahut ghaas ug gayi hai",
+   "bathua motha alu ki khurak kha rahe hai",
+   "ghas rokne ke liye puaal bichha de kya",
+   "haath se ghaas na nikalni pade koi dawai hai",
+   "aalu me kharpatwar kaise roke",
+   "potato me konsa herbicide daale",
+   "metribuzin aloo me kab chhidke",
+   "kachra maarne ki dawa aloo wali batao"
+  ]
+ },
+ "potato.earthing_up": {
+  "en": [
+   "Potatoes peeping out of soil and turning green",
+   "Ridges have flattened after watering, what to do",
+   "Plants are a hand tall, should I pile soil around them",
+   "Tractor or bullock to put soil back on the lines",
+   "When to do earthing up in potato",
+   "How to do earthing up of potato ridges",
+   "Why is mitti chadhana needed for potato",
+   "Intercultivation time for potato crop"
+  ],
+  "hi": [
+   "आलू मिट्टी से बाहर झांक रहे हैं और हरे पड़ रहे हैं",
+   "पानी लगाने से मेड़ बैठ गई, अब क्या करें",
+   "पौधे बित्ते भर के हो गए, जड़ पर मिट्टी डालें क्या",
+   "लाइनों पर दोबारा मिट्टी ट्रैक्टर से कैसे लगाएं",
+   "आलू में मिट्टी कब चढ़ाएं",
+   "आलू की मेड़ पर मिट्टी कैसे चढ़ाएं",
+   "आलू में गुड़ाई करके मिट्टी चढ़ाना क्यों जरूरी है",
+   "कंद हरे होने से कैसे बचाएं खेत में"
+  ],
+  "hinglish": [
+   "aloo mitti se bahar dikh rahe aur hare ho rahe",
+   "pani dene se medh baith gayi ab kya kare",
+   "paudhe bitte bhar ke ho gaye jad pe mitti chadhaye kya",
+   "line pe wapas mitti tractor se kaise lagaye",
+   "aaloo me mitti kab chadhaye",
+   "alu me earthing up kaise karte hai",
+   "aloo ki gudai aur mitti chadhai ka time",
+   "khet me alu hara na ho iske liye kya kare"
+  ]
+ },
+ "potato.late_blight": {
+  "en": [
+   "Leaves turning black and rotting fast in cloudy foggy weather",
+   "White fluff under the leaf in the morning, patches spreading",
+   "Whole field looks burnt within three days after drizzle",
+   "Wet looking dark patches on lower leaves, smells rotten",
+   "How to control late blight in potato",
+   "Which spray for pachheti jhulsa",
+   "Mancozeb cymoxanil spray for late blight",
+   "Preventive spray before blight comes in humid weather"
+  ],
+  "hi": [
+   "बादल कोहरे में पत्ते काले होकर तेजी से गल रहे हैं",
+   "सुबह पत्ती के नीचे रुई जैसी सफेदी दिखती है",
+   "बूंदाबांदी के बाद तीन दिन में पूरा खेत झुलस गया",
+   "पत्तों पर पानी से भीगे जैसे काले धब्बे पड़ गए",
+   "आलू का पछेती झुलसा कैसे रोकें",
+   "पछेती झुलसा में कौन सी दवा छिड़कें",
+   "लेट ब्लाइट के लक्षण क्या होते हैं",
+   "नमी वाले मौसम में झुलसा आने से पहले क्या छिड़कें"
+  ],
+  "hinglish": [
+   "badli kohre me patte kaale hoke tezi se gal rahe",
+   "subah patti ke niche rui jaisi safedi dikhti hai",
+   "boondabandi ke baad teen din me pura khet jhulas gaya",
+   "patto pe geele geele kaale dhabbe pad gaye",
+   "pachheti jhulsa ki dawa batao",
+   "late blight aloo me kaise roke",
+   "pacheti jhulsa ke lakshan kya hai",
+   "mausam kharab hai jhulsa se pehle konsa spray kare"
+  ]
+ },
+ "potato.early_blight": {
+  "en": [
+   "Small round brown spots on old bottom leaves",
+   "Lower leaves getting dry dots, slowly moving upward",
+   "Dug potatoes have sunken spots, brown dry inside below them",
+   "Little brown circles on leaves though weather is not wet",
+   "How to treat early blight in potato",
+   "Which spray for ageti jhulsa",
+   "Copper oxychloride for early blight",
+   "Symptoms of early blight disease"
+  ],
+  "hi": [
+   "नीचे की पुरानी पत्तियों पर छोटे गोल भूरे धब्बे",
+   "निचले पत्तों पर सूखी बिंदी जैसे दाग बन रहे हैं",
+   "आलू पर धंसे हुए दाग, नीचे गूदा भूरा सूखा",
+   "पत्तियों पर छोटे अंडाकार कत्थई निशान पड़ रहे हैं",
+   "आलू का अगेती झुलसा कैसे ठीक करें",
+   "अगेती झुलसा की दवा कौन सी है",
+   "कॉपर ऑक्सीक्लोराइड आलू के धब्बों पर कब छिड़कें",
+   "अर्ली ब्लाइट की पहचान क्या है"
+  ],
+  "hinglish": [
+   "niche ke purane patto pe chhote gol bhure dhabbe",
+   "nichli patti pe sukhe daag ban rahe hain",
+   "aloo pe dhanse hue nishan, andar gooda bhura sukha",
+   "patti pe chhoti chhoti katthai goliyan jaisi padi hai",
+   "ageti jhulsa ka ilaj kya hai",
+   "early blight aalu me konsi dawa",
+   "copper oxychloride alu me kab chhidke",
+   "agaiti jhulsa ki pehchan kaise kare"
+  ]
+ },
+ "potato.aphids_virus": {
+  "en": [
+   "Tiny green black insects stuck under leaves sucking juice",
+   "Leaves curled and mottled yellow, plant stays stunted",
+   "Sticky small bugs on potato, should I hang yellow cards",
+   "Seed crop has some sickly twisted plants, pull them out?",
+   "How to control aphids in potato",
+   "Mahu attack in potato crop",
+   "Potato virus spread and prevention",
+   "Imidacloprid spray for potato aphid"
+  ],
+  "hi": [
+   "पत्ती के नीचे छोटे हरे काले कीड़े रस चूस रहे हैं",
+   "पत्ते मुड़े, चितकबरे पीले और पौधा बौना रह गया",
+   "खेत में पीले चिपचिपे कार्ड कितने लगाएं",
+   "बीज वाली फसल में टेढ़े मेढ़े बीमार पौधे निकाल दें क्या",
+   "आलू में माहू कैसे मारें",
+   "आलू में विषाणु रोग कैसे रोकें",
+   "माहू के लिए इमिडाक्लोप्रिड कब छिड़कें",
+   "आलू का मोज़ेक और पत्ती मोड़क रोग"
+  ],
+  "hinglish": [
+   "patti ke niche chhote hare kale keede ras choos rahe",
+   "patte mud gaye chitkabre ho gaye, paudha bauna reh gaya",
+   "peele chipchipe card khet me kitne lagaye",
+   "beej wali fasal me ajeeb tedhe paudhe ukhad de kya",
+   "aloo me mahu ki dawai batao",
+   "alu me virus rog kaise roke",
+   "aphid attack potato me kya kare",
+   "imidacloprid aalu me kab spray kare"
+  ]
+ },
+ "potato.cutworm": {
+  "en": [
+   "Young plants found cut at ground level every morning",
+   "Something chews the stem at night and hides in soil",
+   "Fat grey caterpillar curled up in the soil near plant",
+   "Holes dug into tubers, worm seen in mud",
+   "How to control cutworm in potato",
+   "Kutua keeda treatment in potato",
+   "Chlorpyriphos spray for cutworm",
+   "Light trap for cutworm moths"
+  ],
+  "hi": [
+   "सुबह देखो तो पौधे जमीन के पास से कटे पड़े हैं",
+   "रात में कोई तना काट जाता है, दिन में दिखता नहीं",
+   "पौधे के पास मिट्टी में मोटी मटमैली सुंडी छिपी है",
+   "आलू के कंद में कीड़े ने छेद कर दिए",
+   "आलू में कटुआ कीट कैसे मारें",
+   "कटवर्म की दवा कौन सी डालें",
+   "कटुआ के पतंगों के लिए प्रकाश प्रपंच लगाएं क्या",
+   "कटुआ सुंडी के लिए क्लोरपायरीफॉस कब छिड़कें"
+  ],
+  "hinglish": [
+   "subah paudhe jameen ke paas se kate mile",
+   "raat me koi tana kaat jata hai din me dikhta nahi",
+   "mitti me moti matmaili sundi chhupi hai",
+   "aloo me keede ne chhed kar diye",
+   "katua keede ki dawa batao",
+   "cutworm aalu me kaise roke",
+   "katwa sundi ke liye kya chhidke",
+   "chlorpyriphos alu me cutworm ke liye"
+  ]
+ },
+ "potato.common_scab": {
+  "en": [
+   "Potato skin is rough like cork with brown patches",
+   "Buyer pays less because of pits and crust on potatoes",
+   "Dug out potatoes look like they have ringworm on skin",
+   "Which crop rotation stops scabby skin next year",
+   "Common scab disease in potato",
+   "How to prevent potato scab",
+   "Does dry soil at tuber formation cause scab",
+   "Boric acid seed treatment against scab"
+  ],
+  "hi": [
+   "आलू के छिलके पर खुरदरे भूरे चकत्ते पड़ गए",
+   "दाग वाले खुरदरे आलू का मंडी में भाव कम मिल रहा",
+   "आलू की खाल पर पपड़ी और गड्ढे क्यों बने",
+   "अगले साल खुरदरापन रोकने को कौन सी फसल बदलें",
+   "आलू का स्कैब रोग कैसे रोकें",
+   "साधारण खुरंड रोग की रोकथाम",
+   "कंद बनते समय सूखी मिट्टी से खुरंड होता है क्या",
+   "स्कैब से बचाव के लिए बोरिक एसिड उपचार"
+  ],
+  "hinglish": [
+   "aloo ke chhilke pe khurdure bhure chakatte pad gaye",
+   "daagi khurdure alu ka mandi me bhav kam mil raha",
+   "aaloo ki khal pe papdi aur gaddhe kyu bane",
+   "agle saal chhilka kharab na ho to konsi fasal badle",
+   "potato scab kaise roke",
+   "aloo me khurand rog ka upay",
+   "common scab ki pehchan kya hai",
+   "scab ke liye beej ko boric acid se kaise upchar kare"
+  ]
+ },
+ "potato.frost": {
+  "en": [
+   "Very cold clear night expected, how to save my potatoes",
+   "Morning white ice on leaves and they went limp",
+   "Should I burn waste around the field in cold wave",
+   "Temperature going near zero tonight, what to do",
+   "How to protect potato from frost",
+   "Pala damage in potato crop",
+   "Frost prevention in potato",
+   "Does light watering help against frost"
+  ],
+  "hi": [
+   "आज रात बहुत ठंड पड़ेगी, आलू कैसे बचाएं",
+   "सुबह पत्तों पर बर्फ जमी और पौधे मुरझा गए",
+   "शीत लहर में खेत के किनारे धुआं करें क्या",
+   "तापमान शून्य के पास जाने वाला है, क्या करें",
+   "आलू को पाले से कैसे बचाएं",
+   "आलू की फसल में पाला पड़ गया",
+   "पाले से बचाने के लिए हल्का पानी दें क्या",
+   "पाला कब और कितने तापमान पर पड़ता है"
+  ],
+  "hinglish": [
+   "aaj raat kadake ki thand hai aloo kaise bachaye",
+   "subah patto pe barf jami aur paudhe latak gaye",
+   "sheet lehar me khet ke kinare dhuan kare kya",
+   "temperature zero ke paas jayega to kya kare",
+   "aalu ko pale se kaise bachaye",
+   "alu me paala lag gaya",
+   "frost se bachne ke liye halka pani de kya",
+   "pala kab padta hai aloo me"
+  ]
+ },
+ "potato.harvest": {
+  "en": [
+   "When is the crop ready to dig out",
+   "Skin peels off when rubbed, should I wait before digging",
+   "Should I cut the green tops before taking potatoes out",
+   "Potatoes getting cut and bruised while digging",
+   "When to harvest potato",
+   "How many days before digging to stop water",
+   "Haulm cutting time in potato",
+   "Potato digging with tractor digger"
+  ],
+  "hi": [
+   "आलू खोदने लायक कब होता है",
+   "रगड़ने से छिलका उतर जाता है, अभी खोदें क्या",
+   "खुदाई से पहले ऊपर के डंठल काटने हैं क्या",
+   "खोदते समय आलू कट और छिल जाते हैं",
+   "आलू की खुदाई कब करें",
+   "खुदाई से कितने दिन पहले पानी बंद करें",
+   "डंठल काटने के कितने दिन बाद आलू निकालें",
+   "ट्रैक्टर डिगर से आलू की खुदाई"
+  ],
+  "hinglish": [
+   "aloo khodne layak kab hota hai",
+   "ragadne se chhilka utar jata hai abhi khode kya",
+   "khudai se pehle upar ki daaliyan kaatni hai kya",
+   "khodte time aalu kat aur chhil jate hain",
+   "alu ki khudai kab kare",
+   "khodne se kitne din pehle paani band kare",
+   "danthal katne ke kitne din baad aloo nikale",
+   "potato harvest tractor se kaise kare"
+  ]
+ },
+ "potato.storage": {
+  "en": [
+   "Rates are low now, how to keep potatoes for months",
+   "Dug potatoes are rotting in the heap at home",
+   "Should I dry them in shade before sending to cold store",
+   "How cold should they be kept for eating stock",
+   "How to store potatoes",
+   "Cold storage temperature for seed potato",
+   "How to store table potatoes safely",
+   "Post harvest curing of potatoes before storage"
+  ],
+  "hi": [
+   "अभी भाव कम है, आलू महीनों तक कैसे रखें",
+   "घर पर रखे आलू के ढेर में सड़न लग रही है",
+   "कोल्ड स्टोर भेजने से पहले छांव में सुखाएं क्या",
+   "खाने वाले आलू को कितनी ठंडक में रखें",
+   "आलू का भंडारण कैसे करें",
+   "बीज आलू के लिए शीतगृह का तापमान",
+   "बोरिक एसिड लगा बीज आलू खा सकते हैं क्या",
+   "भंडारण से पहले चोट लगे आलू का क्या करें"
+  ],
+  "hinglish": [
+   "abhi bhav kam hai aloo mahino tak kaise rakhe",
+   "ghar pe rakhe alu ke dher me sadan lag rahi",
+   "cold store bhejne se pehle chhaon me sukhaye kya",
+   "khane wale aaloo kitni thandak me rakhe",
+   "aloo ka bhandaran kaise kare",
+   "beej alu cold storage me kis temperature pe rakhe",
+   "kothar me aalu rakhne ka tarika",
+   "treatment wala beej aloo kha sakte hai kya"
+  ]
+ }
+}

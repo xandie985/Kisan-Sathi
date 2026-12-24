@@ -1,0 +1,579 @@
+{
+  "split": "dev",
+  "all_numbers_from_guides": {
+    "hits": 43,
+    "total": 43,
+    "rate": 1.0,
+    "low": 0.918,
+    "high": 1.0
+  },
+  "right_script": {
+    "hits": 42,
+    "total": 43,
+    "rate": 0.9767,
+    "low": 0.8794,
+    "high": 0.9959
+  },
+  "answers": [
+    {
+      "question": "can I cut big potatoes into pieces for planting",
+      "lang": "en",
+      "gold": [
+        "potato.seed_tubers"
+      ],
+      "guides": [
+        "potato.seed_tubers"
+      ],
+      "answer": "* Keep only disease-free tubers, and do not plant rotten, scabbed or cracked ones.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how do I know the potato crop is ready to dig",
+      "lang": "en",
+      "gold": [
+        "potato.harvest"
+      ],
+      "guides": [
+        "potato.harvest",
+        "general.soil_testing"
+      ],
+      "answer": "* Dig only after 10-15 days so the skin hardens.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "till what date can I still put wheat in the ground",
+      "lang": "en",
+      "gold": [
+        "wheat.sowing_time"
+      ],
+      "guides": [
+        "wheat.sowing_time"
+      ],
+      "answer": "* If you are late, use a late-sown variety and finish by 25 December.\n* After 25 December, use only very late sown varieties and expect a lower yield.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "orange powder rubs off on my fingers from the leaves",
+      "lang": "en",
+      "gold": [
+        "wheat.rust"
+      ],
+      "guides": [
+        "wheat.rust"
+      ],
+      "answer": "* If it is rust, spray propiconazole 25 EC at 1 ml per litre water: 200 ml in 200 litres per acre.\n* Spray in clear weather, not during rain, fog or heavy dew.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "my dug potatoes have rough corky spots on the skin",
+      "lang": "en",
+      "gold": [
+        "potato.common_scab"
+      ],
+      "guides": [
+        "potato.common_scab"
+      ],
+      "answer": "* Keep ridges moist, near field capacity, from tuber initiation until tubers reach about 1 cm.\n* Use disease-free seed.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "dark water soaked patches on leaves with white fuzz underneath after cloudy days",
+      "lang": "en",
+      "gold": [
+        "potato.late_blight"
+      ],
+      "guides": [
+        "potato.late_blight"
+      ],
+      "answer": "* Before it appears, when weather turns favourable or 1 week before rows close, spray mancozeb 75% WP 0.2% (2 g per litre).\n* At first sign, use cymoxanil+mancozeb or dimethomorph+mancozeb 0.3% (3 g per litre).\n* After 8-10 days, spray mancozeb 0.2%.\n* Cover lower leaves.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "which growth stage needs water most",
+      "lang": "en",
+      "gold": [
+        "wheat.irrigation"
+      ],
+      "guides": [
+        "wheat.irrigation"
+      ],
+      "answer": "* The first irrigation should be given 20-25 days after sowing, at crown root initiation.\n* This stage and flowering are the most critical.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "should the grain be coated with any powder before sowing",
+      "lang": "en",
+      "gold": [
+        "wheat.seed_treatment"
+      ],
+      "guides": [
+        "wheat.seed_treatment"
+      ],
+      "answer": "* Apply Trichoderma 4 g per kg seed 72 hours before sowing.\n* Apply carboxin 24 hours before sowing.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "where do I send a soil sample",
+      "lang": "en",
+      "gold": [
+        "general.soil_testing"
+      ],
+      "guides": [
+        "general.soil_testing"
+      ],
+      "answer": "* Give it to a soil testing lab or KVK.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "the ears have turned into black dust instead of grain",
+      "lang": "en",
+      "gold": [
+        "wheat.loose_smut"
+      ],
+      "guides": [
+        "wheat.loose_smut"
+      ],
+      "answer": "* Cut smutted ears early, before they open fully, put them in a bag and destroy them.\n* Do not keep seed from that field.\n* Next season use certified seed treated with carboxin 75 WP 2.5 g per kg seed or tebuconazole 2DS 1.25 g per kg seed.\n* Follow the label.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how do I keep potatoes from sprouting until summer",
+      "lang": "en",
+      "gold": [
+        "potato.storage"
+      ],
+      "guides": [
+        "potato.storage",
+        "potato.common_scab"
+      ],
+      "answer": "* Keep harvested potatoes in the shade at about 13-18°C with moderate humidity for 2-3 weeks so bruises heal before cold storage.\n* Keep seed potatoes at 3-4°C and 85-90% humidity.\n* Seed only: dip or spray with 3% boric acid for 25-30 minutes and dry in shade before storage; follow the label.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "how can I get a crop loan card from the bank",
+      "lang": "en",
+      "gold": [
+        "general.kisan_credit_card"
+      ],
+      "guides": [
+        "general.kisan_credit_card"
+      ],
+      "answer": "* Small, marginal and tenant farmers, and SHG or JLG groups, can apply for a Kisan Credit Card.\n* Short-term loans up to Rs 3 lakh carry 7% interest, with an extra 3% relief for timely repayment, so the effective rate is 4%.\n* The crop loan limit under the interest subvention scheme has been raised to Rs 5 lakh.\n* Loans up to Rs 2 lakh need no collateral.\n* Ask your bank branch for current terms.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "which wheat type suits late sowing in my area",
+      "lang": "en",
+      "gold": [
+        "wheat.varieties"
+      ],
+      "guides": [
+        "wheat.varieties"
+      ],
+      "answer": "* Late sown, western UP: PBW 752, PBW 771, DBW 173, HD 3059.\n* Late sown, eastern UP: DBW 316, DBW 107, HD 3118, HI 1563.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "पत्तियों पर पीली धारियाँ बन रही हैं और हल्दी जैसा पाउडर झड़ता है",
+      "lang": "hi",
+      "gold": [
+        "wheat.rust"
+      ],
+      "guides": [
+        "wheat.rust"
+      ],
+      "answer": "* प्रोपिकोनाज़ोल 25 EC 1 मिली प्रति लीटर पानी की दर से छिड़कें: 200 मिली दवा 200 लीटर पानी में प्रति एकड़।\n* साफ मौसम में छिड़कें, बारिश, कोहरे या भारी ओस में नहीं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "ओलावृष्टि से हुए नुकसान का बीमा कैसे मिलेगा",
+      "lang": "hi",
+      "gold": [
+        "general.crop_insurance"
+      ],
+      "guides": [
+        "general.crop_insurance"
+      ],
+      "answer": "* स्थानीय आपदा या कटाई के बाद बारिश या ओले से बीमित फसल खराब हो तो 72 घंटे के भीतर 14447 पर सूचना दें।\n* कटाई के बाद का बीमा खेत में सूखने के लिए रखी फसल पर 14 दिन तक है।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "बोने से पहले बीज में कौन सी फफूंदनाशक मिलाएँ",
+      "lang": "hi",
+      "gold": [
+        "wheat.seed_treatment"
+      ],
+      "guides": [
+        "wheat.seed_treatment"
+      ],
+      "answer": "* Trichoderma viride 4 g प्रति kg बीज बुवाई से 72 घंटे पहले लगाएं।\n* carboxin 75 WP 1.25 g के साथ Trichoderma viride 4 g प्रति kg बीज लगाएं।",
+      "unsupported_numbers": [],
+      "right_script": false
+    },
+    {
+      "question": "पहला पानी बुवाई के कितने दिन बाद लगाएँ",
+      "lang": "hi",
+      "gold": [
+        "wheat.irrigation"
+      ],
+      "guides": [
+        "wheat.irrigation"
+      ],
+      "answer": "* पहली सिंचाई बुवाई के 20-25 दिन बाद, ताज मूल (CRI) अवस्था पर करें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "पत्ते मुड़ गए हैं, पौधा बौना रह गया और नीचे छोटे कीड़े हैं",
+      "lang": "hi",
+      "gold": [
+        "potato.aphids_virus"
+      ],
+      "guides": [
+        "potato.aphids_virus"
+      ],
+      "answer": "* शुरुआती माहू पकड़ने के लिए प्रति हेक्टेयर 5-10 पीले चिपचिपे ट्रैप लगाएं।\n* माहू दिखने पर ICAR-CPRI इमिडाक्लोप्रिड 17.8% SL के 0.03% के दो छिड़काव 12-15 दिन के अंतर पर बताता है, प्रकोप और फसल अवधि के अनुसार।\n* वायरस वाले पौधे उखाड़ें, खासकर बीज फसल में, और खरपतवार हटाएं।\n* स्वस्थ बीज लें; रोगी खेत से बीज न रखें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "कल का तापमान कितना रहेगा",
+      "lang": "hi",
+      "gold": [],
+      "guides": [
+        "potato.sowing_time"
+      ],
+      "answer": "इस गाइड में कल के तापमान के बारे में कोई जानकारी नहीं है।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "पुरानी पत्तियों पर गोल भूरे धब्बे हैं जिनमें छल्ले जैसे घेरे दिखते हैं",
+      "lang": "hi",
+      "gold": [
+        "potato.early_blight"
+      ],
+      "guides": [
+        "potato.early_blight"
+      ],
+      "answer": "* रोकथाम के लिए कॉपर ऑक्सीक्लोराइड 0.3% (लगभग 3 ग्राम प्रति लीटर पानी) का छिड़काव करें और निचली पत्तियां अच्छी तरह भिगोएं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "शीत भंडार में आलू किस तापमान पर रखें",
+      "lang": "hi",
+      "gold": [
+        "potato.storage"
+      ],
+      "guides": [
+        "potato.storage"
+      ],
+      "answer": "* बीज आलू 3-4°C और 85-90% नमी पर रखें।\n* खाने और प्रसंस्करण वाले आलू 10-12°C और 90% या अधिक नमी पर रखें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "आलू की क्यारियों में घास बहुत उग आई है",
+      "lang": "hi",
+      "gold": [
+        "potato.weeds"
+      ],
+      "guides": [
+        "potato.weeds"
+      ],
+      "answer": "* बुवाई के 20-40 दिन तक फसल को खरपतवार से मुक्त रखें।\n* खुरपी या कुदाली से निराई करें, या कतारों के बीच 5-10 सेमी सूखा पुआल बिछाएं।\n* दवा के लिए मेट्रीब्यूजिन 0.50 किग्रा सक्रिय तत्व प्रति हेक्टेयर, 500-600 लीटर पानी में, बुवाई के बाद नम मिट्टी पर छिड़कें; लगभग 40 दिन पर मिट्टी चढ़ाएं।\n* लेबल के निर्देश मानें और केवल आलू के लिए मान्य दवा लें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "गेहूँ को भंडार में घुन से कैसे बचाएँ",
+      "lang": "hi",
+      "gold": [
+        "wheat.harvest_storage"
+      ],
+      "guides": [
+        "wheat.harvest_storage"
+      ],
+      "answer": "* भंडारण से पहले अनाज साफ करें और 10% से कम नमी तक सुखाएं।\n* साफ, सूखी, कीट रहित कोठी या बोरी लें।\n* नया अनाज पुराने में न मिलाएं।\n* कीड़े लगें तो धूम्रीकरण केवल लाइसेंस वाले पेस्ट कंट्रोल ऑपरेटर से कराएं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "अगेती आलू की कौन सी किस्म लगाएँ",
+      "lang": "hi",
+      "gold": [
+        "potato.varieties"
+      ],
+      "guides": [
+        "potato.early_blight",
+        "potato.varieties"
+      ],
+      "answer": "* अगेती फसल के लिए कुफरी पुखराज, सूर्या, ख्याति और अशोका (60-75 दिन) या कुफरी चन्द्रमुखी (80-90 दिन) लगाएं।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "आलू में पोटाश कितनी डालें",
+      "lang": "hi",
+      "gold": [
+        "potato.fertilizer"
+      ],
+      "guides": [
+        "potato.fertilizer"
+      ],
+      "answer": "* प्रति हेक्टेयर सामान्य मात्रा: 180 किग्रा नाइट्रोजन, 80 किग्रा फास्फोरस (P2O5), 100 किग्रा पोटाश (K2O); मिट्टी जांच के अनुसार घटाएं-बढ़ाएं।\n* एक विकल्प (प्रति हेक्टेयर): बुवाई पर DAP 174 किग्रा, यूरिया 128 किग्रा, म्यूरेट ऑफ पोटाश 167 किग्रा; फिर मिट्टी चढ़ाते समय यूरिया 196 किग्रा।\n* प्रति एकड़: DAP लगभग 70 किग्रा, यूरिया 52 किग्रा, पोटाश 68 किग्रा, फिर यूरिया 79 किग्रा।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "दवा छिड़कते समय अपना बचाव कैसे करें",
+      "lang": "hi",
+      "gold": [
+        "general.pesticide_safety"
+      ],
+      "guides": [
+        "potato.common_scab"
+      ],
+      "answer": "* केवल बीज वाले कंद 3% बोरिक एसिड में 30 मिनट उपचारित करके छांव में सुखाएं, फिर शीतगृह में रखें; लेबल के निर्देश मानें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "खुदाई से पहले आलू की बेल कब काटें",
+      "lang": "hi",
+      "gold": [
+        "potato.harvest"
+      ],
+      "guides": [
+        "potato.harvest"
+      ],
+      "answer": "* फसल पकने पर डंठल काटें, फिर 10-15 दिन बाद ही खुदाई करें ताकि छिलका सख्त हो जाए।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "यूरिया कितनी बार में डालनी चाहिए",
+      "lang": "hi",
+      "gold": [
+        "wheat.fertilizer"
+      ],
+      "guides": [
+        "wheat.fertilizer",
+        "wheat.soil_preparation"
+      ],
+      "answer": "* बुवाई पर एक तिहाई नाइट्रोजन और पूरा फास्फोरस व पोटाश दें।\n* बाकी नाइट्रोजन दो बराबर भागों में पहली और दूसरी सिंचाई पर दें।",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "spray ke baad haath muh dhona aur kapde ka kya dhyan rakhein",
+      "lang": "hinglish",
+      "gold": [
+        "general.pesticide_safety"
+      ],
+      "guides": [
+        "general.pesticide_safety"
+      ],
+      "answer": "* Dastane, mask, chashma, topi aur poore kapde pehnein.\n* Chidkav ke samay khana, peena, dhoomrapan ya tambaku na lein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "raat mein koi keeda naye paudhe zameen ke paas se kaat jata hai",
+      "lang": "hinglish",
+      "gold": [
+        "potato.cutworm"
+      ],
+      "guides": [
+        "potato.cutworm"
+      ],
+      "answer": "* Raat mein zameen ke paas se tana kaatata hai ya kando mein chhed karta hai.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu mitti se bahar dikh rahe hai aur hare ho rahe hai",
+      "lang": "hinglish",
+      "gold": [
+        "potato.earthing_up"
+      ],
+      "guides": [
+        "potato.earthing_up"
+      ],
+      "answer": "* Buai ke 20-25 din baad, jab paudhe 10-15 semi ke hon, nirai-gudai karein.\n* Mitti dheeli karke kharpatwar nikalen, phir bachi hui nitrogen daalkar med par mitti chadhaen.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aaj shaam ko barish hogi kya",
+      "lang": "hinglish",
+      "gold": [],
+      "guides": [
+        "wheat.irrigation"
+      ],
+      "answer": "Guide mein yeh nahi bataya gaya hai ki aaj shaam ko barish hogi kya.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "bali par chhote hare keede chipke hain aur chipchipa sa hai",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.aphids"
+      ],
+      "guides": [
+        "wheat.aphids"
+      ],
+      "answer": "* Average 10-15 maahu prati kalla hone par hi chidkaav karein.\n* Quinalphos 25 EC, 400 ml dawa 200-250 liter paani mein prati ekad chidkhein.\n* Keval kinaron par keet hon to pehle wahin jaanchhein aur bina zaroorat dawa na chidkhein, kyonki ladybird bhring maahu khate hain.\n* Label ke nirdesh maanein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aloo me pani kitne din pe dena hai",
+      "lang": "hinglish",
+      "gold": [
+        "potato.irrigation"
+      ],
+      "guides": [
+        "potato.irrigation",
+        "potato.harvest"
+      ],
+      "answer": "* Agar paleva na kiya ho to 2-3 din ke andar halki sinchai karein.\n* Nahi to pehli sinchai doomat ya balui doomat mein buwai ke 8-10 din baad aur bhari mitti mein 10-12 din baad, ankuran se pehle karein.\n* Mitti zyada sookhne se pehle phir pani dein.\n* Pale ki sambhavna ho to sinchai zaroor karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aalu ki do line ke beech kitni doori rakhen",
+      "lang": "hinglish",
+      "gold": [
+        "potato.spacing_soil"
+      ],
+      "guides": [
+        "potato.spacing_soil",
+        "potato.weeds"
+      ],
+      "answer": "* Kadam se kadam 60 semi aur paudhe se paudha 20 semi.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "aur batao kya haal chaal",
+      "lang": "hinglish",
+      "gold": [],
+      "guides": [
+        "wheat.irrigation",
+        "wheat.heat_stress"
+      ],
+      "answer": "Mujhe guides mein is sawaal ka jawab nahi mila.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "subah patte par safed barf jaisi parat aur patte kale pad gaye",
+      "lang": "hinglish",
+      "gold": [
+        "potato.frost"
+      ],
+      "guides": [
+        "potato.late_blight"
+      ],
+      "answer": "* Rog dikhne se pehle, mausam anukool hote hi ya katarein dhakne se 1 hafte pehle, mic obej 75% WP 0.2% (2 gram prati liter) chhidkein.\n* Lakshan dikhte hi simoxanil+mic obej ya dimethomorph+mic obej 0.3% (3 gram prati liter) daalein.\n* 8-10 din baad mic obej 0.2% chhidkein.\n* Nichli pattiyan bhi bhigoyein.\n* Nuksan 80% se zyada ho to danthal kaatkar hatayein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "paudha kheenchne par jad kati hui milti hai aur mitti ke keede dikhte hain",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.termites"
+      ],
+      "guides": [
+        "wheat.termites"
+      ],
+      "answer": "* Beej ko chlorpyrifos 20 EC 4.5 ml prati kg beej se upcharit karein.\n* Khadi fasal mein zaroorat ho tabhi 3 liter chlorpyrifos 20 EC ko 50 kg mitti mein milakar ek hectare mein bikheren, jab khet mein nami ho, aamtaur par sinchai ke 3-4 din baad.\n* Sookhi mitti mein na daalein.\n* Dastane pehnein aur label ke nirdesh maanein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "ek ekad mein kitna beej daalna padta hai",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.seed_rate_spacing"
+      ],
+      "guides": [
+        "wheat.seed_rate_spacing"
+      ],
+      "answer": "* Simchit gehun ki samay par buwai mein 100 kg beej prati hectare daalein.\n* Pacheeti buwai mein 125 kg beej prati hectare lein.\n* Seed drill se kataaron mein boein: samay par buwai mein kataar se kataar 20-23 cm aur pacheeti mein 15-18 cm.\n* Beej lagbhag 5 cm gehra daalein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "november ke aakhir mein gehu bo sakte hain kya",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.sowing_time"
+      ],
+      "guides": [
+        "wheat.sowing_time"
+      ],
+      "answer": "* Western UP (Jhansi Mandal chhodkar) mein 1 se 15 November mein simchit gehu ki samay par buwai karein.\n* Eastern UP mein 10 se 20 November mein simchit gehu ki samay par buwai karein.\n* IIWBR ki 2026 salah ke anusaar samay par buwai 20 November tak ho sakti hai.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "alu kab lagana sahi rahega",
+      "lang": "hinglish",
+      "gold": [
+        "potato.sowing_time"
+      ],
+      "guides": [
+        "potato.sowing_time"
+      ],
+      "answer": "* Aloo ki ageti fasal ki buwai madhya September se October ke pehle saptah tak karein.\n* Mukhya fasal madhya October ke baad boein aur zyada der na karein.\n* Khet mein nami kam ho to buwai se pehle paleva karein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "march mein achanak garmi badh gayi, dana patla ho raha hai",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.heat_stress"
+      ],
+      "guides": [
+        "wheat.heat_stress"
+      ],
+      "answer": "* Agar temperature 3 din se adhik ooncha rahe to muriate of potash 0.2% (400 g ko 200 liter paani mein) ya potassium nitrate 2% (4 kg ko 200 liter paani mein) chhidkhein.\n* Kam hawa mein shaam ko halki sinchai karke khet mein nami rakhein.\n* IIWBR do chhidkav ki salah deta hai: boot leaf avastha aur phool aane ke baad.\n* Samay par buwai sabse accha bachaav hai.",
+      "unsupported_numbers": [],
+      "right_script": true
+    },
+    {
+      "question": "gehu ke beech mein jangli jai aur gulli danda ug aaya hai",
+      "lang": "hinglish",
+      "gold": [
+        "wheat.weeds"
+      ],
+      "guides": [
+        "wheat.weeds"
+      ],
+      "answer": "* Khartapadu chhote hon tab, buwai ke lagbhag 35 din baad chidkaav karein.\n* Sankri patti wale (mandusi, jangli jai): clodinafop 15 WP 160 g prati ekad, ya pinoxaden 5 EC 400 ml prati ekad.\n* Chaudi patti wale: 2,4-D 500 ml prati ekad, ya metsulfuron 20 WP 8 g prati ekad.\n* 120-150 litre paani prati ekad lein aur flat fan nozel lagayein.\n* Ghaas wali dawa ko 2,4-D ya metsulfuron ke saath na milayein, alag-alag chidkaein.",
+      "unsupported_numbers": [],
+      "right_script": true
+    }
+  ]
+}

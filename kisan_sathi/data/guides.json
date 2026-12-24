@@ -1,0 +1,1343 @@
+[
+ {
+  "id": "wheat.sowing_time",
+  "crop": "wheat",
+  "topic": "sowing_time",
+  "title": {
+   "en": "When to sow wheat",
+   "hi": "गेहूं की बुवाई का समय",
+   "hinglish": "Gehun ki buvai ka samay"
+  },
+  "body": {
+   "en": "Irrigated timely sowing: western UP (except Jhansi division) 1 to 15 November, eastern UP 10 to 20 November. IIWBR's 2026 advice allows timely sowing up to 20 November. Sowing later lowers yield because heat arrives near maturity. If you are late, use a late-sown variety and finish by 25 December. After 25 December, use only very late sown varieties and expect a lower yield. Jhansi division falls in the central zone, so ask your KVK for its dates.",
+   "hi": "सिंचित गेहूं की समय पर बुवाई: पश्चिमी UP (झांसी मंडल छोड़कर) में 1 से 15 नवंबर, पूर्वी UP में 10 से 20 नवंबर। IIWBR की 2026 सलाह के अनुसार समय पर बुवाई 20 नवंबर तक हो सकती है। देर से बोने पर पकने के समय गर्मी पड़ने से उपज घटती है। देर हो जाए तो पछेती किस्म लें और 25 दिसंबर तक बुवाई पूरी करें। 25 दिसंबर के बाद केवल बहुत देर वाली किस्में लें, उपज कम मिलेगी। झांसी मंडल मध्य क्षेत्र में आता है, वहां की तारीख KVK से पूछें।"
+  },
+  "aliases": [
+   "wheat sowing time",
+   "when to sow wheat",
+   "gehu ki buvai",
+   "gehun bone ka samay",
+   "gehu kab boye",
+   "wheat ki bijai",
+   "late sowing wheat",
+   "pachheti buvai",
+   "der se gehu",
+   "November buvai",
+   "December me gehu",
+   "गेहूं की बुवाई",
+   "बुवाई का समय",
+   "पछेती गेहूं"
+  ],
+  "source": {
+   "title": "Wheat advisory 1-15 November 2026 and Pocket Guide (zone dates)",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2026/10/Advisory-1-15-Nov-2026.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Zone-wise date windows are from the IIWBR Pocket Guide https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf ; 25 December limit from https://iiwbr.org.in/wp-content/uploads/2026/12/Final-english-advisory-16-31-Dec-2026.pdf"
+ },
+ {
+  "id": "wheat.varieties",
+  "crop": "wheat",
+  "topic": "varieties",
+  "title": {
+   "en": "Wheat varieties for UP",
+   "hi": "UP के लिए गेहूं की किस्में",
+   "hinglish": "UP ke liye gehun ki kisme"
+  },
+  "body": {
+   "en": "Choose a variety for your zone and sowing date. Timely sown, western UP: DBW 187, DBW 222, HD 3406, HD 3386, PBW 826. Timely sown, eastern UP: DBW 187, DBW 222, DBW 386, PBW 826, HD 3411, HD 3086. Late sown, western UP: PBW 752, PBW 771, DBW 173, HD 3059. Late sown, eastern UP: DBW 316, DBW 107, HD 3118, HI 1563. After 25 December: HD 3271, HI 1621, WR 544. Use certified seed. Do not grow varieties meant for other zones. Jhansi division needs central zone varieties.",
+   "hi": "अपने क्षेत्र और बुवाई की तारीख के अनुसार किस्म चुनें। समय पर बुवाई, पश्चिमी UP: DBW 187, DBW 222, HD 3406, HD 3386, PBW 826। समय पर बुवाई, पूर्वी UP: DBW 187, DBW 222, DBW 386, PBW 826, HD 3411, HD 3086। पछेती, पश्चिमी UP: PBW 752, PBW 771, DBW 173, HD 3059। पछेती, पूर्वी UP: DBW 316, DBW 107, HD 3118, HI 1563। 25 दिसंबर के बाद: HD 3271, HI 1621, WR 544। प्रमाणित बीज लें। दूसरे क्षेत्रों की किस्में न बोएं। झांसी मंडल के लिए मध्य क्षेत्र की किस्में चाहिए।"
+  },
+  "aliases": [
+   "wheat variety",
+   "best wheat variety",
+   "gehu ki kism",
+   "gehun ki variety",
+   "acchi variety",
+   "konsa beej",
+   "gehu ka beej",
+   "DBW 187",
+   "HD 3086",
+   "pachheti kism",
+   "late variety",
+   "high yield gehu",
+   "गेहूं की किस्म",
+   "उन्नत किस्म",
+   "कौन सा बीज"
+  ],
+  "source": {
+   "title": "Wheat advisory 16-31 December 2026 (with 1-15 and 16-30 November 2026)",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2026/12/Final-english-advisory-16-31-Dec-2026.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Timely sown lists are from https://iiwbr.org.in/wp-content/uploads/2026/10/Advisory-1-15-Nov-2026.pdf and https://iiwbr.org.in/wp-content/uploads/2026/11/Advisory-16-30-November-2026-english.pdf . Recommended lists change between seasons."
+ },
+ {
+  "id": "wheat.seed_rate_spacing",
+  "crop": "wheat",
+  "topic": "seed_rate_spacing",
+  "title": {
+   "en": "Seed rate, depth and spacing",
+   "hi": "बीज दर, गहराई और दूरी",
+   "hinglish": "Beej dar, gehrai aur doori"
+  },
+  "body": {
+   "en": "For timely sown irrigated wheat use 100 kg seed per hectare. For late sowing use 125 kg seed per hectare. Sow in lines with a seed drill, keeping rows 20-23 cm apart for timely sowing and 15-18 cm for late sowing. Place seed about 5 cm deep. Bold-seeded varieties may need more seed. Sow into moist soil so that the crop comes up evenly. Use clean, certified and treated seed. Fertilizer should be placed a little deeper than the seed.",
+   "hi": "सिंचित गेहूं की समय पर बुवाई में 100 kg बीज प्रति हेक्टेयर डालें। पछेती बुवाई में 125 kg बीज प्रति हेक्टेयर लें। सीड ड्रिल से कतारों में बोएं: समय पर बुवाई में कतार से कतार 20-23 cm और पछेती में 15-18 cm। बीज लगभग 5 cm गहरा डालें। मोटे दाने वाली किस्मों में अधिक बीज लग सकता है। नम मिट्टी में बोएं ताकि जमाव एक समान हो। साफ, प्रमाणित और उपचारित बीज लें। खाद को बीज से थोड़ा गहरा डालें।"
+  },
+  "aliases": [
+   "seed rate wheat",
+   "beej dar",
+   "gehu ka beej kitna",
+   "kitna beej dale",
+   "per bigha beej",
+   "per acre seed",
+   "line to line doori",
+   "row spacing",
+   "seed depth",
+   "beej ki gehrai",
+   "seed drill",
+   "बीज दर",
+   "कितना बीज",
+   "कतार की दूरी"
+  ],
+  "source": {
+   "title": "Wheat package of practices",
+   "publisher": "Vikaspedia (Government of India)",
+   "url": "https://en.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/cereals-and-millets/wheat",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Seed rates match IIWBR advisories https://iiwbr.org.in/wp-content/uploads/2026/10/Advisory-1-15-Nov-2026.pdf and https://iiwbr.org.in/wp-content/uploads/2026/12/Final-english-advisory-16-31-Dec-2026.pdf . Depth is given there as 5 plus or minus 2 cm."
+ },
+ {
+  "id": "wheat.seed_treatment",
+  "crop": "wheat",
+  "topic": "seed_treatment",
+  "title": {
+   "en": "Wheat seed treatment",
+   "hi": "गेहूं का बीज उपचार",
+   "hinglish": "Gehun ka beej upchar"
+  },
+  "body": {
+   "en": "Treat seed before sowing. Against termites: chlorpyrifos 20 EC, 4.5 ml per kg seed. Against loose smut: carboxin 75 WP 2.5 g per kg seed, or tebuconazole 2DS 1.25 g per kg seed. A lower-chemical option for smut: Trichoderma viride 4 g per kg seed 72 hours before sowing, then carboxin 75 WP 1.25 g per kg seed 24 hours before sowing. Wear gloves and a mask. Never eat treated seed or feed it to animals. Follow the label.",
+   "hi": "बुवाई से पहले बीज उपचार करें। दीमक के लिए: chlorpyrifos 20 EC, 4.5 ml प्रति kg बीज। खुला कंडुआ के लिए: carboxin 75 WP 2.5 g प्रति kg बीज, या tebuconazole 2DS 1.25 g प्रति kg बीज। कंडुआ के लिए कम रसायन वाला तरीका: बुवाई से 72 घंटे पहले Trichoderma viride 4 g प्रति kg बीज, फिर 24 घंटे पहले carboxin 75 WP 1.25 g प्रति kg बीज। दस्ताने और मास्क पहनें। उपचारित बीज न खाएं, न पशुओं को खिलाएं। लेबल के निर्देश मानें।"
+  },
+  "aliases": [
+   "seed treatment",
+   "beej upchar",
+   "beej shodhan",
+   "bij upchar",
+   "gehu ka beej upchar",
+   "dawa beej me",
+   "carboxin",
+   "chlorpyrifos seed",
+   "trichoderma",
+   "vitavax",
+   "बीज उपचार",
+   "बीज शोधन",
+   "बीज में दवा"
+  ],
+  "source": {
+   "title": "Wheat Cultivation in India: Pocket Guide; advisory 16-30 November 2026",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Termite dose is from https://iiwbr.org.in/wp-content/uploads/2026/11/Advisory-16-30-November-2026-english.pdf . The smut doses are from an older pocket guide; Vikaspedia gives 1.0 g/kg for tebuconazole 2DS. Gloves, mask and not eating treated seed are general safety practice. Banned list checked: https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf"
+ },
+ {
+  "id": "wheat.soil_preparation",
+  "crop": "wheat",
+  "topic": "soil_preparation",
+  "title": {
+   "en": "Field preparation for wheat",
+   "hi": "गेहूं के लिए खेत की तैयारी",
+   "hinglish": "Gehun ke liye khet ki taiyari"
+  },
+  "body": {
+   "en": "Plough once with a soil-turning plough, then 2-3 times with a disc harrow or cultivator. Break clods, level the field and make the soil fine and firm; laser levelling helps save water. Sow with enough soil moisture. After paddy, do not burn stubble. You can sow directly with a Happy Seeder or Super Seeder type machine where residue is spread evenly. If you mix stubble into the soil, add 20-25 kg urea per hectare at the first ploughing to help it rot.",
+   "hi": "पहली जुताई मिट्टी पलटने वाले हल से करें, फिर 2-3 बार डिस्क हैरो या कल्टीवेटर चलाएं। ढेले तोड़ें, खेत समतल करें और मिट्टी भुरभुरी बनाएं; लेजर लेवलर से पानी बचता है। पर्याप्त नमी में बुवाई करें। धान के बाद पराली न जलाएं। पराली खेत में बराबर फैली हो तो Happy Seeder या Super Seeder जैसी मशीन से सीधी बुवाई कर सकते हैं। पराली मिट्टी में मिलाएं तो सड़ाने के लिए पहली जुताई में 20-25 kg यूरिया प्रति हेक्टेयर डालें।"
+  },
+  "aliases": [
+   "field preparation",
+   "khet ki taiyari",
+   "jutai",
+   "gehu ke liye khet",
+   "parali",
+   "stubble",
+   "happy seeder",
+   "super seeder",
+   "zero tillage",
+   "laser leveller",
+   "dhan ke baad gehu",
+   "खेत की तैयारी",
+   "जुताई",
+   "पराली"
+  ],
+  "source": {
+   "title": "Gehun ki kheti (source: KVK Sitapur)",
+   "publisher": "Vikaspedia (Government of India)",
+   "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/91593e93094d92f92a94d93092393e93293f92f94b902-91593e-938902915941932/90592893e91c/93093e91c94d92f94b902-92e947902-90592893e91c/90992494d92493092a94d930926947936/%E0%A4%97%E0%A5%87%E0%A4%B9%E0%A5%82%E0%A4%81-%E0%A4%95%E0%A5%80-%E0%A4%96%E0%A5%87%E0%A4%A4%E0%A5%80?lgn=hi",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Stubble and Happy Seeder advice also in https://iiwbr.org.in/wp-content/uploads/2026/10/Advisory-1-15-Nov-2026.pdf"
+ },
+ {
+  "id": "wheat.fertilizer",
+  "crop": "wheat",
+  "topic": "fertilizer",
+  "title": {
+   "en": "Fertilizer for wheat",
+   "hi": "गेहूं में खाद और उर्वरक",
+   "hinglish": "Gehun me khad aur urea"
+  },
+  "body": {
+   "en": "Use a soil test if you can. General dose for timely sown irrigated wheat in UP plains: 150 kg nitrogen, 60 kg phosphorus (P2O5) and 40 kg potash (K2O) per hectare. For late sowing: 120:60:40 kg per hectare. These are nutrient amounts, not bags of fertilizer. At sowing give one third of the nitrogen and all phosphorus and potash. Give the rest of the nitrogen in two equal parts at the first and second irrigation. Where zinc is deficient, add 25 kg zinc sulphate per hectare.",
+   "hi": "हो सके तो मिट्टी जांच के अनुसार खाद डालें। UP के मैदान में समय पर बोए सिंचित गेहूं की सामान्य मात्रा: 150 kg नाइट्रोजन, 60 kg फास्फोरस (P2O5) और 40 kg पोटाश (K2O) प्रति हेक्टेयर। पछेती बुवाई में 120:60:40 kg प्रति हेक्टेयर। ये पोषक तत्व की मात्रा है, खाद की बोरी की नहीं। बुवाई पर एक तिहाई नाइट्रोजन और पूरा फास्फोरस व पोटाश दें। बाकी नाइट्रोजन दो बराबर भागों में पहली और दूसरी सिंचाई पर दें। जिंक की कमी हो तो 25 kg जिंक सल्फेट प्रति हेक्टेयर डालें।"
+  },
+  "aliases": [
+   "fertilizer dose",
+   "khad ki matra",
+   "urea kab dale",
+   "urea kitna",
+   "DAP kitna",
+   "potash",
+   "NPK",
+   "gehu me khad",
+   "gehun me urea",
+   "zinc sulphate",
+   "top dressing",
+   "peeli patti khad",
+   "खाद",
+   "यूरिया",
+   "डीएपी"
+  ],
+  "source": {
+   "title": "Wheat advisory 1-15 November 2026",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2026/10/Advisory-1-15-Nov-2026.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Late-sown dose from https://iiwbr.org.in/wp-content/uploads/2026/12/Final-english-advisory-16-31-Dec-2026.pdf ; zinc from https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf . Jhansi division (central zone) dose is 120:60:40 for timely sowing."
+ },
+ {
+  "id": "wheat.irrigation",
+  "crop": "wheat",
+  "topic": "irrigation",
+  "title": {
+   "en": "Irrigating wheat",
+   "hi": "गेहूं में सिंचाई",
+   "hinglish": "Gehun me sinchai"
+  },
+  "body": {
+   "en": "Give the first irrigation 20-25 days after sowing, at crown root initiation. This stage and flowering are the most critical. Wheat usually needs 4-6 irrigations: around 21, 45, 65, 85, 105 and 120 days after sowing, adjusted for soil and rain. If you have only one irrigation, give it at the 20-25 day stage. Check the weather and do not irrigate just before expected rain. Near maturity, irrigate lightly when wind is low to avoid lodging.",
+   "hi": "पहली सिंचाई बुवाई के 20-25 दिन बाद, ताज मूल (CRI) अवस्था पर करें। यह अवस्था और फूल आने का समय सबसे जरूरी हैं। गेहूं को आमतौर पर 4-6 सिंचाई चाहिए: बुवाई के लगभग 21, 45, 65, 85, 105 और 120 दिन बाद, मिट्टी और बारिश के अनुसार बदलें। केवल एक सिंचाई का पानी हो तो 20-25 दिन वाली अवस्था पर दें। मौसम देखें, बारिश की संभावना हो तो सिंचाई न करें। पकने के समय कम हवा में हल्की सिंचाई करें ताकि फसल न गिरे।"
+  },
+  "aliases": [
+   "irrigation wheat",
+   "sinchai",
+   "gehu me pani",
+   "pehla pani",
+   "pani kab de",
+   "CRI stage",
+   "kitni sinchai",
+   "paani lagana",
+   "pala se bachav",
+   "frost",
+   "सिंचाई",
+   "पहला पानी",
+   "गेहूं में पानी"
+  ],
+  "source": {
+   "title": "Wheat Cultivation in India: Pocket Guide",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "First irrigation and rain advice also in https://iiwbr.org.in/wp-content/uploads/2026/12/Final-english-advisory-16-31-Dec-2026.pdf ; low-wind advice in https://iiwbr.org.in/wp-content/uploads/2026/03/Advisory.pdf"
+ },
+ {
+  "id": "wheat.weeds",
+  "crop": "wheat",
+  "topic": "weeds",
+  "title": {
+   "en": "Weed control in wheat",
+   "hi": "गेहूं में खरपतवार नियंत्रण",
+   "hinglish": "Gehun me kharpatwar niyantran"
+  },
+  "body": {
+   "en": "Spray when weeds are small, about 35 days after sowing. Narrow-leaf weeds such as mandusi or wild oat: clodinafop 15 WP 160 g per acre, or pinoxaden 5 EC 400 ml per acre. Broad-leaf weeds: 2,4-D 500 ml per acre, or metsulfuron 20 WP 8 g per acre. Use 120-150 litres water per acre with a flat fan nozzle. Do not mix grass killers with 2,4-D or metsulfuron; spray them separately. Change the herbicide group between years. Follow the label.",
+   "hi": "खरपतवार छोटे हों तब, बुवाई के लगभग 35 दिन बाद छिड़काव करें। संकरी पत्ती वाले (मंडूसी, जंगली जई): clodinafop 15 WP 160 g प्रति एकड़, या pinoxaden 5 EC 400 ml प्रति एकड़। चौड़ी पत्ती वाले: 2,4-D 500 ml प्रति एकड़, या metsulfuron 20 WP 8 g प्रति एकड़। 120-150 लीटर पानी प्रति एकड़ लें और फ्लैट फैन नोजल लगाएं। घास वाली दवा को 2,4-D या metsulfuron के साथ न मिलाएं, अलग-अलग छिड़कें। हर साल दवा का समूह बदलें। लेबल के निर्देश मानें।"
+  },
+  "aliases": [
+   "weeds wheat",
+   "kharpatwar",
+   "gehu me ghas",
+   "mandusi",
+   "gulli danda",
+   "kanki",
+   "jangli jai",
+   "bathua",
+   "chaudi patti",
+   "herbicide",
+   "kharpatwar nashak",
+   "2,4-D",
+   "clodinafop",
+   "खरपतवार",
+   "गेहूं में घास",
+   "मंडूसी",
+   "बथुआ"
+  ],
+  "source": {
+   "title": "Wheat advisory 16-31 December 2026",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2026/12/Final-english-advisory-16-31-Dec-2026.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Mixing and nozzle advice from https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf . 2,4-D formulation strength was not recorded; check the label. None of these are on the CIBRC banned list for wheat: https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf"
+ },
+ {
+  "id": "wheat.rust",
+  "crop": "wheat",
+  "topic": "rust",
+  "title": {
+   "en": "Yellow rust of wheat",
+   "hi": "गेहूं का पीला रतुआ",
+   "hinglish": "Gehun ka peela ratua"
+  },
+  "body": {
+   "en": "Yellow (stripe) rust shows as yellow stripes on the upper side of leaves, with yellow powder that rubs off and falls. Leaves can also turn yellow from waterlogging or nutrient shortage, so confirm with your KVK. If it is rust, spray propiconazole 25 EC at 1 ml per litre water: 200 ml in 200 litres per acre. Spray in clear weather, not during rain, fog or heavy dew. Watch fields under poplar trees closely. Next season grow resistant varieties. Follow the label.",
+   "hi": "पीला (धारीदार) रतुआ में पत्ती की ऊपरी सतह पर पीली धारियां बनती हैं और पीला पाउडर झड़ता है। जलभराव या पोषक तत्व की कमी से भी पत्ते पीले होते हैं, इसलिए KVK से पुष्टि करें। रतुआ हो तो propiconazole 25 EC 1 ml प्रति लीटर पानी की दर से छिड़कें: 200 ml दवा 200 लीटर पानी में प्रति एकड़। साफ मौसम में छिड़कें, बारिश, कोहरे या भारी ओस में नहीं। पॉपलर पेड़ों के नीचे के खेत पर खास नजर रखें। अगले मौसम रोगरोधी किस्म बोएं। लेबल के निर्देश मानें।"
+  },
+  "aliases": [
+   "yellow rust",
+   "stripe rust",
+   "peela ratua",
+   "pila ratua",
+   "gerui",
+   "ratua rog",
+   "patte pe peeli dhari",
+   "peela powder",
+   "patte pile",
+   "haldi jaisa powder",
+   "gehu ke patte peele",
+   "propiconazole",
+   "पीला रतुआ",
+   "गेरुई",
+   "पत्ती पर पीली धारी",
+   "पत्ते पीले"
+  ],
+  "source": {
+   "title": "Wheat advisory 16-31 December 2026",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2026/12/Final-english-advisory-16-31-Dec-2026.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Symptoms from Vikaspedia: https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/93892e92894d93593f924-91594091f-92a94d93092c902927928/%E0%A4%97%E0%A5%87%E0%A4%B9%E0%A5%82%E0%A4%81-%E0%A4%95%E0%A5%87-%E0%A4%B0%E0%A5%8B%E0%A4%97/%E0%A4%97%E0%A5%87%E0%A4%B9%E0%A5%82%E0%A4%82-%E0%A4%95%E0%A5%87-%E0%A4%B0%E0%A5%8B%E0%A4%97%E0%A5%8B%E0%A4%82-%E0%A4%95%E0%A5%80-%E0%A4%AA%E0%A4%B9%E0%A4%9A%E0%A4%BE%E0%A4%A8-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%A3?lgn=hi ; poplar advice from https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+ },
+ {
+  "id": "wheat.aphids",
+  "crop": "wheat",
+  "topic": "aphids",
+  "title": {
+   "en": "Aphids in wheat",
+   "hi": "गेहूं में माहू (चेपा)",
+   "hinglish": "Gehun me mahu (chepa)"
+  },
+  "body": {
+   "en": "Aphids are tiny insects that suck sap from leaves, stems and filling grains; affected leaves turn pale and wilt. They often start on the field border. Count aphids on several tillers. Only when the average reaches 10-15 aphids per tiller, spray quinalphos 25 EC, 400 ml in 200-250 litres water per acre. If only the borders are infested, check there first and do not spray without need, because ladybird beetles eat aphids. Follow the label.",
+   "hi": "माहू (चेपा) छोटे कीट हैं जो पत्तियों, तने और भरते दानों का रस चूसते हैं; पत्तियां फीकी होकर मुरझाती हैं। ये अक्सर खेत की मेड़ की तरफ से शुरू होते हैं। कई कल्लों पर कीट गिनें। औसत 10-15 माहू प्रति कल्ला होने पर ही quinalphos 25 EC, 400 ml दवा 200-250 लीटर पानी में प्रति एकड़ छिड़कें। केवल किनारों पर कीट हों तो पहले वहीं जांचें और बिना जरूरत दवा न छिड़कें, क्योंकि लेडीबर्ड भृंग माहू खाते हैं। लेबल के निर्देश मानें।"
+  },
+  "aliases": [
+   "aphid",
+   "mahu",
+   "maahu",
+   "chepa",
+   "mahoo keet",
+   "chota hara keet",
+   "kale keede bali par",
+   "ras chusne wala keet",
+   "bali par keede",
+   "chipchipa patta",
+   "quinalphos",
+   "माहू",
+   "चेपा",
+   "बाली पर कीड़े"
+  ],
+  "source": {
+   "title": "Wheat advisory 16-28 February 2026",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2026/02/Advisory-Feb-16-282026.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Sap-sucking symptoms from ICAR Journal of Wheat Research: https://epubs.icar.org.in/index.php/JWR/article/view/100185/42049 (read as search excerpt). Quinalphos is not banned for wheat: https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf"
+ },
+ {
+  "id": "wheat.termites",
+  "crop": "wheat",
+  "topic": "termites",
+  "title": {
+   "en": "Termites in wheat",
+   "hi": "गेहूं में दीमक",
+   "hinglish": "Gehun me deemak"
+  },
+  "body": {
+   "en": "Termite-hit plants dry up and pull out easily; damage later in the season can give white ears. Prevent it by treating seed with chlorpyrifos 20 EC at 4.5 ml per kg seed. In a standing crop, only if needed, mix 3 litres chlorpyrifos 20 EC in 50 kg soil for one hectare and broadcast it when the soil is moist, usually 3-4 days after irrigation. Do not apply it on dry soil. Wear gloves and follow the label.",
+   "hi": "दीमक लगे पौधे सूख जाते हैं और आसानी से उखड़ आते हैं; बाद की अवस्था में नुकसान से सफेद बालियां आ सकती हैं। बचाव के लिए बीज को chlorpyrifos 20 EC 4.5 ml प्रति kg बीज से उपचारित करें। खड़ी फसल में जरूरत हो तभी 3 लीटर chlorpyrifos 20 EC को 50 kg मिट्टी में मिलाकर एक हेक्टेयर में बिखेरें, जब खेत में नमी हो, आमतौर पर सिंचाई के 3-4 दिन बाद। सूखी मिट्टी में न डालें। दस्ताने पहनें और लेबल के निर्देश मानें।"
+  },
+  "aliases": [
+   "termite",
+   "deemak",
+   "dimak",
+   "diamak",
+   "udai",
+   "paudhe sukh rahe",
+   "paudha aasani se ukhad jata",
+   "safed bali",
+   "jad kha raha keeda",
+   "gehu me deemak",
+   "chlorpyrifos",
+   "दीमक",
+   "पौधे सूख रहे",
+   "जड़ में कीड़ा"
+  ],
+  "source": {
+   "title": "Wheat Cultivation in India: Pocket Guide",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Seed treatment dose from https://iiwbr.org.in/wp-content/uploads/2026/11/Advisory-16-30-November-2026-english.pdf . Symptoms from Vikaspedia IPM page (read as search excerpt): https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-cerels/ipm-strategies-for-wheat/wheat-insect-mites-and-nematode-pests-management?lgn=en . Chlorpyrifos is banned only on ber, citrus and tobacco: https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf"
+ },
+ {
+  "id": "wheat.loose_smut",
+  "crop": "wheat",
+  "topic": "loose_smut",
+  "title": {
+   "en": "Loose smut of wheat",
+   "hi": "गेहूं का खुला कंडुआ",
+   "hinglish": "Gehun ka khula kandua"
+  },
+  "body": {
+   "en": "Loose smut is seen at heading: ears carry black powder instead of grain, and wind spreads it to healthy ears. It comes through infected seed, so spraying at this stage will not cure it. Cut smutted ears early, before they open fully, put them in a bag and destroy them. Do not keep seed from that field. Next season use certified seed treated with carboxin 75 WP 2.5 g per kg seed or tebuconazole 2DS 1.25 g per kg seed. Follow the label.",
+   "hi": "खुला कंडुआ बाली निकलने पर दिखता है: बाली में दाने की जगह काला पाउडर होता है, जो हवा से स्वस्थ बालियों तक फैलता है। यह संक्रमित बीज से आता है, इसलिए इस समय छिड़काव से ठीक नहीं होता। रोगी बालियों को पूरी तरह खुलने से पहले काटें, थैली में रखें और नष्ट करें। उस खेत का बीज न रखें। अगले मौसम प्रमाणित बीज को carboxin 75 WP 2.5 g प्रति kg बीज या tebuconazole 2DS 1.25 g प्रति kg बीज से उपचारित करें। लेबल के निर्देश मानें।"
+  },
+  "aliases": [
+   "loose smut",
+   "khula kandua",
+   "kandwa",
+   "kanduwa rog",
+   "kali bali",
+   "bali me kala powder",
+   "kala churna",
+   "dana nahi bana kali bali",
+   "smut",
+   "कंडुआ",
+   "खुला कंडुआ",
+   "काली बाली",
+   "बाली में काला पाउडर"
+  ],
+  "source": {
+   "title": "Wheat Cultivation in India: Pocket Guide",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Symptoms and roguing from the Vikaspedia wheat disease page (see wheat.rust notes). Not keeping seed from an affected field follows from the disease being seed-borne."
+ },
+ {
+  "id": "wheat.heat_stress",
+  "crop": "wheat",
+  "topic": "heat_stress",
+  "title": {
+   "en": "Heat stress in wheat",
+   "hi": "गेहूं पर गर्मी का असर",
+   "hinglish": "Gehun par garmi ka asar"
+  },
+  "body": {
+   "en": "A sharp rise in temperature around flowering and grain filling can reduce grain weight. Keep the field moist with a light irrigation in the evening when wind is low. If temperature stays high for more than 3 days, spray muriate of potash 0.2% (400 g in 200 litres water) or potassium nitrate 2% (4 kg in 200 litres water). IIWBR advises two sprays, at boot leaf and after flowering. Timely sowing is the best protection. Purple or black glume colour from heat needs no spray.",
+   "hi": "फूल आने और दाना भरने के समय तापमान तेजी से बढ़े तो दाने का वजन घट सकता है। कम हवा में शाम को हल्की सिंचाई करके खेत में नमी रखें। तापमान 3 दिन से अधिक ऊंचा रहे तो muriate of potash 0.2% (400 g को 200 लीटर पानी में) या potassium nitrate 2% (4 kg को 200 लीटर पानी में) छिड़कें। IIWBR दो छिड़काव की सलाह देता है: बूट लीफ अवस्था और फूल आने के बाद। समय पर बुवाई सबसे अच्छा बचाव है। गर्मी से बाली के छिलके का बैंगनी या काला रंग हो तो छिड़काव की जरूरत नहीं।"
+  },
+  "aliases": [
+   "heat stress",
+   "terminal heat",
+   "garmi se gehu",
+   "dana sikud gaya",
+   "dana patla",
+   "tapman badh gaya",
+   "loo",
+   "march ki garmi",
+   "potash spray",
+   "MOP spray",
+   "गर्मी",
+   "तापमान बढ़ना",
+   "दाना सिकुड़ना"
+  ],
+  "source": {
+   "title": "Wheat advisories 16-31 March 2026 and 16-28 February 2026",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2026/03/Advisory.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Spray timing from https://iiwbr.org.in/wp-content/uploads/2026/02/Advisory-Feb-16-282026.pdf . The advisory gives spray water as 200 litres without stating the area."
+ },
+ {
+  "id": "wheat.harvest_storage",
+  "crop": "wheat",
+  "topic": "harvest_storage",
+  "title": {
+   "en": "Harvest and storage of wheat",
+   "hi": "गेहूं की कटाई और भंडारण",
+   "hinglish": "Gehun ki katai aur bhandaran"
+  },
+  "body": {
+   "en": "Harvest when grains feel hard between your teeth. For combine harvesting, grain moisture of 12-13% is advised. Dry hand-cut bundles 3-4 days before threshing. Before storage clean the grain and dry it below 10% moisture. Use clean, dry, insect-free bins or bags; keep bags on wooden pallets away from walls. Do not mix new grain with old. If insects appear, get fumigation done only by a licensed pest control operator. Do not burn stubble after harvest.",
+   "hi": "दांत से दबाने पर दाना सख्त लगे तो कटाई करें। कंबाइन से कटाई के लिए दाने में 12-13% नमी की सलाह है। हाथ से कटे गट्ठर थ्रेशिंग से पहले 3-4 दिन सुखाएं। भंडारण से पहले अनाज साफ करें और 10% से कम नमी तक सुखाएं। साफ, सूखी, कीट रहित कोठी या बोरी लें; बोरियां दीवार से हटाकर लकड़ी के तख्तों पर रखें। नया अनाज पुराने में न मिलाएं। कीड़े लगें तो धूम्रीकरण केवल लाइसेंस वाले पेस्ट कंट्रोल ऑपरेटर से कराएं। कटाई के बाद पराली न जलाएं।"
+  },
+  "aliases": [
+   "harvest wheat",
+   "katai",
+   "gehu ki katai",
+   "bhandaran",
+   "anaj store karna",
+   "ghun",
+   "anaj me keede",
+   "storage moisture",
+   "nami",
+   "combine",
+   "thresher",
+   "कटाई",
+   "भंडारण",
+   "घुन",
+   "अनाज में कीड़े"
+  ],
+  "source": {
+   "title": "Wheat advisory 1-15 April 2026",
+   "publisher": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR), Karnal",
+   "url": "https://iiwbr.org.in/wp-content/uploads/2026/03/Advisory-April-1-152026.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Teeth test and bundle drying from https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf (which gives below 12% for storage; the newer advisory's 10% is used). Aluminium phosphide is restricted: https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf"
+ },
+ {
+  "id": "potato.sowing_time",
+  "crop": "potato",
+  "topic": "sowing_time",
+  "title": {
+   "en": "Potato planting time",
+   "hi": "आलू बुवाई का समय",
+   "hinglish": "Aloo ki buvai ka samay"
+  },
+  "body": {
+   "en": "In Uttar Pradesh, plant the early potato crop from mid-September to the first week of October. Plant the main crop after mid-October, without delaying it much. Potato grows well with day temperatures of 25-30°C, and tubers bulk best at 15-20°C. If the field lacks moisture, give a pre-sowing irrigation (palewa) before planting. Very warm weather at tuber formation stops tubers from forming.",
+   "hi": "उत्तर प्रदेश में आलू की अगेती फसल की बुवाई मध्य सितम्बर से अक्टूबर के पहले सप्ताह तक करें। मुख्य फसल मध्य अक्टूबर के बाद बोएं और ज्यादा देर न करें। पौधे की बढ़वार के लिए दिन का तापमान 25-30°C और कंद बढ़ने के लिए 15-20°C अच्छा रहता है। खेत में नमी कम हो तो बुवाई से पहले पलेवा करें। कंद बनते समय ज्यादा गर्मी होने पर कंद बनना रुक जाता है।"
+  },
+  "aliases": [
+   "aloo buvai",
+   "aloo kab boye",
+   "aloo lagane ka time",
+   "आलू की बुवाई",
+   "आलू कब लगाएं",
+   "बोआई का समय",
+   "potato sowing date",
+   "planting time",
+   "agaiti aloo",
+   "अगेती आलू",
+   "pachheti aloo",
+   "पछेती बुवाई",
+   "aalu bovai",
+   "alu ki bijai",
+   "october mein aloo",
+   "palewa"
+  ],
+  "source": {
+   "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
+   "publisher": "Vikaspedia; content credited to the Department of Agriculture, Uttar Pradesh",
+   "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/91593e93094d92f92a94d93092393e93293f92f94b902-91593e-938902915941932/90992694d92f93e92893f915940-92b938932947902/%E0%A4%86%E0%A4%B2%E0%A5%82-%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A4%A8-%E0%A4%95%E0%A5%80-%E0%A4%A4%E0%A4%95%E0%A4%A8%E0%A5%80%E0%A4%95%E0%A5%80?lgn=hi",
+   "accessed": "2026-12-23"
+  },
+  "notes": "ICAR-CPRI's 'Potato at a Glance' (Indian Horticulture Nov-Dec 2019) gives 2nd week of October onward for the north-central plains of UP."
+ },
+ {
+  "id": "potato.varieties",
+  "crop": "potato",
+  "topic": "varieties",
+  "title": {
+   "en": "Potato varieties for UP",
+   "hi": "उत्तर प्रदेश के लिए आलू की किस्में",
+   "hinglish": "UP ke liye aloo ki kismein"
+  },
+  "body": {
+   "en": "Choose by season. Early crop: Kufri Pukhraj, Surya, Khyati and Ashoka (60-75 days) or Kufri Chandramukhi (80-90 days). Main crop (90-110 days): Kufri Bahar, Anand, Badshah, Sindhuri, Lalima and Sadabahar. For chips and processing: Kufri Chipsona-1, Chipsona-3, Chipsona-4 and Frysona (100-120 days). Buy healthy seed from a reliable source, and ask your KVK which variety suits your district and market.",
+   "hi": "फसल के समय के अनुसार किस्म चुनें। अगेती फसल: कुफरी पुखराज, सूर्या, ख्याति और अशोका (60-75 दिन) या कुफरी चन्द्रमुखी (80-90 दिन)। मुख्य फसल (90-110 दिन): कुफरी बहार, आनन्द, बादशाह, सिन्दूरी, लालिमा और सदाबहार। चिप्स और प्रसंस्करण के लिए: कुफरी चिप्सोना-1, चिप्सोना-3, चिप्सोना-4 और फ्राईसोना (100-120 दिन)। भरोसेमंद जगह से स्वस्थ बीज लें और अपने जिले व बाजार के लिए सही किस्म KVK से पूछें।"
+  },
+  "aliases": [
+   "aloo ki kism",
+   "aloo variety",
+   "आलू की किस्में",
+   "आलू की प्रजाति",
+   "kufri",
+   "कुफरी",
+   "pukhraj",
+   "पुखराज",
+   "chipsona",
+   "चिप्सोना",
+   "kufri bahar",
+   "chandramukhi",
+   "चन्द्रमुखी",
+   "sindhuri",
+   "lal aloo",
+   "best potato variety",
+   "chips wala aloo",
+   "jaldi pakne wala aloo"
+  ],
+  "source": {
+   "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
+   "publisher": "Vikaspedia; content credited to the Department of Agriculture, Uttar Pradesh",
+   "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/91593e93094d92f92a94d93092393e93293f92f94b902-91593e-938902915941932/90992694d92f93e92893f915940-92b938932947902/%E0%A4%86%E0%A4%B2%E0%A5%82-%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A4%A8-%E0%A4%95%E0%A5%80-%E0%A4%A4%E0%A4%95%E0%A4%A8%E0%A5%80%E0%A4%95%E0%A5%80?lgn=hi",
+   "accessed": "2026-12-23"
+  },
+  "notes": "UP department list; maturity days as stated there. Newer ICAR-CPRI releases exist (e.g. Kufri Mohan, Kufri Tejas, Kufri Ratan) and are not listed in this source."
+ },
+ {
+  "id": "potato.seed_tubers",
+  "crop": "potato",
+  "topic": "seed_tubers",
+  "title": {
+   "en": "Seed potato selection and rate",
+   "hi": "आलू का बीज चयन और बीज दर",
+   "hinglish": "Aloo ka beej aur beej dar"
+  },
+  "body": {
+   "en": "Use healthy seed tubers of 30-55 mm diameter that have sprouted. About 30-35 quintals of seed are needed per hectare (roughly 12-14 quintals per acre). The UP Horticulture Department distributes foundation seed to farmers; such seed can be reused for 3-4 years. Keep only disease-free tubers, and do not plant rotten, scabbed or cracked ones. Choose the variety to match your early, main or late crop.",
+   "hi": "30-55 mm व्यास के स्वस्थ और अंकुरित बीज आलू लगाएं। एक हेक्टेयर में लगभग 30-35 कुन्तल बीज लगता है (करीब 12-14 कुन्तल प्रति एकड़)। उत्तर प्रदेश का उद्यान विभाग किसानों को आधारीय बीज देता है, जिसे 3-4 साल तक इस्तेमाल किया जा सकता है। केवल रोगमुक्त कंद रखें; सड़े, पपड़ी वाले या फटे कंद न लगाएं। किस्म अपनी अगेती, मुख्य या पिछेती फसल के हिसाब से चुनें।"
+  },
+  "aliases": [
+   "aloo ka beej",
+   "beej aalu",
+   "आलू का बीज",
+   "बीज कंद",
+   "seed potato",
+   "seed rate",
+   "बीज दर",
+   "kitna beej lagta hai",
+   "beej ki matra",
+   "ankurit aloo",
+   "अंकुरित आलू",
+   "kand",
+   "कंद",
+   "chitting",
+   "certified seed",
+   "aadhari beej",
+   "cold store wala beej"
+  ],
+  "source": {
+   "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
+   "publisher": "Vikaspedia; content credited to the Department of Agriculture, Uttar Pradesh",
+   "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/91593e93094d92f92a94d93092393e93293f92f94b902-91593e-938902915941932/90992694d92f93e92893f915940-92b938932947902/%E0%A4%86%E0%A4%B2%E0%A5%82-%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A4%A8-%E0%A4%95%E0%A5%80-%E0%A4%A4%E0%A4%95%E0%A4%A8%E0%A5%80%E0%A4%95%E0%A5%80?lgn=hi",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Per acre figure converted from 30-35 q/ha (1 ha = 2.47 acre). The sentence about rejecting rotten, scabbed or cracked tubers is general good practice added here; the source only asks for healthy sprouted seed. ICAR-CPRI's bulletin adds: take seed out of cold store 10-15 days before planting and keep it in diffused light to sprout."
+ },
+ {
+  "id": "potato.spacing_soil",
+  "crop": "potato",
+  "topic": "spacing_soil",
+  "title": {
+   "en": "Soil, field preparation and spacing",
+   "hi": "मिट्टी, खेत की तैयारी और पौध दूरी",
+   "hinglish": "Mitti, khet ki taiyari aur doori"
+  },
+  "body": {
+   "en": "Potato does best in loamy or sandy loam soil. Plough and level the field so the soil is loose and fine. Plant seed tubers of about 30-35 g on ridges with 60 cm between rows and 20 cm between plants. Place tubers about 10 cm deep and cover them well. Good earthing up and ridges protect tubers from pests and greening. Mix 20-25 tonnes of farmyard manure per hectare before planting.",
+   "hi": "आलू के लिए दोमट या बलुई दोमट मिट्टी सबसे अच्छी है। खेत जोतकर और समतल करके मिट्टी भुरभुरी बनाएं। लगभग 30-35 ग्राम के बीज कंद मेड़ों पर लगाएं: कतार से कतार 60 सेमी और पौधे से पौधा 20 सेमी। कंद लगभग 10 सेमी गहराई पर रखकर अच्छी तरह ढकें। अच्छी मेड़ और मिट्टी चढ़ाने से कंद कीटों और हरेपन से बचते हैं। बुवाई से पहले प्रति हेक्टेयर 20-25 टन गोबर की खाद मिलाएं।"
+  },
+  "aliases": [
+   "aloo ki doori",
+   "line se line doori",
+   "podhe se podhe doori",
+   "पौधों की दूरी",
+   "कतार की दूरी",
+   "spacing",
+   "aloo ke liye mitti",
+   "आलू के लिए मिट्टी",
+   "khet ki taiyari",
+   "खेत की तैयारी",
+   "balui domat",
+   "दोमट",
+   "med banana",
+   "ridge",
+   "गहराई",
+   "soil for potato"
+  ],
+  "source": {
+   "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
+   "publisher": "Indian Council of Agricultural Research (ICAR)",
+   "url": "https://icar.org.in/sites/default/files/2022-06/IH-November-December-2019.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Spacing, tuber weight, soil and FYM from 'Potato at a Glance'; 10 cm depth from the drip trial and tuber-moth advice in the same issue. The UP department page gives soil pH 6-8 while ICAR gives 5.8-6.6. CPRI's organic bulletin uses 67.5 cm rows and 8-10 cm depth."
+ },
+ {
+  "id": "potato.fertilizer",
+  "crop": "potato",
+  "topic": "fertilizer",
+  "title": {
+   "en": "Potato fertilizer dose",
+   "hi": "आलू में खाद और उर्वरक",
+   "hinglish": "Aloo mein khad aur urvarak"
+  },
+  "body": {
+   "en": "General dose per hectare: 180 kg N, 80 kg P2O5, 100 kg K2O; change it as your soil test says. One option per hectare at planting: DAP 174 kg, urea 128 kg, muriate of potash 167 kg; then urea 196 kg at earthing up. Per acre: DAP about 70 kg, urea 52 kg, potash 68 kg, then urea 79 kg. Add 15-30 tonnes rotted farmyard manure per hectare if no green manure was grown.",
+   "hi": "प्रति हेक्टेयर सामान्य मात्रा: 180 किग्रा नाइट्रोजन, 80 किग्रा फास्फोरस (P2O5), 100 किग्रा पोटाश (K2O); मिट्टी जांच के अनुसार घटाएं-बढ़ाएं। एक विकल्प (प्रति हेक्टेयर): बुवाई पर DAP 174 किग्रा, यूरिया 128 किग्रा, म्यूरेट ऑफ पोटाश 167 किग्रा; फिर मिट्टी चढ़ाते समय यूरिया 196 किग्रा। प्रति एकड़: DAP लगभग 70 किग्रा, यूरिया 52 किग्रा, पोटाश 68 किग्रा, फिर यूरिया 79 किग्रा। हरी खाद न उगाई हो तो प्रति हेक्टेयर 15-30 टन सड़ी गोबर खाद डालें।"
+  },
+  "aliases": [
+   "aloo mein khad",
+   "urvarak",
+   "आलू में खाद",
+   "उर्वरक की मात्रा",
+   "DAP",
+   "डीएपी",
+   "urea kitna dale",
+   "यूरिया",
+   "potash",
+   "पोटाश",
+   "NPK",
+   "gobar khad",
+   "गोबर की खाद",
+   "fertilizer dose potato",
+   "khaad ki matra",
+   "zinc",
+   "nitrogen"
+  ],
+  "source": {
+   "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
+   "publisher": "Vikaspedia; content credited to the Department of Agriculture, Uttar Pradesh",
+   "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/91593e93094d92f92a94d93092393e93293f92f94b902-91593e-938902915941932/90992694d92f93e92893f915940-92b938932947902/%E0%A4%86%E0%A4%B2%E0%A5%82-%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A4%A8-%E0%A4%95%E0%A5%80-%E0%A4%A4%E0%A4%95%E0%A4%A8%E0%A5%80%E0%A4%95%E0%A5%80?lgn=hi",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Per acre figures converted from per hectare (divide by 2.47). Where soil is deficient, the source also advises 25 kg/ha zinc sulphate and 50 kg/ha ferrous sulphate before sowing. ICAR-CPRI's general figure is 120-160 kg N, 60-80 kg P, 80-100 kg K per hectare with 20-25 t FYM. One row of the source's urea option is inconsistent, so the DAP option is used."
+ },
+ {
+  "id": "potato.irrigation",
+  "crop": "potato",
+  "topic": "irrigation",
+  "title": {
+   "en": "Potato irrigation",
+   "hi": "आलू की सिंचाई",
+   "hinglish": "Aloo ki sinchai"
+  },
+  "body": {
+   "en": "Potato usually needs 7-10 irrigations. If you did not irrigate before planting, give a light irrigation within 2-3 days. Otherwise give the first irrigation 8-10 days after planting in loam or sandy loam, or 10-12 days in heavy soil, before the crop emerges. Irrigate again before the soil dries too much. Irrigate if frost is expected. Sprinkler saves about 40% water and drip about 50% compared with furrows.",
+   "hi": "आलू को आम तौर पर 7-10 सिंचाई चाहिए। बुवाई से पहले पलेवा न किया हो तो 2-3 दिन के अंदर हल्की सिंचाई करें। नहीं तो पहली सिंचाई दोमट या बलुई दोमट में बुवाई के 8-10 दिन बाद और भारी मिट्टी में 10-12 दिन बाद, अंकुरण से पहले करें। मिट्टी ज्यादा सूखने से पहले फिर पानी दें। पाले की संभावना हो तो सिंचाई जरूर करें। नाली सिंचाई की तुलना में स्प्रिंकलर से लगभग 40% और ड्रिप से लगभग 50% पानी बचता है।"
+  },
+  "aliases": [
+   "aloo ki sinchai",
+   "आलू में पानी",
+   "pani kab de",
+   "पहली सिंचाई",
+   "irrigation potato",
+   "sinchai kitni",
+   "कितनी सिंचाई",
+   "drip",
+   "sprinkler",
+   "ड्रिप",
+   "स्प्रिंकलर",
+   "palewa",
+   "पलेवा",
+   "aloo me paani",
+   "naali sinchai",
+   "water requirement"
+  ],
+  "source": {
+   "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
+   "publisher": "Vikaspedia; content credited to the Department of Agriculture, Uttar Pradesh",
+   "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/91593e93094d92f92a94d93092393e93293f92f94b902-91593e-938902915941932/90992694d92f93e92893f915940-92b938932947902/%E0%A4%86%E0%A4%B2%E0%A5%82-%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A4%A8-%E0%A4%95%E0%A5%80-%E0%A4%A4%E0%A4%95%E0%A4%A8%E0%A5%80%E0%A4%95%E0%A5%80?lgn=hi",
+   "accessed": "2026-12-23"
+  },
+  "notes": "CPRI's north-plains bulletin: about 50 mm per irrigation, fill furrows only to half the ridge height, every 8-10 days early and 12-15 days in winter, stop 10-12 days before haulm cutting. Stop or lighten irrigation in late blight weather."
+ },
+ {
+  "id": "potato.weeds",
+  "crop": "potato",
+  "topic": "weeds",
+  "title": {
+   "en": "Weed control in potato",
+   "hi": "आलू में खरपतवार नियंत्रण",
+   "hinglish": "Aloo mein kharpatwar niyantran"
+  },
+  "body": {
+   "en": "Keep the crop weed-free 20-40 days after planting. Hoe with khurpi or spade, or spread 5-10 cm dry straw between rows. For herbicide, metribuzin at 0.50 kg active ingredient per hectare in 500-600 litres water, on moist soil, after planting; earth up around 40 days. Follow the label and use only products allowed on potato. Never use paraquat (banned in India) or oxyfluorfen on potato.",
+   "hi": "बुवाई के 20-40 दिन तक फसल को खरपतवार से मुक्त रखें। खुरपी या कुदाली से निराई करें, या कतारों के बीच 5-10 सेमी सूखा पुआल बिछाएं। दवा के लिए मेट्रीब्यूजिन 0.50 किग्रा सक्रिय तत्व प्रति हेक्टेयर, 500-600 लीटर पानी में, बुवाई के बाद नम मिट्टी पर छिड़कें; लगभग 40 दिन पर मिट्टी चढ़ाएं। लेबल के निर्देश मानें और केवल आलू के लिए मान्य दवा लें। पैराक्वाट (भारत में प्रतिबंधित) या आलू पर ऑक्सीफ्लोरफेन कभी न डालें।"
+  },
+  "aliases": [
+   "kharpatwar",
+   "खरपतवार",
+   "ghas",
+   "घास",
+   "aloo mein ghaas",
+   "nindai gudai",
+   "निराई गुड़ाई",
+   "weedicide",
+   "herbicide",
+   "खरपतवार नाशक",
+   "metribuzin",
+   "मेट्रीब्यूजिन",
+   "sencor",
+   "bathua",
+   "बथुआ",
+   "motha",
+   "मोथा",
+   "kharpatvar ki dawai"
+  ],
+  "source": {
+   "title": "आलू की फसल में खरपतवार प्रबंधन (Weed management in potato)",
+   "publisher": "Vikaspedia (C-DAC, Government of India)",
+   "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/93892e92894d93593f924-92a94793894d91f-92a94d93092c902927928/%E0%A4%B8%E0%A4%AC%E0%A5%8D%E0%A4%9C%E0%A5%80-%E0%A4%AB%E0%A4%B8%E0%A4%B2%E0%A4%BE%E0%A5%87%E0%A4%82-%E0%A4%AE%E0%A5%87%E0%A4%82-%E0%A4%96%E0%A4%B0%E0%A4%AA%E0%A4%A4%E0%A4%B5%E0%A4%BE%E0%A4%B0-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A4%A8/906932942-915940-92b938932-92e947902-91693092a92493593e930-92a94d93092c902927928?lgn=hi",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Source allows 0.50-0.75 kg a.i./ha; the lower rate is given (about 0.7 kg of a 70% WP formulation, converted, check the label). The same page also lists paraquat, alachlor, linuron, atrazine, 2,4-D and others; paraquat, alachlor and linuron are now banned (CIB&RC list of 31.10.2026), and oxyfluorfen is banned on potato."
+ },
+ {
+  "id": "potato.earthing_up",
+  "crop": "potato",
+  "topic": "earthing_up",
+  "title": {
+   "en": "Earthing up",
+   "hi": "आलू में मिट्टी चढ़ाना",
+   "hinglish": "Aloo mein mitti chadhana"
+  },
+  "body": {
+   "en": "Do inter-cultivation 20-25 days after planting, when plants are 10-15 cm tall. Loosen the soil and remove weeds, then put the remaining nitrogen and earth up the ridges. Irrigation wears ridges down, especially in light soil. Good ridges keep stolons and tubers covered, so tubers do not turn green and unsaleable. Small plots can use khurpi or spade; larger fields can use a bullock or tractor ridger.",
+   "hi": "बुवाई के 20-25 दिन बाद, जब पौधे 10-15 सेमी के हों, निराई-गुड़ाई करें। मिट्टी ढीली करके खरपतवार निकालें, फिर बची हुई नाइट्रोजन डालकर मेड़ पर मिट्टी चढ़ाएं। सिंचाई से मेड़ें कटती हैं, खासकर हल्की मिट्टी में। अच्छी मेड़ से स्टोलन और कंद ढके रहते हैं, जिससे कंद हरे होकर बेकार नहीं होते। छोटे खेत में खुरपी या कुदाली और बड़े खेत में बैल या ट्रैक्टर वाला रिजर चलाएं।"
+  },
+  "aliases": [
+   "mitti chadhana",
+   "मिट्टी चढ़ाना",
+   "earthing up",
+   "earthing",
+   "aloo hare ho rahe",
+   "आलू हरे पड़ना",
+   "green potato",
+   "med par mitti",
+   "मेड़",
+   "gudai",
+   "गुड़ाई",
+   "ridger",
+   "ridge toot gayi",
+   "mitti kab chadhaye",
+   "top dressing"
+  ],
+  "source": {
+   "title": "Organic Potato Production Technology for North Indian Plains (Extension Bulletin No. 51, 2020)",
+   "publisher": "ICAR-Central Potato Research Institute, Shimla",
+   "url": "http://icarcpri.res.in/WriteReadData/LINKS/Organic%20Potato%20Production%20Technology%20for%20North%20Indian%20Plains17ab54e4-95e9-45d6-aad1-424c03c3b548.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "The bulletin is for organic production, where the remaining nitrogen is applied as vermicompost; with chemical fertilizer use urea as in the fertilizer guide. The UP weed page suggests earthing up at 40 days when a herbicide is used."
+ },
+ {
+  "id": "potato.late_blight",
+  "crop": "potato",
+  "topic": "late_blight",
+  "title": {
+   "en": "Late blight (pichheti jhulsa)",
+   "hi": "पछेती झुलसा रोग",
+   "hinglish": "Pachheti jhulsa rog"
+  },
+  "body": {
+   "en": "Signs: water-soaked turning brown-black patches on lower leaves, often with white cottony growth underneath. It spreads very fast in cool, cloudy, humid weather. Before it appears, when weather turns favourable or 1 week before rows close, spray mancozeb 75% WP 0.2% (2 g per litre). At first sign, use cymoxanil+mancozeb or dimethomorph+mancozeb 0.3% (3 g per litre). After 8-10 days, spray mancozeb 0.2%. Cover lower leaves. If damage exceeds 80%, cut and remove haulms. Follow the label.",
+   "hi": "लक्षण: निचली पत्तियों पर पानी भीगे धब्बे जो भूरे-काले हो जाते हैं, अक्सर नीचे सफेद रुई जैसी फफूंद के साथ। ठंडे, बादल वाले, नम मौसम में रोग बहुत तेज फैलता है। रोग दिखने से पहले, मौसम अनुकूल होते ही या कतारें ढकने से 1 सप्ताह पहले, मैंकोजेब 75% WP 0.2% (2 ग्राम प्रति लीटर) छिड़कें। लक्षण दिखते ही साइमोक्सानिल+मैंकोजेब या डाइमेथोमोर्फ+मैंकोजेब 0.3% (3 ग्राम प्रति लीटर) डालें। 8-10 दिन बाद मैंकोजेब 0.2% छिड़कें। निचली पत्तियां भी भिगोएं। नुकसान 80% से ज्यादा हो तो डंठल काटकर हटाएं। लेबल मानें।"
+  },
+  "aliases": [
+   "jhulsa",
+   "झुलसा",
+   "pachheti jhulsa",
+   "पछेती झुलसा",
+   "late blight",
+   "aloo ke patte kale",
+   "आलू के पत्ते काले",
+   "patton par kale dhabbe",
+   "safed fafund",
+   "सफेद फफूंद",
+   "patte sad rahe",
+   "pichheti jhulsa",
+   "lateblight",
+   "kohra ke baad rog",
+   "पत्ते जल रहे",
+   "mancozeb",
+   "मैंकोजेब",
+   "आलू में रोग",
+   "patte galna"
+  ],
+  "source": {
+   "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
+   "publisher": "Indian Council of Agricultural Research (ICAR)",
+   "url": "https://icar.org.in/sites/default/files/2022-06/IH-November-December-2019.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "ICAR-CPRI advises at least 4 sprays according to weather, with a sticker at 0.1%. g per litre is converted from the % spray. ICAR-CPRI also allows propineb or chlorothalonil 0.2% as the first spray. The UP department page repeats mancozeb every 8-10 days and says to stop or lighten irrigation. ICAR-CPRI also advises resistant varieties and harvesting 12-15 days after haulm cutting."
+ },
+ {
+  "id": "potato.early_blight",
+  "crop": "potato",
+  "topic": "early_blight",
+  "title": {
+   "en": "Early blight (agaiti jhulsa)",
+   "hi": "अगेती झुलसा रोग",
+   "hinglish": "Ageti jhulsa rog"
+  },
+  "body": {
+   "en": "Early blight starts on the lower, older leaves as small round to oval brown spots. Affected tubers get sunken spots, and the flesh underneath turns brown and dry. Grow resistant varieties where possible. To control it, spray copper oxychloride at 0.3% (about 3 g per litre of water), covering the lower leaves well. Follow the label. Do not confuse it with late blight, which spreads very fast in cool wet weather.",
+   "hi": "अगेती झुलसा निचली और पुरानी पत्तियों पर छोटे गोल या अंडाकार भूरे धब्बों से शुरू होता है। रोगी कंदों पर दबे हुए धब्बे बनते हैं और नीचे का गूदा भूरा व सूखा हो जाता है। हो सके तो रोग सहने वाली किस्म लगाएं। रोकथाम के लिए कॉपर ऑक्सीक्लोराइड 0.3% (लगभग 3 ग्राम प्रति लीटर पानी) का छिड़काव करें और निचली पत्तियां अच्छी तरह भिगोएं। लेबल के निर्देश मानें। इसे पछेती झुलसा न समझें, जो ठंडे-गीले मौसम में बहुत तेज फैलता है।"
+  },
+  "aliases": [
+   "agaiti jhulsa",
+   "अगेती झुलसा",
+   "early blight",
+   "bhure dhabbe",
+   "भूरे धब्बे",
+   "gol dhabbe",
+   "पत्तों पर गोल धब्बे",
+   "neeche ke patte sukh rahe",
+   "निचली पत्तियां सूखना",
+   "alternaria",
+   "aloo ke patton par dhabbe",
+   "jhulsa",
+   "झुलसा",
+   "copper oxychloride",
+   "कॉपर ऑक्सीक्लोराइड",
+   "ageti jhulsa"
+  ],
+  "source": {
+   "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
+   "publisher": "Vikaspedia; content credited to the Department of Agriculture, Uttar Pradesh",
+   "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/91593e93094d92f92a94d93092393e93293f92f94b902-91593e-938902915941932/90992694d92f93e92893f915940-92b938932947902/%E0%A4%86%E0%A4%B2%E0%A5%82-%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A4%A8-%E0%A4%95%E0%A5%80-%E0%A4%A4%E0%A4%95%E0%A4%A8%E0%A5%80%E0%A4%95%E0%A5%80?lgn=hi",
+   "accessed": "2026-12-23"
+  },
+  "notes": "g per litre is converted from 0.3%. Concentric rings in the spots are a common field sign but are not stated in this source. The comparison with late blight uses the late blight section of the same page."
+ },
+ {
+  "id": "potato.aphids_virus",
+  "crop": "potato",
+  "topic": "aphids_virus",
+  "title": {
+   "en": "Aphids and virus diseases",
+   "hi": "माहू और वायरस रोग",
+   "hinglish": "Mahu aur virus rog"
+  },
+  "body": {
+   "en": "Aphids (mahu) suck sap and spread potato viruses. Put yellow sticky traps, 5-10 per hectare, to catch early aphids. When aphids appear, ICAR-CPRI advises two sprays of imidacloprid 17.8% SL at 0.03%, 12-15 days apart, depending on infestation and crop duration. Follow the label. Pull out virus-affected plants, especially in seed crops, and remove weeds. Use healthy seed; do not save seed from infected fields. Protect ladybird beetles.",
+   "hi": "माहू (एफिड) पौधे का रस चूसता है और आलू के वायरस फैलाता है। शुरुआती माहू पकड़ने के लिए प्रति हेक्टेयर 5-10 पीले चिपचिपे ट्रैप लगाएं। माहू दिखने पर ICAR-CPRI इमिडाक्लोप्रिड 17.8% SL के 0.03% के दो छिड़काव 12-15 दिन के अंतर पर बताता है, प्रकोप और फसल अवधि के अनुसार। लेबल के निर्देश मानें। वायरस वाले पौधे उखाड़ें, खासकर बीज फसल में, और खरपतवार हटाएं। स्वस्थ बीज लें; रोगी खेत से बीज न रखें। लेडीबर्ड भृंग को बचाएं।"
+  },
+  "aliases": [
+   "mahu",
+   "माहू",
+   "aphid",
+   "chepa",
+   "चेपा",
+   "mahun",
+   "virus rog",
+   "वायरस रोग",
+   "patte mud rahe",
+   "पत्ते मुड़ना",
+   "leaf roll",
+   "mosaic",
+   "पत्ती मोड़क",
+   "imidacloprid",
+   "इमिडाक्लोप्रिड",
+   "kide ras chus rahe",
+   "yellow trap",
+   "पीला ट्रैप"
+  ],
+  "source": {
+   "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
+   "publisher": "Indian Council of Agricultural Research (ICAR)",
+   "url": "https://icar.org.in/sites/default/files/2022-06/IH-November-December-2019.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "The spray strength is quoted as the source writes it (0.03%); it does not say whether this is product or active ingredient, so measure as the product label says. Removing virus-affected plants and weed control come from ICAR-CPRI seed production advice. Seed growers should also time haulm cutting with KVK advice."
+ },
+ {
+  "id": "potato.cutworm",
+  "crop": "potato",
+  "topic": "cutworm",
+  "title": {
+   "en": "Cutworm (katua keet)",
+   "hi": "कटुआ कीट",
+   "hinglish": "Katua keet"
+  },
+  "body": {
+   "en": "Cutworms hide in soil by day and at night cut stems near the ground or make holes in tubers. Remove weeds 10-14 days before planting; flooding the field before planting can help kill them. Use light traps for moths. Spray while caterpillars are small: chlorpyriphos 20 EC at 2.5 litres per hectare (about 1 litre per acre), with plenty of water to cover foliage. Older caterpillars are hard to control. Follow the label.",
+   "hi": "कटुआ कीट दिन में मिट्टी में छिपता है और रात में जमीन के पास से तना काटता है या कंदों में छेद करता है। बुवाई से 10-14 दिन पहले खरपतवार हटाएं; बुवाई से पहले खेत में पानी भरने से भी कीड़े मरते हैं। पतंगों के लिए लाइट ट्रैप लगाएं। सुंडी छोटी हो तभी छिड़काव करें: क्लोरपायरीफॉस 20 EC 2.5 लीटर प्रति हेक्टेयर (करीब 1 लीटर प्रति एकड़), पत्तियां ढकने लायक भरपूर पानी के साथ। बड़ी सुंडी पर काबू पाना कठिन है। लेबल के निर्देश मानें।"
+  },
+  "aliases": [
+   "katua",
+   "कटुआ",
+   "cutworm",
+   "cut worm",
+   "katua sundi",
+   "sundi",
+   "सुंडी",
+   "podha kat raha hai",
+   "पौधे कट रहे",
+   "tana kaatne wala keeda",
+   "तना काटने वाला कीड़ा",
+   "aloo mein chhed",
+   "आलू में छेद",
+   "kutra keet",
+   "chlorpyrifos",
+   "क्लोरपायरीफॉस",
+   "raat mein keeda"
+  ],
+  "source": {
+   "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
+   "publisher": "Indian Council of Agricultural Research (ICAR)",
+   "url": "https://icar.org.in/sites/default/files/2022-06/IH-November-December-2019.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Per acre figure converted from 2.5 l/ha. Chlorpyriphos is not banned on potato in the CIB&RC list of 31.10.2026 (banned only on ber, citrus, tobacco), but it is hazardous: wear protection and keep the label's pre-harvest interval. Registration of the specific product for potato could not be checked against the CIB&RC major-uses list; confirm on the label."
+ },
+ {
+  "id": "potato.common_scab",
+  "crop": "potato",
+  "topic": "common_scab",
+  "title": {
+   "en": "Common scab",
+   "hi": "आलू का साधारण स्कैब (पपड़ी रोग)",
+   "hinglish": "Aloo ka scab (papdi rog)"
+  },
+  "body": {
+   "en": "Common scab makes rough, corky brown patches or pits on the tuber skin and lowers the price. It is worse in dry soil when tubers are forming. Keep ridges moist, near field capacity, from tuber initiation until tubers reach about 1 cm. Use disease-free seed. Treat seed tubers (only seed) with 3% boric acid for 30 minutes and dry in shade before cold storage; follow the label. Rotate with wheat, pea or sorghum, use green manure, and plough in April.",
+   "hi": "स्कैब से कंद के छिलके पर खुरदरे, कॉर्क जैसे भूरे चकत्ते या गड्ढे बनते हैं और भाव घटता है। कंद बनते समय सूखी मिट्टी में रोग बढ़ता है। कंद बनना शुरू होने से लगभग 1 सेमी के होने तक मेड़ में नमी बनाए रखें। रोगमुक्त बीज लें। केवल बीज वाले कंद 3% बोरिक एसिड में 30 मिनट उपचारित करके छांव में सुखाएं, फिर शीतगृह में रखें; लेबल के निर्देश मानें। गेहूं, मटर या ज्वार का फसल चक्र अपनाएं, हरी खाद दें और अप्रैल में जुताई करें।"
+  },
+  "aliases": [
+   "scab",
+   "common scab",
+   "स्कैब",
+   "papdi rog",
+   "पपड़ी रोग",
+   "aloo par daane",
+   "आलू पर दाने",
+   "khurdura aloo",
+   "खुरदरा छिलका",
+   "aloo ke chilke par daag",
+   "आलू के छिलके पर दाग",
+   "aloo par gaddhe",
+   "khaj rog",
+   "खाज रोग",
+   "boric acid",
+   "बोरिक एसिड"
+  ],
+  "source": {
+   "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
+   "publisher": "Indian Council of Agricultural Research (ICAR)",
+   "url": "https://icar.org.in/sites/default/files/2022-06/IH-November-December-2019.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Never eat or sell for food tubers treated with boric acid. The 3% strength is as given by ICAR-CPRI (about 30 g per litre)."
+ },
+ {
+  "id": "potato.frost",
+  "crop": "potato",
+  "topic": "frost",
+  "title": {
+   "en": "Protecting potato from frost",
+   "hi": "आलू को पाले से बचाना",
+   "hinglish": "Aloo ko pala se bachana"
+  },
+  "body": {
+   "en": "Frost can occur when the air temperature falls to 5 to 0°C or below in a cold wave; water inside plant cells freezes and leaves are damaged. Watch the weather forecast. If frost is likely at night, give the field a light irrigation; this can raise soil temperature by 0.5-2°C. Smoke around the field also reduces frost damage. Burn only dry waste safely, and keep fire away from crops, homes and stored straw.",
+   "hi": "शीतलहर में तापमान 5 से 0°C या उससे नीचे जाने पर पाला पड़ सकता है; पौधे की कोशिकाओं का पानी जम जाता है और पत्तियां खराब होती हैं। मौसम का पूर्वानुमान देखें। रात में पाले की संभावना हो तो खेत में हल्की सिंचाई करें; इससे मिट्टी का तापमान 0.5-2°C बढ़ सकता है। खेत के चारों ओर धुआं करने से भी पाले का असर घटता है। कचरा सावधानी से जलाएं और आग को फसल, घर और रखे भूसे से दूर रखें।"
+  },
+  "aliases": [
+   "pala",
+   "पाला",
+   "frost",
+   "pale se bachav",
+   "पाले से बचाव",
+   "aloo par pala",
+   "sheetlahar",
+   "शीतलहर",
+   "thand se nuksan",
+   "ठंड से नुकसान",
+   "patte jam gaye",
+   "cold wave",
+   "kadaake ki thand",
+   "raat mein barf",
+   "pala pad gaya",
+   "dhuan karna"
+  ],
+  "source": {
+   "title": "किसान भाइयों के लिए चेतावनी: रबी फसलों पर पाले का खतरा (frost advisory, 3 January 2026)",
+   "publisher": "Krishak Jagat, reporting an Agriculture Department advisory (Madhya Pradesh)",
+   "url": "https://www.krishakjagat.org/news/warning-for-farmers-risk-of-frost-damage-to-rabi-crops-the-agriculture-department-has-issued-an-advisory",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Source is a Madhya Pradesh department advisory for rabi crops and vegetables, not potato- or UP-specific; the UP potato page also says to irrigate when frost is likely. The fire-safety sentence is added. The source's sulphuric acid spray is deliberately omitted as hazardous. Smoke from burning residue may be restricted locally."
+ },
+ {
+  "id": "potato.harvest",
+  "crop": "potato",
+  "topic": "harvest",
+  "title": {
+   "en": "Harvesting potato",
+   "hi": "आलू की खुदाई",
+   "hinglish": "Aloo ki khudai"
+  },
+  "body": {
+   "en": "Harvest when the skin has set properly. Stop irrigation 8-10 days before cutting the haulms, so the soil keeps some moisture and clods do not form. Cut the haulms when the crop is mature, then dig only after 10-15 days so the skin hardens. Dig with a spade, khurpi, animal plough or tractor digger. Avoid cuts and bruises, and remove damaged or rotten tubers from the heap before storage.",
+   "hi": "छिलका अच्छी तरह पक जाने पर खुदाई करें। डंठल काटने से 8-10 दिन पहले सिंचाई बंद करें, ताकि मिट्टी में थोड़ी नमी रहे और ढेले न बनें। फसल पकने पर डंठल काटें, फिर 10-15 दिन बाद ही खुदाई करें ताकि छिलका सख्त हो जाए। फावड़ा, खुरपी, बैल के हल या ट्रैक्टर डिगर से खोदें। कंद कटने और चोट से बचाएं, और भंडारण से पहले ढेर से कटे या सड़े कंद निकाल दें।"
+  },
+  "aliases": [
+   "aloo ki khudai",
+   "आलू की खुदाई",
+   "khudai kab kare",
+   "खुदाई कब करें",
+   "harvest potato",
+   "haulm cutting",
+   "डंठल काटना",
+   "patte katna",
+   "aloo nikalna",
+   "आलू निकालना",
+   "chilka utar raha",
+   "छिलका उतरना",
+   "digger",
+   "aloo pak gaya",
+   "kacchi khudai",
+   "dehaulming"
+  ],
+  "source": {
+   "title": "Organic Potato Production Technology for North Indian Plains (Extension Bulletin No. 51, 2020)",
+   "publisher": "ICAR-Central Potato Research Institute, Shimla",
+   "url": "http://icarcpri.res.in/WriteReadData/LINKS/Organic%20Potato%20Production%20Technology%20for%20North%20Indian%20Plains17ab54e4-95e9-45d6-aad1-424c03c3b548.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "UP department page: early crop can be dug unripe at 60-70 days; main harvest is mid-February to second week of March, before temperatures reach 30°C."
+ },
+ {
+  "id": "potato.storage",
+  "crop": "potato",
+  "topic": "storage",
+  "title": {
+   "en": "Potato storage",
+   "hi": "आलू का भंडारण",
+   "hinglish": "Aloo ka bhandaran"
+  },
+  "body": {
+   "en": "Keep harvested potatoes in the shade at about 13-18°C with moderate humidity for 2-3 weeks so bruises heal before cold storage. Sort out rotten tubers. Cold store seed potatoes at 3-4°C and 85-90% humidity; keep table and processing potatoes at 10-12°C with 90% or more humidity. Seed only: dip or spray with 3% boric acid for 25-30 minutes and dry in shade before storage; follow the label. Never eat treated seed.",
+   "hi": "खुदाई के बाद आलू को 2-3 सप्ताह छांव में लगभग 13-18°C और मध्यम नमी पर रखें, ताकि चोट भर जाए, फिर शीतगृह भेजें। सड़े कंद अलग करें। बीज आलू 3-4°C और 85-90% नमी पर रखें; खाने और प्रसंस्करण वाले आलू 10-12°C और 90% या अधिक नमी पर। केवल बीज के लिए: भंडारण से पहले 3% बोरिक एसिड में 25-30 मिनट डुबोएं या छिड़कें और छांव में सुखाएं; लेबल के निर्देश मानें। उपचारित बीज कभी न खाएं।"
+  },
+  "aliases": [
+   "aloo ka bhandaran",
+   "आलू भंडारण",
+   "cold store",
+   "शीत भंडार",
+   "शीतगृह",
+   "aloo store kaise kare",
+   "aloo sad raha hai",
+   "आलू सड़ रहा",
+   "ankur aa gaye",
+   "अंकुर आना",
+   "sprouting",
+   "curing",
+   "aloo sukhana",
+   "boric acid",
+   "बोरिक एसिड",
+   "beej aloo rakhna",
+   "storage potato"
+  ],
+  "source": {
+   "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
+   "publisher": "Indian Council of Agricultural Research (ICAR)",
+   "url": "https://icar.org.in/sites/default/files/2022-06/IH-November-December-2019.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "The same issue gives 4-5°C, 85-90% RH for seed tubers in its dry rot article; 3-4°C is from 'Potato at a Glance'. UP department: dormancy is 6-10 weeks, so potatoes sold soon can stay in a shaded, airy place without cold storage."
+ },
+ {
+  "id": "general.pesticide_safety",
+  "crop": "general",
+  "topic": "pesticide_safety",
+  "title": {
+   "en": "Safe pesticide use",
+   "hi": "कीटनाशक का सुरक्षित उपयोग",
+   "hinglish": "Keetnashak ka surakshit upyog"
+  },
+  "body": {
+   "en": "Read and follow the label and use only the stated dose. Cover nose, eyes, ears and hands: wear gloves, mask, goggles, cap and full clothes. Do not eat, drink, smoke or chew tobacco while spraying. Keep people and animals out of freshly sprayed fields. Never pour leftover spray into ponds or wells. Crush empty containers and bury them deep, away from water; never reuse them. Store chemicals away from children and animals. After poisoning, give first aid, see a doctor at once and take the container.",
+   "hi": "लेबल पढ़ें और उसके निर्देश मानें, बताई गई मात्रा ही लें। नाक, आंख, कान और हाथ ढकें: दस्ताने, मास्क, चश्मा, टोपी और पूरे कपड़े पहनें। छिड़काव के समय खाना, पीना, धूम्रपान या तंबाकू न लें। ताजा छिड़के खेत में लोग और पशु न जाने दें। बचा घोल तालाब या कुएं में कभी न डालें। खाली डिब्बे कुचलकर पानी से दूर गहरा दबाएं, दोबारा उपयोग न करें। रसायन बच्चों और पशुओं की पहुंच से दूर रखें। विषाक्तता हो तो प्राथमिक उपचार दें, तुरंत डॉक्टर के पास जाएं और डिब्बा साथ ले जाएं।"
+  },
+  "aliases": [
+   "pesticide safety",
+   "spray karte samay savdhani",
+   "dawa chidkav savdhani",
+   "zeher",
+   "poisoning",
+   "keetnashak",
+   "kitnashak",
+   "khali dibba",
+   "mask dastane",
+   "spray ke baad chakkar",
+   "dawa lag gayi",
+   "कीटनाशक",
+   "सावधानी",
+   "जहर",
+   "छिड़काव"
+  ],
+  "source": {
+   "title": "Krishi rasayanon ke dushprabhav se manav evam paryavaran suraksha (ICAR Kheti magazine article)",
+   "publisher": "Vikaspedia (Government of India)",
+   "url": "https://hi.vikaspedia.in/viewcontent/agriculture/91594393793f-906917924/90591c94893593f915-90692693e928/%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF-%E0%A4%B0%E0%A4%B8%E0%A4%BE%E0%A4%AF%E0%A4%A8%E0%A5%8B%E0%A4%82-%E0%A4%95%E0%A5%87-%E0%A4%A6%E0%A5%81%E0%A4%B7%E0%A5%8D%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AD%E0%A4%BE%E0%A4%B5-%E0%A4%B8%E0%A5%87-%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B5-%E0%A4%8F%E0%A4%B5%E0%A4%82-%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3-%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Label instruction also in the PPQS safe-use page (seen as search excerpt)."
+ },
+ {
+  "id": "general.soil_testing",
+  "crop": "general",
+  "topic": "soil_testing",
+  "title": {
+   "en": "Soil testing",
+   "hi": "मिट्टी की जांच",
+   "hinglish": "Mitti ki janch"
+  },
+  "body": {
+   "en": "Take a soil sample after harvest or when no crop is standing. From several spots, at the four corners and centre of the field, dig a V-shaped cut 15-20 cm deep and take a slice of soil. Avoid shaded spots and places near manure or residue heaps. Mix all the soil well and keep about 500 g. Give it to a soil testing lab or KVK. The Soil Health Card reports 12 parameters and suggests fertilizer doses.",
+   "hi": "कटाई के बाद या खेत खाली होने पर मिट्टी का नमूना लें। खेत के चारों कोनों और बीच से, कई जगहों पर 15-20 cm गहरा V आकार का कट बनाकर मिट्टी की एक परत लें। छायादार जगह और खाद या अवशेष के ढेर के पास से नमूना न लें। सारी मिट्टी अच्छी तरह मिलाकर लगभग 500 g रखें। इसे मिट्टी जांच प्रयोगशाला या KVK को दें। मृदा स्वास्थ्य कार्ड 12 मानकों की रिपोर्ट और खाद की सलाह देता है।"
+  },
+  "aliases": [
+   "soil test",
+   "soil testing",
+   "mitti janch",
+   "mitti ki jaanch",
+   "soil health card",
+   "mrida card",
+   "sample kaise le",
+   "namuna",
+   "lab jaanch",
+   "zameen ki janch",
+   "मिट्टी जांच",
+   "मृदा परीक्षण",
+   "मृदा स्वास्थ्य कार्ड"
+  ],
+  "source": {
+   "title": "Soil Health Card: Frequently Asked Questions",
+   "publisher": "Department of Agriculture and Farmers Welfare, Government of India",
+   "url": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "500 g and heap advice from https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf"
+ },
+ {
+  "id": "general.crop_insurance",
+  "crop": "general",
+  "topic": "crop_insurance",
+  "title": {
+   "en": "Crop insurance (PMFBY)",
+   "hi": "फसल बीमा (PMFBY)",
+   "hinglish": "Fasal bima (PMFBY)"
+  },
+  "body": {
+   "en": "Pradhan Mantri Fasal Bima Yojana is voluntary for both loanee and non-loanee farmers. For rabi crops such as wheat, the farmer's premium is at most 1.5% of the sum insured; annual commercial or horticultural crops up to 5%. The last date for rabi insurance is 31 December. Apply at your bank or a Common Service Centre. If a local calamity or post-harvest rain or hail damages your insured crop, report it within 72 hours on 14447. Post-harvest cover applies to crops drying in the field up to 14 days.",
+   "hi": "प्रधानमंत्री फसल बीमा योजना ऋणी और गैर-ऋणी दोनों किसानों के लिए स्वैच्छिक है। गेहूं जैसी रबी फसलों में किसान का प्रीमियम बीमित राशि का अधिकतम 1.5% है; वार्षिक व्यावसायिक या बागवानी फसलों में 5% तक। रबी बीमा की अंतिम तारीख 31 दिसंबर है। अपने बैंक या जन सेवा केंद्र (CSC) पर आवेदन करें। स्थानीय आपदा या कटाई के बाद बारिश या ओले से बीमित फसल खराब हो तो 72 घंटे के भीतर 14447 पर सूचना दें। कटाई के बाद का बीमा खेत में सूखने के लिए रखी फसल पर 14 दिन तक है।"
+  },
+  "aliases": [
+   "crop insurance",
+   "fasal bima",
+   "PMFBY",
+   "bima last date",
+   "premium kitna",
+   "fasal kharab",
+   "ole se nuksan",
+   "baarish se fasal barbad",
+   "bima claim",
+   "14447",
+   "muavza",
+   "फसल बीमा",
+   "बीमा क्लेम",
+   "ओलावृष्टि नुकसान"
+  ],
+  "source": {
+   "title": "Prime Minister's Crop Insurance Scheme",
+   "publisher": "District Administration Ghaziabad, Government of Uttar Pradesh",
+   "url": "https://ghaziabad.nic.in/en/scheme/prime-ministers-crop-insurance-scheme",
+   "accessed": "2026-12-23"
+  },
+  "notes": "72 hours and 14447 come from a district news report quoting the Deputy Director of Agriculture, not an official page: https://www.nayasaveranetwork.com/2026/12/last-date-insurance-rabi-crops-december-31-farmers-apply-time.html . The same report says loanee farmers who want to opt out must tell the bank in writing 7 days before the last date. Dates are notified each season."
+ },
+ {
+  "id": "general.kisan_credit_card",
+  "crop": "general",
+  "topic": "kisan_credit_card",
+  "title": {
+   "en": "Kisan Credit Card (KCC)",
+   "hi": "किसान क्रेडिट कार्ड (KCC)",
+   "hinglish": "Kisan Credit Card (KCC)"
+  },
+  "body": {
+   "en": "A Kisan Credit Card gives short-term crop loans through commercial, regional rural and cooperative banks. Small, marginal and tenant farmers, and SHG or JLG groups, can apply. Short-term loans up to Rs 3 lakh carry 7% interest, with an extra 3% relief for timely repayment, so the effective rate is 4%. The crop loan limit under the interest subvention scheme has been raised to Rs 5 lakh. Loans up to Rs 2 lakh need no collateral. Ask your bank branch for current terms.",
+   "hi": "किसान क्रेडिट कार्ड से व्यावसायिक, क्षेत्रीय ग्रामीण और सहकारी बैंकों के जरिए फसल के लिए अल्पकालीन ऋण मिलता है। लघु, सीमांत और बटाईदार किसान तथा SHG या JLG समूह आवेदन कर सकते हैं। Rs 3 लाख तक के अल्पकालीन ऋण पर 7% ब्याज है और समय पर चुकाने पर 3% अतिरिक्त छूट मिलती है, यानी असल दर 4%। ब्याज सहायता योजना में फसल ऋण की सीमा बढ़ाकर Rs 5 लाख की गई है। Rs 2 लाख तक के ऋण पर गिरवी नहीं चाहिए। मौजूदा शर्तें बैंक शाखा से पूछें।"
+  },
+  "aliases": [
+   "kisan credit card",
+   "KCC",
+   "kcc loan",
+   "kheti ke liye karz",
+   "fasal rin",
+   "kisan loan",
+   "byaj dar",
+   "bina guarantee loan",
+   "bank se paisa",
+   "karza",
+   "किसान क्रेडिट कार्ड",
+   "फसल ऋण",
+   "खेती के लिए कर्ज"
+  ],
+  "source": {
+   "title": "PIB release on Kisan Credit Card (11 March 2026)",
+   "publisher": "Press Information Bureau, Government of India",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc2026311819801.pdf",
+   "accessed": "2026-12-23"
+  },
+  "notes": "The 4% effective rate is stated only for loans up to Rs 3 lakh; do not assume it for amounts above that."
+ },
+ {
+  "id": "general.pm_kisan",
+  "crop": "general",
+  "topic": "pm_kisan",
+  "title": {
+   "en": "PM-KISAN",
+   "hi": "पीएम किसान सम्मान निधि",
+   "hinglish": "PM Kisan samman nidhi"
+  },
+  "body": {
+   "en": "PM-KISAN pays eligible landholding farmer families Rs 6,000 a year in three instalments of Rs 2,000 into an Aadhaar-seeded bank account. You need cultivable land with land records linked, Aadhaar linked to the bank account, and completed e-KYC. Do e-KYC by OTP, by biometrics at a CSC, or by face authentication in the app. Register on the PM-KISAN portal, app or at a CSC. Some are excluded, such as income tax payers, institutional landholders and many government employees and pensioners.",
+   "hi": "PM-KISAN में पात्र भूमिधारक किसान परिवारों को साल में Rs 6,000, Rs 2,000 की तीन किस्तों में आधार से जुड़े बैंक खाते में मिलते हैं। खेती की जमीन का रिकॉर्ड जुड़ा होना, बैंक खाता आधार से लिंक होना और e-KYC पूरा होना जरूरी है। e-KYC OTP से, CSC पर बायोमेट्रिक से या ऐप में चेहरा पहचान से करें। PM-KISAN पोर्टल, ऐप या CSC पर पंजीकरण करें। कुछ लोग पात्र नहीं हैं, जैसे आयकर देने वाले, संस्थागत भूमिधारक और कई सरकारी कर्मचारी व पेंशनभोगी।"
+  },
+  "aliases": [
+   "pm kisan",
+   "pm kisan samman nidhi",
+   "6000 rupaye",
+   "2000 kist",
+   "kisan nidhi",
+   "kist nahi aayi",
+   "installment ruki",
+   "ekyc",
+   "e-kyc kaise kare",
+   "pm kisan registration",
+   "पीएम किसान",
+   "किस्त नहीं आई",
+   "सम्मान निधि"
+  ],
+  "source": {
+   "title": "PIB release on PM-KISAN",
+   "publisher": "Press Information Bureau, Government of India",
+   "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2330414&reg=3&lang=1",
+   "accessed": "2026-12-23"
+  },
+  "notes": "Exclusions from the Operational Guidelines: https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
+ }
+]

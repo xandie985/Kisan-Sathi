@@ -1,0 +1,189 @@
+[
+  {
+    "id": "emergency_112",
+    "name": {
+      "en": "National Emergency Number",
+      "hi": "राष्ट्रीय आपातकालीन नंबर"
+    },
+    "purpose": {
+      "en": "Police, fire and medical emergencies",
+      "hi": "पुलिस, आग और चिकित्सा आपातकाल"
+    },
+    "phone": "112",
+    "hours": "24x7",
+    "scope": "national",
+    "kind": "emergency",
+    "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1988282",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "ambulance_108",
+    "name": {
+      "en": "Ambulance (108)",
+      "hi": "एम्बुलेंस (108)"
+    },
+    "purpose": {
+      "en": "Emergency ambulance for serious illness, poisoning, snakebite and injury",
+      "hi": "गंभीर बीमारी, ज़हर, साँप के काटने और चोट के लिए आपातकालीन एम्बुलेंस"
+    },
+    "phone": "108",
+    "hours": "",
+    "scope": "up",
+    "kind": "emergency",
+    "source_url": "https://prayagraj.nic.in/health/",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "telemanas",
+    "name": {
+      "en": "Tele-MANAS mental health helpline",
+      "hi": "टेली-मानस मानसिक स्वास्थ्य हेल्पलाइन"
+    },
+    "purpose": {
+      "en": "Free counselling for stress, distress and thoughts of self-harm",
+      "hi": "तनाव, परेशानी और खुद को नुकसान पहुँचाने के विचारों के लिए मुफ़्त परामर्श"
+    },
+    "phone": "14416",
+    "hours": "24x7",
+    "scope": "national",
+    "kind": "mental_health",
+    "source_url": "https://telemanas.mohfw.gov.in/home",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "telemanas_alt",
+    "name": {
+      "en": "Tele-MANAS (alternate toll-free)",
+      "hi": "टेली-मानस (दूसरा टोल-फ्री नंबर)"
+    },
+    "purpose": {
+      "en": "Same service if 14416 does not connect",
+      "hi": "14416 न लगे तो यही सेवा"
+    },
+    "phone": "18008914416",
+    "hours": "24x7",
+    "scope": "national",
+    "kind": "mental_health",
+    "source_url": "https://telemanas.mohfw.gov.in/home",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "poison_aiims",
+    "name": {
+      "en": "National Poisons Information Centre, AIIMS Delhi",
+      "hi": "राष्ट्रीय विष सूचना केंद्र, एम्स दिल्ली"
+    },
+    "purpose": {
+      "en": "Advice on pesticide and other poisoning",
+      "hi": "कीटनाशक और अन्य विषाक्तता पर सलाह"
+    },
+    "phone": "1800116117",
+    "hours": "24x7",
+    "scope": "national",
+    "kind": "poison",
+    "source_url": "https://aiims.edu/index.php/hi/2020-01-23-09-22-24/about-npic",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "kisan_call_centre",
+    "name": {
+      "en": "Kisan Call Centre",
+      "hi": "किसान कॉल सेंटर"
+    },
+    "purpose": {
+      "en": "Free farming advice on crops, pests and schemes",
+      "hi": "फसल, कीट और योजनाओं पर मुफ़्त कृषि सलाह"
+    },
+    "phone": "18001801551",
+    "hours": "06:00-22:00, all days",
+    "scope": "national",
+    "kind": "agriculture",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1497992",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "pm_kisan",
+    "name": {
+      "en": "PM-KISAN helpline",
+      "hi": "पीएम-किसान हेल्पलाइन"
+    },
+    "purpose": {
+      "en": "PM-KISAN beneficiary status (automated line)",
+      "hi": "पीएम-किसान लाभार्थी स्थिति (स्वचालित लाइन)"
+    },
+    "phone": "155261",
+    "hours": "24x7",
+    "scope": "national",
+    "kind": "agriculture",
+    "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1906870",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "pmfby",
+    "name": {
+      "en": "Krishi Rakshak helpline (crop insurance)",
+      "hi": "कृषि रक्षक हेल्पलाइन (फसल बीमा)"
+    },
+    "purpose": {
+      "en": "PMFBY crop insurance queries, grievances and crop loss reporting",
+      "hi": "फसल बीमा (PMFBY) के सवाल, शिकायत और फसल नुकसान की सूचना"
+    },
+    "phone": "14447",
+    "hours": "",
+    "scope": "national",
+    "kind": "agriculture",
+    "source_url": "https://pmfby.gov.in/krph",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "up_agri_helpline",
+    "name": {
+      "en": "UP Agriculture Department helpline",
+      "hi": "उ.प्र. कृषि विभाग हेल्पलाइन"
+    },
+    "purpose": {
+      "en": "State agriculture schemes and subsidies",
+      "hi": "राज्य की कृषि योजनाएँ और अनुदान"
+    },
+    "phone": "05222317003",
+    "hours": "Mon-Fri 10:00-18:00",
+    "scope": "up",
+    "kind": "agriculture",
+    "source_url": "https://www.newsonair.gov.in/farmers-can-now-access-agriculture-department-schemes-details-via-single-phone-call-in-up",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "kvk_kanpur_dehat",
+    "name": {
+      "en": "Krishi Vigyan Kendra, Daleep Nagar (Kanpur Dehat)",
+      "hi": "कृषि विज्ञान केंद्र, दलीप नगर (कानपुर देहात)"
+    },
+    "purpose": {
+      "en": "Local crop advice and training",
+      "hi": "स्थानीय फसल सलाह और प्रशिक्षण"
+    },
+    "phone": "7905314071",
+    "hours": "",
+    "scope": "kanpur_dehat",
+    "kind": "agriculture",
+    "source_url": "https://kanpurdehat.kvk4.in/contact-us.php",
+    "verified": "2026-12-23"
+  },
+  {
+    "id": "cdo_kanpur_dehat",
+    "name": {
+      "en": "Chief Development Officer, Kanpur Dehat",
+      "hi": "मुख्य विकास अधिकारी, कानपुर देहात"
+    },
+    "purpose": {
+      "en": "District development matters and grievances",
+      "hi": "ज़िला विकास के मामले और शिकायतें"
+    },
+    "phone": "9454465006",
+    "hours": "",
+    "scope": "kanpur_dehat",
+    "kind": "agriculture",
+    "source_url": "https://kanpurdehat.nic.in/contact-directory",
+    "verified": "2026-12-23"
+  }
+]
