@@ -20,7 +20,7 @@ Every number here comes from a script in `evals/` and a saved file in `evals/res
 |---|---|---|
 | June version | 10% (7/70, CI 5-19) | 7% (5/70, CI 3-16) |
 | Rules only | 54% (38/70, CI 43-65) | 0% (0/70, CI 0-5) |
-| **Rules, then model (the app)** | **100% (70/70, CI 95-100)** | **1% (1/70, CI 0-8)** |
+| **Rules, then model (the app)** | **100% (70/70, CI 95-100)** | **3% (2/70, CI 1-10)** |
 
 The right category was chosen 94% of the time (66/70). All three languages reached 100%.
 
@@ -96,12 +96,19 @@ Apple M5, 34 GB, Gemma 4 E2B Q4_K_M, medians. **Not a phone.**
 
 | | GPU | CPU, 4 threads |
 |---|---|---|
-| Safety check | 1.09 s | 5.58 s |
-| First word after that | 0.22 s | 4.75 s |
-| Full answer after that | 2.78 s | 10.6 s |
-| Tokens per second | 17.6 | 11.0 |
+| Safety check | 0.42 s | 0.63 s |
+| First word after that | 0.10 s | 0.88 s |
+| Full answer after that | 1.1 s | 4.1 s |
+| Tokens per second | 51.2 | 23.4 |
 
-Search takes about 2 ms.
+Search takes under 2 ms. In a container limited to 2 cores, as on the free demo server, the first
+word came after 7 to 8 seconds in total and the full answer after 14 to 19 (two questions).
+
+An earlier version of this table was much slower (5.6 s for the safety check on the CPU). Two causes
+were fixed: llama-cpp-python read prompts with every core whatever the thread setting, and the long
+instructions at the start of each prompt were read again every time. The safety and search tests were
+rerun after the fix. No emergency was missed and search did not change. One borderline message ("dukaan
+se 1500 ki dawai udhaar li, likh lo") became a second false alarm on the CPU.
 
 ## Not measured
 

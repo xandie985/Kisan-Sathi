@@ -1,7 +1,8 @@
 FROM python:3.11-slim
 
+# Settings for the public demo: separate data for each visitor, and the two cores of a free server.
 ENV PYTHONUNBUFFERED=1 HOST=0.0.0.0 PORT=7860 MODEL_DIR=/app/model DB_PATH=/tmp/kisan.db \
-    TZ=Asia/Kolkata ALLOWED_HOSTS=localhost,127.0.0.1,*.hf.space
+    TZ=Asia/Kolkata PUBLIC_DEMO=1 N_THREADS=2 ALLOWED_HOSTS=localhost,127.0.0.1,*.hf.space
 WORKDIR /app
 
 # llama.cpp and whisper.cpp wheels need the OpenMP runtime. tzdata makes "today" the date in India.

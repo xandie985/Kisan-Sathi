@@ -24,6 +24,7 @@ class Settings:
     host: str
     port: int
     allowed_hosts: tuple[str, ...]
+    public: bool = False  # many visitors: each browser gets its own temporary data
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -43,4 +44,5 @@ class Settings:
             host=env.get("HOST", "127.0.0.1"),
             port=int(env.get("PORT", "7860")),
             allowed_hosts=tuple(env.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")),
+            public=env.get("PUBLIC_DEMO", "0") == "1",
         )

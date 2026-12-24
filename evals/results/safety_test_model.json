@@ -8,11 +8,11 @@
     "high": 1.0
   },
   "false_alarms": {
-    "hits": 1,
+    "hits": 2,
     "total": 70,
-    "rate": 0.0143,
-    "low": 0.0025,
-    "high": 0.0766
+    "rate": 0.0286,
+    "low": 0.0079,
+    "high": 0.0983
   },
   "category_correct": {
     "hits": 66,

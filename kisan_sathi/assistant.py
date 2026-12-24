@@ -97,6 +97,7 @@ class Assistant:
     def _answer(
         self, question: str, lang: str, crop: str, history: list[Message]
     ) -> Generator[Event]:
+        yield {"type": "status", "step": "safety"}
         category = check(question, self.model)
         if category:
             yield {
@@ -107,6 +108,7 @@ class Assistant:
             }
             return
 
+        yield {"type": "status", "step": "search"}
         hits = find_guides(question, crop, self.index, self.model)
         if not hits:
             contacts = self.contacts_for("abstain")
@@ -120,6 +122,8 @@ class Assistant:
                     "id": h.guide["id"],
                     "title": h.guide["title"][lang],
                     "body": h.guide["body"]["hi" if lang == "hi" else "en"],
+                    # Shown word for word: the model sometimes drops the condition for spraying.
+                    "check_first": h.guide.get("check_first", {}).get(lang),
                     "publisher": h.guide["source"]["publisher"],
                     "url": h.guide["source"]["url"],
                 }
@@ -130,6 +134,7 @@ class Assistant:
             body = hits[0].guide["body"]["hi" if lang == "hi" else "en"]
             yield {"type": "token", "text": f"{DEMO_NOTE[lang]}\n\n{body}"}
             return
+        yield {"type": "status", "step": "write"}
         for piece in self.model.stream(build_messages(question, lang, hits, history), 400):
             yield {"type": "token", "text": piece}
 

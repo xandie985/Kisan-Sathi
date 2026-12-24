@@ -30,9 +30,17 @@ class LlamaCppModel:
 
     def __init__(self, path: Path, n_ctx: int, n_threads: int, n_gpu_layers: int = 0) -> None:
         self.path = path
-        self._options = {"n_ctx": n_ctx, "n_threads": n_threads, "n_gpu_layers": n_gpu_layers}
+        self._options = {
+            "n_ctx": n_ctx,
+            "n_threads": n_threads,
+            # llama-cpp-python otherwise reads prompts with every core, which stalls when some of
+            # them are busy or belong to someone else.
+            "n_threads_batch": n_threads,
+            "n_gpu_layers": n_gpu_layers,
+        }
         self._n_ctx = n_ctx
         self._llama: Any = None
+        self._starts: dict[str, Any] = {}
         self._lock = threading.Lock()
 
     @property
@@ -66,10 +74,30 @@ class LlamaCppModel:
             del messages[1 : min(3, len(messages) - 1)]  # a question and its answer
         return messages
 
+    def _reuse_start(self, llama: Any, messages: list[Message]) -> str:
+        """Restore the model's memory of an earlier prompt that began the same way.
+
+        The safety, search and answer prompts each begin with the same long instructions every
+        time. llama.cpp keeps the part that still matches and reads only the rest.
+        """
+        name = messages[0]["content"][:80]
+        if name in self._starts:
+            llama.load_state(self._starts[name])
+        return name
+
+    def _keep_start(self, llama: Any, name: str) -> None:
+        if name not in self._starts:
+            state = llama.save_state()
+            # The saved scores are hundreds of MB and unused: at least one token is always read
+            # after restoring, which makes new ones. One row of zeros fits any number of tokens.
+            state.scores = state.scores[:1] * 0
+            self._starts[name] = state
+
     def stream(self, messages: list[Message], max_tokens: int = 400) -> Iterator[str]:
         """Yield the answer in pieces."""
         with self._lock:
             llama = self._load()
+            start = self._reuse_start(llama, messages)
             chunks = llama.create_chat_completion(
                 messages=self._fit(llama, messages, max_tokens + 64),
                 max_tokens=max_tokens,
@@ -80,14 +108,18 @@ class LlamaCppModel:
                 text = chunk["choices"][0]["delta"].get("content")
                 if text:
                     yield text
+            self._keep_start(llama, start)
 
     def extract(self, messages: list[Message], schema: dict[str, Any]) -> dict[str, Any]:
         """Return JSON that is constrained to `schema` while decoding."""
         with self._lock:
-            result = self._load().create_chat_completion(
+            llama = self._load()
+            start = self._reuse_start(llama, messages)
+            result = llama.create_chat_completion(
                 messages=messages,
                 max_tokens=160,
                 temperature=0.0,
                 response_format={"type": "json_object", "schema": schema},
             )
+            self._keep_start(llama, start)
         return json.loads(result["choices"][0]["message"]["content"])

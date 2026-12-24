@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14532d">
+  <meta name="theme-color" content="#101114">
   <title>Kisan-Sathi</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/scene.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -21,11 +22,17 @@
   </svg>
 
   <header class="top">
+    <svg class="face" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e2572b" d="M2 0h6v1h1v1h1v2H1V2h1z"/><path fill="#a5663b" d="M2 4h7v5H3V8H2z"/><path fill="#101114" d="M4 5h1v1H4zM7 5h1v1H7zM4 7h4v1H4z"/></svg>
     <div class="brand">
       <strong class="name" data-i18n="appName">Kisan-Sathi</strong>
       <span class="place" id="place"></span>
     </div>
     <span class="badge" id="demoBadge" hidden data-i18n="demoBadge">Demo</span>
+    <div class="langs" role="group" data-i18n-label="language">
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+      <button type="button" data-lang="hinglish" lang="hi-Latn">Hinglish</button>
+    </div>
     <button type="button" class="btn icon" id="settingsBtn" data-i18n-label="settings">
       <svg aria-hidden="true"><use href="#i-settings"/></svg>
     </button>
@@ -38,11 +45,16 @@
     <a href="#contacts"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="tabContacts">Contacts</span></a>
   </nav>
 
+  <div class="field-strip" id="fieldStrip">
+    <canvas aria-hidden="true"></canvas>
+    <div class="hello"><h1 data-i18n="heroTitle"></h1><p id="welcome" data-i18n="welcome"></p></div>
+  </div>
+
   <main id="main" tabindex="-1">
     <p class="notice error" id="appError" role="alert" hidden></p>
 
     <section id="view-ask" class="view" aria-labelledby="h-ask">
-      <h1 id="h-ask" data-i18n="askTitle">Ask</h1>
+      <h2 id="h-ask" class="sr-only" data-i18n="askTitle">Ask</h2>
       <div id="nudges" class="nudges" aria-live="polite"></div>
       <div class="field inline">
         <label for="crop" data-i18n="crop">Crop</label>
@@ -108,7 +120,7 @@
 
       <div class="head-row">
         <h2 data-i18n="entriesTitle">All transactions</h2>
-        <a class="btn" href="/api/ledger/export" download="kisan-ledger.csv" data-i18n="exportCsv">Export CSV</a>
+        <button type="button" class="btn" id="exportCsv" data-i18n="exportCsv">Export CSV</button>
       </div>
       <ul class="list" id="entries"></ul>
     </section>
@@ -134,6 +146,12 @@
       <div id="contacts"></div>
     </section>
   </main>
+
+  <footer class="foot">
+    <p id="publicNote" hidden><span data-i18n="publicNote"></span>
+      <button type="button" class="link" id="publicReset" data-i18n="reset"></button></p>
+    <p><a href="https://xandie985.github.io/Kisan-Sathi/" target="_blank" rel="noopener" data-i18n="about"></a></p>
+  </footer>
 
   <dialog id="profileDialog" aria-labelledby="profileTitle">
     <form id="profileForm">

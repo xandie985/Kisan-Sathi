@@ -4,14 +4,15 @@ import csv
 import io
 import json
 import sqlite3
-from collections.abc import Generator
+import threading
+from collections.abc import Callable, Generator
 from contextlib import closing
 from datetime import date
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
 import uvicorn
-from fastapi import FastAPI, File, Form, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, Request, UploadFile
 from fastapi import Path as PathParam
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
@@ -27,9 +28,12 @@ from kisan_sathi.config import CROPS, DATA_DIR, Settings
 from kisan_sathi.db import Database, NotFound
 from kisan_sathi.llm import ChatModel, LlamaCppModel
 from kisan_sathi.retrieval import GuideIndex
+from kisan_sathi.safety import second_look
+from kisan_sathi.visitors import Visitors
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 MAX_AUDIO_BYTES = 2_500_000  # a little over 60 seconds of 16 kHz mono 16-bit audio
+MAX_WAITING = 4  # the model answers one question at a time; more than this would wait minutes
 HISTORY_MESSAGES = 4  # two questions and their answers
 
 Lang = Literal["en", "hi", "hinglish"]
@@ -101,8 +105,22 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
     app = FastAPI(title="Kisan-Sathi")
     # There is no login, so a web page must not reach the local server through its own host name.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
-    db = Database(settings.db_path)
-    db.init()
+    if settings.public:
+        visitors = Visitors(settings.db_path.parent / "visitors")
+
+        def store(
+            x_visitor: Annotated[str, Header(pattern=r"^[A-Za-z0-9-]{32,64}$")],
+        ) -> Database:
+            return visitors.database(x_visitor)
+    else:
+        own = Database(settings.db_path)
+        own.init()
+
+        def store() -> Database:
+            return own
+
+    Store = Annotated[Database, Depends(store)]
+    queue = threading.BoundedSemaphore(MAX_WAITING)
     templates = calendar.load_templates(DATA_DIR / "crop_calendar.json")
     contacts = load_contacts(DATA_DIR / "contacts.json")
     if model is None and settings.backend == "llama_cpp":
@@ -112,6 +130,9 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
     transcriber = Transcriber(settings.whisper_path, settings.n_threads)
     index = GuideIndex.from_folder(DATA_DIR)
     assistant = Assistant(index, contacts, model)
+    if settings.public and getattr(model, "available", False):
+        # Load the weights now, so that the first visitor does not wait for them.
+        threading.Thread(target=second_look, args=("gehun", model), daemon=True).start()
 
     @app.exception_handler(ApiError)
     def on_api_error(_: Request, exc: ApiError) -> JSONResponse:
@@ -139,14 +160,15 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
             "model": "none" if model is None else settings.model_path.stem,
             "model_ready": ready,
             "asr_ready": transcriber.available,
+            "public": settings.public,
         }
 
     @app.get("/api/profile")
-    def get_profile() -> dict[str, str] | None:
+    def get_profile(db: Store) -> dict[str, str] | None:
         return db.get_profile()
 
     @app.put("/api/profile")
-    def put_profile(body: ProfileIn) -> dict[str, str]:
+    def put_profile(db: Store, body: ProfileIn) -> dict[str, str]:
         return db.save_profile(**body.model_dump())
 
     @app.get("/api/crops")
@@ -170,8 +192,9 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
             raise ApiError(422, "invalid", "history is not a list of chat turns") from exc
         if not message.strip():
             raise ApiError(422, "invalid", "message is empty")
-        events = assistant.ask(message.strip(), lang, crop, turns)
-        return EventStream(events)
+        if not queue.acquire(blocking=False):
+            raise ApiError(429, "busy", "Too many questions are waiting. Try again in a minute.")
+        return EventStream(assistant.ask(message.strip(), lang, crop, turns), queue.release)
 
     @app.post("/api/transcribe")
     def transcribe(
@@ -196,15 +219,15 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
         return ledger.parse(body.text, date.today(), model)
 
     @app.get("/api/ledger")
-    def get_ledger() -> dict[str, Any]:
+    def get_ledger(db: Store) -> dict[str, Any]:
         return {"summary": db.ledger_summary(), "entries": db.list_ledger_entries()}
 
     @app.post("/api/ledger", status_code=201)
-    def add_ledger(body: LedgerIn) -> dict[str, Any]:
+    def add_ledger(db: Store, body: LedgerIn) -> dict[str, Any]:
         return db.add_ledger_entry(**body.model_dump())
 
     @app.get("/api/ledger/export")
-    def export_ledger() -> Response:
+    def export_ledger(db: Store) -> Response:
         out = io.StringIO()
         fields = ["date", "type", "item", "quantity", "unit", "amount"]
         writer = csv.DictWriter(out, fields, extrasaction="ignore")
@@ -215,24 +238,24 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
         return Response("\ufeff" + out.getvalue(), media_type="text/csv", headers=headers)
 
     @app.delete("/api/ledger/{entry_id}", status_code=204)
-    def delete_ledger(entry_id: RowId) -> None:
+    def delete_ledger(db: Store, entry_id: RowId) -> None:
         db.delete_ledger_entry(entry_id)
 
     @app.delete("/api/ledger", status_code=204)
-    def clear_ledger() -> None:
+    def clear_ledger(db: Store) -> None:
         db.clear_ledger()
 
     @app.get("/api/calendars")
-    def list_calendars() -> list[dict[str, Any]]:
+    def list_calendars(db: Store) -> list[dict[str, Any]]:
         return db.list_calendars()
 
     @app.post("/api/calendars", status_code=201)
-    def add_calendar(body: CalendarIn) -> dict[str, Any]:
+    def add_calendar(db: Store, body: CalendarIn) -> dict[str, Any]:
         tasks = calendar.build_tasks(body.crop, body.sow_date)
         return db.add_calendar(body.crop, body.variety, body.sow_date, tasks)
 
     @app.patch("/api/calendars/{calendar_id}")
-    def move_calendar(calendar_id: RowId, body: SowDateIn) -> dict[str, Any]:
+    def move_calendar(db: Store, calendar_id: RowId, body: SowDateIn) -> dict[str, Any]:
         current = db.get_calendar(calendar_id)
         if current is None:
             raise NotFound(f"calendar {calendar_id} not found")
@@ -240,19 +263,19 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
         return db.update_calendar_dates(calendar_id, body.sow_date, tasks)
 
     @app.delete("/api/calendars/{calendar_id}", status_code=204)
-    def delete_calendar(calendar_id: RowId) -> None:
+    def delete_calendar(db: Store, calendar_id: RowId) -> None:
         db.delete_calendar(calendar_id)
 
     @app.patch("/api/tasks/{task_id}", status_code=204)
-    def set_task(task_id: RowId, body: StatusIn) -> None:
+    def set_task(db: Store, task_id: RowId, body: StatusIn) -> None:
         db.set_task_status(task_id, body.status)
 
     @app.get("/api/nudges")
-    def nudges(lang: Lang = "en") -> list[dict[str, Any]]:
+    def nudges(db: Store, lang: Lang = "en") -> list[dict[str, Any]]:
         return calendar.build_nudges(db.list_calendars(), lang, date.today())
 
     @app.delete("/api/data", status_code=204)
-    def reset() -> None:
+    def reset(db: Store) -> None:
         db.reset()
 
     @app.get("/")
@@ -266,7 +289,10 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
 class EventStream(StreamingResponse):
     """Sends events as JSON lines and stops the model if the browser disconnects."""
 
-    def __init__(self, events: Generator[dict[str, Any]]) -> None:
+    def __init__(
+        self, events: Generator[dict[str, Any]], on_close: Callable[[], None] = lambda: None
+    ) -> None:
+        self._on_close = on_close
         self._lines = _ndjson(events)
         super().__init__(self._lines, media_type="application/x-ndjson")
 
@@ -275,6 +301,7 @@ class EventStream(StreamingResponse):
             await super().__call__(scope, receive, send)
         finally:
             self._lines.close()  # otherwise the unfinished answer keeps the model lock
+            self._on_close()
 
 
 def _ndjson(events: Generator[dict[str, Any]]) -> Generator[str]:
