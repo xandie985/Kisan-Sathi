@@ -12,12 +12,13 @@ license: mit
 
 An offline assistant for wheat and potato growers in Uttar Pradesh, India. Farmers ask in Hindi,
 Hinglish or English. Answers come from 35 guides based on official sources, written by a small language model that
-runs on the device. No account, no cloud, no network after setup.
+runs on the device. It can remember the farmer's own fields, so dates and amounts fit their crop and
+land. No account, no cloud, no network after setup.
 
 **[Try it online](https://huggingface.co/spaces/sxandie/kisan-sathi)** (small free server, so slower than a laptop) ·
 **[Project page](https://xandie985.github.io/Kisan-Sathi/)**
 
-![Ask, safety and ledger screens](docs/images/screens.png)
+![A personal watering date, an emergency answer and the My farm screen](docs/images/screens.png)
 
 ## Results
 
@@ -49,6 +50,8 @@ flowchart TD
     P -->|none| A[Says it does not know<br/>and gives the Kisan Call Centre]
     G --> L[Gemma 4 E2B answers<br/>from the guides only]
     L --> O[Answer, source link<br/>and full guide text]
+    F[(My farm, kept on the device)] --> C[Code works out<br/>dates and amounts]
+    C --> O
 ```
 
 - **One spelling for every script.** गेहूं, gehu and gehun become the same key, so Hindi and Hinglish
@@ -123,7 +126,7 @@ python -m evals.run_safety test --model     # each evaluation is one command
 | Path | Contents |
 |---|---|
 | `app.py`, `web/` | HTTP API and a plain HTML/JS front end |
-| `kisan_sathi/` | Safety, search, model, ledger, calendar and storage, one module each |
+| `kisan_sathi/` | Safety, search, model, ledger, calendar, farm and storage, one module each |
 | `kisan_sathi/data/` | Guides with sources, contacts, crop calendar |
 | `evals/` | Test sets, scripts and saved results |
 | `docs/` | [Evaluation](docs/EVALUATION.md), [research](docs/RESEARCH.md), [safety sources](docs/SAFETY_SOURCES.md) |

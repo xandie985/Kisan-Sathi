@@ -139,4 +139,6 @@ se 1500 ki dawai udhaar li, likh lo") became a second false alarm on the CPU.
 ## Not measured
 
 Real farmers, field recordings, speed or accuracy on a phone, long conversations, dialects such as Awadhi and Bhojpuri, and
-any effect on yield or income.
+any effect on yield or income. How often a sowing or watering report typed in chat is recognised,
+missed or misread is also unmeasured: it has unit tests with written examples only, and nothing is
+saved without the farmer's yes.

@@ -159,9 +159,6 @@ const STRINGS = {
   skipTask: ["Skip", "छोड़ें", "Skip karein"],
   unskipTask: ["Undo skip", "वापस लाएँ", "Wapas layein"],
   skipped: ["Skipped", "छोड़ा गया", "Skip kiya"],
-  nudge_today: ["Today", "आज", "Aaj"],
-  nudge_upcoming: ["In {n} days", "{n} दिन में", "{n} din mein"],
-  nudge_overdue: ["{n} days overdue", "{n} दिन देर", "{n} din late"],
   openCalendar: ["Open My farm", "'मेरा खेत' खोलें", "'Mera khet' kholein"],
 
   contactsTitle: ["Helplines and officers", "हेल्पलाइन और कृषि अधिकारी",
@@ -558,12 +555,9 @@ async function loadNudges() {
   const box = $("#nudges");
   try {
     const nudges = await api(`/api/nudges?lang=${state.lang}`);
-    const items = nudges.slice(0, 3).map((n) => {
-      const crop = state.crops.find((c) => c.key === n.crop);
-      const when = t(`nudge_${n.state}`, { n: Math.abs(n.days) });
-      return el("p", { class: `notice warn ${n.state}` },
-        el("strong", {}, `${crop ? pick(crop.display) : n.crop} · ${when}: `), n.text);
-    });
+    // The text from the server already names the crop and says how late or soon it is.
+    const items = nudges.slice(0, 3).map((n) =>
+      el("p", { class: `notice warn ${n.state}` }, n.text));
     if (items.length) items.push(el("a", { href: "#farm" }, t("openCalendar")));
     box.replaceChildren(...items);
   } catch (error) {
