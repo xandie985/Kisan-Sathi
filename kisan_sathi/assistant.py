@@ -4,10 +4,13 @@ import json
 import logging
 import time
 from collections.abc import Generator
+from datetime import date
 from pathlib import Path
 from typing import Any
 
-from kisan_sathi.land import amounts, take_land
+from kisan_sathi import farm
+from kisan_sathi.calendar import load_templates
+from kisan_sathi.land import Land, amounts, take_land
 from kisan_sathi.llm import ChatModel, Message, ModelUnavailable
 from kisan_sathi.messages import ABSTAIN, DEMO_NOTE, SAFETY
 from kisan_sathi.retrieval import GuideIndex, Hit
@@ -81,11 +84,12 @@ class Assistant:
         lang: str,
         crop: str,
         history: list[Message],
+        records: dict[str, Any] | None = None,
     ) -> Generator[Event]:
         """Yield the events described in README.md, always ending with `done`."""
         started = time.perf_counter()
         try:
-            yield from self._answer(question, lang, crop, history)
+            yield from self._answer(question, lang, crop, history, records)
         except ModelUnavailable as exc:
             yield {"type": "error", "code": "model_unavailable", "message": str(exc)}
             # The full safety check needs the model, so always leave the farmer someone to call.
@@ -96,7 +100,12 @@ class Assistant:
         yield {"type": "done", "ms": round((time.perf_counter() - started) * 1000)}
 
     def _answer(
-        self, question: str, lang: str, crop: str, history: list[Message]
+        self,
+        question: str,
+        lang: str,
+        crop: str,
+        history: list[Message],
+        records: dict[str, Any] | None,
     ) -> Generator[Event]:
         yield {"type": "status", "step": "safety"}
         category = check(question, self.model)
@@ -109,10 +118,25 @@ class Assistant:
             }
             return
 
+        # `records` is None when the farmer has turned memory off, or has nothing to remember.
+        asked = question
+        if records is not None:
+            report = farm.proposal(asked, crop, date.today())
+            event = report and _remember(report, records, lang)
+            if event:
+                yield event
+                if report["only"]:
+                    return
+            personal = _personal(asked, crop, records, lang)
+            if personal:
+                yield personal
+
         yield {"type": "status", "step": "search"}
         history = [{**turn, "content": take_land(turn["content"], lang)[0]} for turn in history]
         hits = find_guides(take_land(question, None)[0], crop, self.index, self.model)
         question, land = take_land(question, lang)
+        if not hits and records is not None and _personal(asked, crop, records, lang):
+            return  # the farmer's own dates are the answer
         if not hits:
             contacts = self.contacts_for("abstain")
             yield {"type": "abstain", "text": ABSTAIN[lang], "contacts": contacts}
@@ -133,7 +157,7 @@ class Assistant:
                 for h in hits
             ],
         }
-        worked_out = amounts(hits[0].guide, land, lang)
+        worked_out = _amounts(hits[0].guide, asked, land, records, lang)
         if worked_out:
             yield {"type": "amounts", **worked_out}
         if self.model is None:
@@ -143,6 +167,68 @@ class Assistant:
         yield {"type": "status", "step": "write"}
         for piece in self.model.stream(build_messages(question, lang, hits, history), 400):
             yield {"type": "token", "text": piece}
+
+
+def _personal(question: str, crop: str, records: dict[str, Any], lang: str) -> Event | None:
+    """The answer from the farmer's own dates, if this question calls for one."""
+    about = farm.topic(question)
+    crop = farm.said_crop(question) or crop
+    field = about and farm.field_for(records["calendars"], crop)
+    if not field:
+        return None
+    name = load_templates()[crop]["display"]
+    return {"type": "farm", **farm.reply(about, field, name, lang, date.today())}
+
+
+def _amounts(
+    guide: dict[str, Any],
+    question: str,
+    land: Land | None,
+    records: dict[str, Any] | None,
+    lang: str,
+) -> dict[str, Any] | None:
+    """Amounts for the land in the question, or else for the farmer's saved field."""
+    bigha = records["farm"]["bigha_per_acre"] if records else None
+    if land is None and records and farm.asks_amount(question):
+        field = farm.field_for(records["calendars"], guide["id"].split(".")[0])
+        if field and field["area"]:
+            saved = Land(field["area"], field["area_unit"])
+            worked_out = amounts(guide, saved, lang, bigha, saved=True)
+            if worked_out and field["sample"]:
+                label = {"en": "Sample farm", "hi": "नमूना खेत", "hinglish": "Sample khet"}[lang]
+                worked_out["title"] = f"{label} · {worked_out['title']}"
+            return worked_out
+    return amounts(guide, land, lang, bigha)
+
+
+def _remember(report: dict[str, Any], records: dict[str, Any], lang: str) -> Event | None:
+    """Ask before saving what the farmer reported. Nothing is saved here."""
+    crop, day = report["crop"], report["date"]
+    name = load_templates()[crop]["display"][lang]
+    field = farm.field_for(records["calendars"], crop)
+    when = farm.show_date(day, lang)
+    if report["kind"] == "sowing":
+        if any(c["crop"] == crop and c["sow_date"] == day for c in records["calendars"]):
+            return None
+        area = f", {report['area']:g} {report['area_unit']}" if report["area"] else ""
+        summary = {"en": "Sowed", "hi": "बुवाई", "hinglish": "Buwai"}[lang]
+        payload = {k: report[k] for k in ("crop", "area", "area_unit")} | {"sow_date": day}
+    else:
+        if (
+            not field
+            or day < field["sow_date"]
+            or any(w["date"] == day for w in field["waterings"])
+        ):
+            return None
+        area = ""
+        summary = {"en": "Watered", "hi": "सिंचाई", "hinglish": "Sinchai"}[lang]
+        payload = {"calendar_id": field["id"], "date": day}
+    return {
+        "type": "remember",
+        "kind": report["kind"],
+        "text": f"{summary}: {name}, {when}{area}",
+        "payload": payload,
+    }
 
 
 def load_contacts(path: Path) -> list[dict[str, Any]]:

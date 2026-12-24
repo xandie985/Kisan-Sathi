@@ -10,6 +10,7 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 
+from kisan_sathi import calendar
 from kisan_sathi.db import SAMPLE, Database
 
 KEEP_SECONDS = 24 * 3600
@@ -25,12 +26,17 @@ SAMPLES = [
     (4, "sale", "Potato", 18, "quintal", 22500),
 ]
 MAX_VISITORS = 2000
+SAMPLE_FIELD_AGE = 23  # days: the sample wheat is due its first irrigation
 
 
 def add_samples(db: Database) -> None:
-    """Fill a new visitor's ledger with the sample entries, dated relative to today."""
+    """Fill a new visitor's ledger and farm with samples, dated relative to today."""
     for days, *entry in SAMPLES:
         db.add_ledger_entry(date.today() - timedelta(days=days), *entry, created_at=SAMPLE)
+    sown = date.today() - timedelta(days=SAMPLE_FIELD_AGE)
+    tasks = calendar.build_tasks("wheat", sown)
+    field = db.add_calendar("wheat", "", sown, tasks, area=2, area_unit="acre", sample=True)
+    db.set_task_status(field["tasks"][0]["id"], "done")  # the sowing itself
 
 
 class Visitors:
@@ -47,8 +53,9 @@ class Visitors:
         db = Database(self.folder / f"{name}.db")
         with self._lock:
             self._prune()
-            if not db.path.exists():
-                db.init()
+            fresh = not db.path.exists()
+            db.init()  # also adds newer columns to a database made by an earlier version
+            if fresh:
                 add_samples(db)
             db.path.touch()  # marks the visit
         return db

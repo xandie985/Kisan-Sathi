@@ -61,6 +61,12 @@ flowchart TD
   the model.
 - **Crop calendar.** Tasks and reminders counted in days from the sowing date. The day numbers come
   from ICAR publications; the harvest dates are approximate, because they depend on the variety.
+- **My farm.** It keeps each field's crop, sowing date and land, the farmer's own bigha size and a
+  watering log. "When is my next watering?" is answered from these by code; the model never sees
+  them. "I sowed wheat on 10 November" is saved only after the farmer says yes. Each record can be
+  deleted, and memory can be switched off.
+- **Share for help.** Prepares a message with only what the farmer ticks, to edit and send by
+  WhatsApp or SMS. The app sends nothing itself, and emergency numbers stay first.
 
 ## Run it
 
@@ -106,6 +112,9 @@ python -m evals.run_safety test --model     # each evaluation is one command
 - The June version was run and tried out by hand on a Pixel 10 series phone. No timings were recorded, and
   this version has only been timed on a Mac: about 1.5 seconds to the first word on 4 CPU threads,
   0.5 on the GPU, and 8 in a container limited to 2 cores.
+- Watering dates are estimates from the sowing date and the last watering. The app knows nothing
+  about rain or soil moisture. It recognises a sowing or watering report by fixed rules, which have
+  unit tests but no measured accuracy.
 - Wheat and potato in Uttar Pradesh only. Each question is searched on its own, so a follow-up such
   as "and how much?" needs the topic repeated.
 

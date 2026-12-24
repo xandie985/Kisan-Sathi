@@ -31,6 +31,12 @@ _TITLE = {
 _UNIT_NAMES = {
     "acre": {"en": "acre", "hi": "एकड़", "hinglish": "acre"},
     "hectare": {"en": "hectare", "hi": "हेक्टेयर", "hinglish": "hectare"},
+    "bigha": {"en": "bigha", "hi": "बीघा", "hinglish": "bigha"},
+}
+_SAVED_TITLE = {
+    "en": "For your field of {area}",
+    "hi": "आपके {area} खेत के लिए",
+    "hinglish": "Aapke {area} khet ke liye",
 }
 _AMOUNT_UNITS = {
     "kg": {"en": "kg", "hi": "किलो", "hinglish": "kg"},
@@ -39,10 +45,11 @@ _AMOUNT_UNITS = {
 _ABOUT = {"en": "about", "hi": "लगभग", "hinglish": "lagbhag"}
 _BIGHA_NOTE = {
     "en": "A bigha is not the same size in every district, so this is for 1 acre. "
-    "Ask again with your land in acres.",
-    "hi": "बीघा हर ज़िले में एक जैसा नहीं होता, इसलिए यह 1 एकड़ के लिए है। अपनी ज़मीन एकड़ में बताकर दोबारा पूछें।",
+    "Add your bigha size in My farm, or ask in acres.",
+    "hi": "बीघा हर ज़िले में एक जैसा नहीं होता, इसलिए यह 1 एकड़ के लिए है। 'मेरा खेत' में अपने बीघे का नाप "
+    "भरें, या एकड़ में पूछें।",
     "hinglish": "Bigha har zile mein ek jaisa nahi hota, isliye yeh 1 acre ke liye hai. "
-    "Apni zameen acre mein batakar dobara poochhein.",
+    "'Mera khet' mein apne bighe ka naap bharein, ya acre mein poochhein.",
 }
 
 
@@ -109,16 +116,24 @@ def _number(value: float) -> str:
     return f"{value:.0f}" if value >= 10 else f"{value:.1f}".removesuffix(".0")
 
 
-def amounts(guide: dict[str, Any], land: Land | None, lang: str) -> dict[str, Any] | None:
+def amounts(
+    guide: dict[str, Any],
+    land: Land | None,
+    lang: str,
+    bigha_per_acre: float | None = None,
+    saved: bool = False,
+) -> dict[str, Any] | None:
     """Amounts of seed or fertilizer for this land, or None if there is nothing to work out."""
     rates = guide.get("rates")
     if not rates or land is None or land.value is None:
         return None
-    bigha = land.unit == "bigha"
-    value, unit = (1.0, "acre") if bigha else (land.value, land.unit)
-    hectares = value * HECTARES[unit]
+    # A bigha differs by district: without the farmer's own size, work it out for one acre.
+    unknown = land.unit == "bigha" and not bigha_per_acre
+    value, unit = (1.0, "acre") if unknown else (land.value, land.unit)
+    acres = value / bigha_per_acre if unit == "bigha" else None
+    hectares = acres * HECTARES["acre"] if acres else value * HECTARES[unit]
     name = _UNIT_NAMES[unit][lang]
-    if lang == "en" and value > 1:
+    if lang == "en" and value > 1 and unit != "bigha":
         name += "s"
     lines = []
     for rate in rates:
@@ -128,7 +143,7 @@ def amounts(guide: dict[str, Any], land: Land | None, lang: str) -> dict[str, An
             f"{rate['label'][lang]}: {_ABOUT[lang]} {amount} {_AMOUNT_UNITS[rate['unit']][lang]}"
         )
     return {
-        "title": _TITLE[lang].format(area=f"{value:g} {name}"),
+        "title": (_SAVED_TITLE if saved else _TITLE)[lang].format(area=f"{value:g} {name}"),
         "lines": lines,
-        "note": _BIGHA_NOTE[lang] if bigha else None,
+        "note": _BIGHA_NOTE[lang] if unknown else None,
     }

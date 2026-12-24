@@ -75,3 +75,17 @@ def test_samples_are_marked_and_do_not_come_back(public: TestClient) -> None:
 def test_the_farmers_own_ledger_starts_empty(tmp_path: Path) -> None:
     own = TestClient(create_app(make_settings(tmp_path), FakeModel()))
     assert own.get("/api/ledger").json()["entries"] == []
+
+
+def test_a_new_visitor_has_a_marked_sample_field_without_reminders(public: TestClient) -> None:
+    [field] = public.get("/api/calendars", headers=ANU).json()
+    assert field["sample"] and field["area"] == 2
+    assert public.get("/api/nudges", headers=ANU).json() == []
+    form = {"message": "when should I water wheat", "lang": "en", "crop": "wheat"}
+    answer = public.post("/api/ask", data=form, headers=ANU).text
+    assert "Sample farm" in answer
+    seed = {"message": "how much wheat seed", "lang": "en", "crop": "wheat"}
+    assert (
+        "Sample farm \u00b7 For your field" in public.post("/api/ask", data=seed, headers=ANU).text
+    )
+    assert "Sample farm" not in public.post("/api/ask", data=form).text

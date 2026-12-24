@@ -30,7 +30,7 @@ const STRINGS = {
   navLabel: ["Sections", "भाग", "Sections"],
   tabAsk: ["Ask", "पूछें", "Poochhein"],
   tabLedger: ["Ledger", "बहीखाता", "Bahi-khata"],
-  tabCalendar: ["Calendar", "फसल कैलेंडर", "Calendar"],
+  tabFarm: ["My farm", "मेरा खेत", "Mera khet"],
   tabContacts: ["Contacts", "संपर्क", "Contacts"],
   settings: ["Settings", "सेटिंग्स", "Settings"],
   language: ["Language", "भाषा", "Bhasha"],
@@ -146,15 +146,14 @@ const STRINGS = {
     "Yeh transaction delete karein?"],
 
   calendarTitle: ["Crop calendar", "फसल कैलेंडर", "Crop calendar"],
-  addCalendar: ["Add a crop calendar", "नया फसल कैलेंडर जोड़ें", "Naya crop calendar jodein"],
+  addCalendar: ["Add a field", "खेत जोड़ें", "Khet jodein"],
+  allTasks: ["Full calendar", "पूरा कैलेंडर", "Poora calendar"],
   variety: ["Variety", "किस्म", "Variety"],
   varietyPh: ["e.g. HD-2967", "उदा. HD-2967", "e.g. HD-2967"],
   sowDate: ["Sowing date", "बुवाई की तारीख", "Buwai ki tareekh"],
   changeDate: ["Change date", "तारीख बदलें", "Date badlein"],
-  createCalendar: ["Create calendar", "कैलेंडर बनाएँ", "Calendar banayein"],
-  noCalendars: ["No calendar yet. Add one with your sowing date.",
-    "अभी कोई कैलेंडर नहीं है। बुवाई की तारीख डालकर जोड़ें।",
-    "Abhi koi calendar nahi hai. Buwai ki tareekh daal kar jodein."],
+  createCalendar: ["Add field", "खेत जोड़ें", "Khet jodein"],
+  noCalendars: ["No field added yet.", "अभी कोई खेत नहीं जुड़ा।", "Abhi koi khet nahi juda."],
   confirmCalendar: ["Delete this calendar?", "क्या यह कैलेंडर हटाना है?",
     "Yeh calendar delete karein?"],
   skipTask: ["Skip", "छोड़ें", "Skip karein"],
@@ -163,7 +162,7 @@ const STRINGS = {
   nudge_today: ["Today", "आज", "Aaj"],
   nudge_upcoming: ["In {n} days", "{n} दिन में", "{n} din mein"],
   nudge_overdue: ["{n} days overdue", "{n} दिन देर", "{n} din late"],
-  openCalendar: ["Open calendar", "कैलेंडर खोलें", "Calendar kholein"],
+  openCalendar: ["Open My farm", "'मेरा खेत' खोलें", "'Mera khet' kholein"],
 
   contactsTitle: ["Helplines and officers", "हेल्पलाइन और कृषि अधिकारी",
     "Helpline aur krishi officers"],
@@ -200,6 +199,7 @@ const PRESETS = {
   wheat: [
     ["Wheat leaves are turning yellow, what should I do?", "गेहूं में पीलापन आ रहा है, क्या करूँ?",
       "Gehun mein peelapan aa raha hai, kya karein?"],
+    ["When is my next watering?", "मेरी अगली सिंचाई कब है?", "Meri agli sinchai kab hai?"],
     ["When should I irrigate wheat?", "गेहूं की सिंचाई की CRI अवस्था कब आती है?",
       "Gehun ki CRI sinchai stage kab aati hai?"],
     ["What fertilizer dose does wheat need?", "गेहूं के लिए खाद की सही मात्रा क्या है?",
@@ -442,7 +442,9 @@ function newTurn(message) {
       // The first numbers come before the text, so they can be tapped without scrolling.
       bot.prepend(el("h2", {}, t("safetyTitle")), el("div", { class: "call-now" },
         ...(ev.contacts || []).filter(dial).slice(0, 2).map(callButton)));
-      bot.append(contactList(ev.contacts || []));
+      bot.append(contactList(ev.contacts || []),
+        // Calling stays first. The message is only prepared, never sent from here.
+        shareButton(ev.category === "self_harm" ? "" : message, true));
     } else if (ev.type === "sources" && ev.items?.length) {
       for (const item of ev.items.filter((s) => s.check_first)) {
         answer.before(el("p", { class: "notice warn" }, el("strong", {}, item.check_first)));
@@ -453,6 +455,14 @@ function newTurn(message) {
             el("details", {}, el("summary", {}, t("fullGuide")), el("p", {}, s.body))))),
         el("p", { class: "caution" }, t("caution")));
       bot.append(sources);
+    } else if (ev.type === "remember") {
+      status.remove();
+      answer.before(rememberCard(ev));
+    } else if (ev.type === "farm") {
+      status.remove();
+      answer.before(el("div", { class: "amounts farm" }, el("strong", {}, ev.title),
+        el("ul", {}, ...ev.lines.map((line) => el("li", {}, line))),
+        el("p", { class: "muted" }, ev.note)));
     } else if (ev.type === "amounts") {
       answer.before(el("div", { class: "amounts" }, el("strong", {}, ev.title),
         el("ul", {}, ...ev.lines.map((line) => el("li", {}, line))),
@@ -466,7 +476,7 @@ function newTurn(message) {
       bot.className = "bubble bot abstain";
       answer.textContent = ev.text;
       bot.prepend(el("h2", {}, t("abstainTitle")));
-      bot.append(contactList(ev.contacts || []));
+      bot.append(contactList(ev.contacts || []), shareButton(message, false));
     } else if (ev.type === "error") {
       const known = STRINGS[`err_${ev.code}`];
       const detail = state.lang === "en" || !known ? ev.message : ev.code;
@@ -554,7 +564,7 @@ async function loadNudges() {
       return el("p", { class: `notice warn ${n.state}` },
         el("strong", {}, `${crop ? pick(crop.display) : n.crop} · ${when}: `), n.text);
     });
-    if (items.length) items.push(el("a", { href: "#calendar" }, t("openCalendar")));
+    if (items.length) items.push(el("a", { href: "#farm" }, t("openCalendar")));
     box.replaceChildren(...items);
   } catch (error) {
     box.replaceChildren(el("p", { class: "notice error" }, `${t("failLoad")} (${error.message})`));
@@ -849,6 +859,7 @@ async function changeCalendar(path, options, failKey) {
     window.alert(`${t(failKey)} (${error.message})`);
   }
   await loadCalendars();
+  loadFarm();
   loadNudges();
 }
 
@@ -882,6 +893,8 @@ const CALENDAR_SOURCES = {
     "Vikaspedia"]],
 };
 
+const openTasks = new Set(); // fields whose full calendar stays open when the page is redrawn
+
 function calendarCard(cal) {
   const crop = state.crops.find((c) => c.key === cal.crop);
   const title = [crop ? pick(crop.display) : cal.crop, cal.variety].filter(Boolean).join(" · ");
@@ -889,19 +902,28 @@ function calendarCard(cal) {
   const path = `/api/calendars/${cal.id}`;
   const tasks = [...cal.tasks].sort((a, b) => a.target_date.localeCompare(b.target_date));
   return el("article", { class: "card" },
-    el("h2", {}, title),
+    el("h2", {}, title, cal.sample ? el("span", { class: "tag" }, t("sampleField")) : null),
+    areaText(cal) ? el("p", { class: "muted" }, `${t("area")}: ${areaText(cal)}`) : null,
+    wateringBox(cal),
     el("form", { class: "row cal-edit", onsubmit: (e) => {
       e.preventDefault();
-      changeCalendar(path, { method: "PATCH", json: { sow_date: date.value } }, "failSave");
+      const land = new FormData(e.target);
+      const area = land.get("area") === "" ? null : Number(land.get("area"));
+      changeCalendar(path, { method: "PATCH", json: { sow_date: date.value, area,
+        area_unit: area ? land.get("area_unit") : null } }, "failSave");
     } },
     el("label", {}, t("sowDate"), date),
-    el("button", { type: "submit", class: "btn" }, t("changeDate")),
+    ...areaInputs(cal),
+    el("button", { type: "submit", class: "btn" }, t("saveChanges")),
     el("button", { type: "button", class: "btn danger", "aria-label": `${t("del")}: ${title}`,
       onclick: () => {
         if (!window.confirm(`${t("confirmCalendar")}\n${title}`)) return;
         changeCalendar(path, { method: "DELETE" }, "failDelete");
       } }, t("del"))),
-    el("ol", { class: "timeline" }, ...tasks.map(taskItem)),
+    el("details", { class: "all-tasks", open: openTasks.has(cal.id) ? "" : null,
+      ontoggle: (e) => openTasks[e.target.open ? "add" : "delete"](cal.id) },
+    el("summary", {}, t("allTasks")),
+    el("ol", { class: "timeline" }, ...tasks.map(taskItem))),
     el("p", { class: "muted basis" }, `${t("calSource")} `,
       ...(CALENDAR_SOURCES[cal.crop] || []).flatMap(([url, name], n) => [n ? ", " : "", link(url, name)]),
       `. ${t("calLimit")}`));
@@ -927,8 +949,12 @@ async function createCalendar(event) {
   button.disabled = true;
   $("#calError").hidden = true;
   try {
-    await api("/api/calendars", { method: "POST", json: Object.fromEntries(new FormData(form)) });
+    const data = Object.fromEntries(new FormData(form));
+    data.area = data.area === "" ? null : Number(data.area);
+    if (!data.area) data.area_unit = null;
+    await api("/api/calendars", { method: "POST", json: data });
     form.elements.variety.value = "";
+    form.elements.area.value = "";
     await loadCalendars();
     loadNudges();
   } catch (error) {
@@ -1041,11 +1067,12 @@ async function resetAll() {
   try {
     await api("/api/data", { method: "DELETE" });
   } catch (error) {
-    showError($("#profileError"), t("failDelete"), error);
+    showError($("#profileDialog").open ? $("#profileError") : $("#appError"), t("failDelete"), error);
     return;
   }
   state.profile = null;
   state.cropAge = null;
+  $("#farmForm").reset();
   resetChat();
   closeEntryForm();
   stopRecording(true);
@@ -1062,7 +1089,7 @@ async function resetAll() {
 
 /* ---------- Routing and startup ---------- */
 
-const VIEWS = ["ask", "ledger", "calendar", "contacts"];
+const VIEWS = ["ask", "ledger", "farm", "contacts"];
 
 function currentView() {
   const name = location.hash.slice(1);
@@ -1071,7 +1098,10 @@ function currentView() {
 
 function loadView(name) {
   if (name === "ledger") loadLedger();
-  if (name === "calendar") loadCalendars();
+  if (name === "farm") {
+    loadCalendars();
+    loadFarm();
+  }
   if (name === "contacts") loadContacts();
 }
 
@@ -1188,7 +1218,8 @@ function startScene() {
 }
 
 async function loadCropAge() {
-  const [newest] = await api("/api/calendars").catch(() => []);
+  // The sample field must not change the scenery: the demo keeps its grown crop.
+  const [newest] = (await api("/api/calendars").catch(() => [])).filter((c) => !c.sample);
   if (!newest) { state.cropAge = null; return; }
   const days = (Date.now() - new Date(`${newest.sow_date}T00:00:00`)) / 86400000;
   state.cropAge = days / (newest.crop === "wheat" ? 122 : 100);
@@ -1222,4 +1253,8 @@ async function start() {
   if (profile.status === "fulfilled" && !profile.value && !state.health?.public) openProfile();
 }
 
-start();
+// farm.js loads after this file and adds its strings and events before the page starts.
+document.addEventListener("DOMContentLoaded", () => {
+  bindFarmEvents();
+  start();
+});

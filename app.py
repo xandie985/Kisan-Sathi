@@ -21,7 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from starlette.types import Receive, Scope, Send
 
-from kisan_sathi import calendar, ledger
+from kisan_sathi import calendar, farm, ledger
 from kisan_sathi.asr import ASRUnavailable, BadAudio, Transcriber
 from kisan_sathi.assistant import Assistant, load_contacts
 from kisan_sathi.config import CROPS, DATA_DIR, Settings
@@ -36,9 +36,11 @@ WEB_DIR = Path(__file__).resolve().parent / "web"
 MAX_AUDIO_BYTES = 2_500_000  # a little over 60 seconds of 16 kHz mono 16-bit audio
 MAX_WAITING = 4  # the model answers one question at a time; more than this would wait minutes
 HISTORY_MESSAGES = 4  # two questions and their answers
+VISITOR = r"^[A-Za-z0-9-]{32,64}$"
 
 Lang = Literal["en", "hi", "hinglish"]
 Crop = Literal["wheat", "potato"]
+Unit = Literal["acre", "hectare", "bigha"]
 SowDate = Annotated[date, Field(ge=date(2000, 1, 1), le=date(2100, 1, 1))]
 RowId = Annotated[int, PathParam(ge=1, lt=2**63)]
 
@@ -71,10 +73,25 @@ class CalendarIn(_Body):
     crop: Crop
     variety: str = Field(default="", max_length=80)
     sow_date: SowDate
+    area: float | None = Field(default=None, gt=0, le=1000, allow_inf_nan=False)
+    area_unit: Unit | None = None
 
 
-class SowDateIn(_Body):
+class FieldIn(_Body):
     sow_date: SowDate
+    variety: str | None = Field(default=None, max_length=80)
+    area: float | None = Field(default=None, gt=0, le=1000, allow_inf_nan=False)
+    area_unit: Unit | None = None
+
+
+class FarmIn(_Body):
+    bigha_per_acre: float | None = Field(default=None, ge=0.5, le=10, allow_inf_nan=False)
+    water_source: str = Field(default="", max_length=60)
+    memory: bool = True
+
+
+class WateringIn(_Body):
+    date: SowDate
 
 
 class StatusIn(_Body):
@@ -109,10 +126,13 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
     if settings.public:
         visitors = Visitors(settings.db_path.parent / "visitors")
 
-        def store(
-            x_visitor: Annotated[str, Header(pattern=r"^[A-Za-z0-9-]{32,64}$")],
-        ) -> Database:
+        def store(x_visitor: Annotated[str, Header(pattern=VISITOR)]) -> Database:
             return visitors.database(x_visitor)
+
+        def maybe_store(
+            x_visitor: Annotated[str | None, Header(pattern=VISITOR)] = None,
+        ) -> Database | None:
+            return visitors.database(x_visitor) if x_visitor else None
     else:
         own = Database(settings.db_path)
         own.init()
@@ -120,7 +140,10 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
         def store() -> Database:
             return own
 
+        maybe_store = store
+
     Store = Annotated[Database, Depends(store)]
+    MaybeStore = Annotated[Database | None, Depends(maybe_store)]
     queue = threading.BoundedSemaphore(MAX_WAITING)
     templates = calendar.load_templates(DATA_DIR / "crop_calendar.json")
     contacts = load_contacts(DATA_DIR / "contacts.json")
@@ -177,6 +200,18 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
     def put_profile(db: Store, body: ProfileIn) -> dict[str, str]:
         return db.save_profile(**body.model_dump())
 
+    @app.delete("/api/profile", status_code=204)
+    def delete_profile(db: Store) -> None:
+        db.delete_profile()
+
+    @app.get("/api/farm")
+    def get_farm(db: Store) -> dict[str, Any]:
+        return db.get_farm()
+
+    @app.put("/api/farm")
+    def put_farm(db: Store, body: FarmIn) -> dict[str, Any]:
+        return db.save_farm(**body.model_dump())
+
     @app.get("/api/crops")
     def crops() -> list[dict[str, Any]]:
         return [{"key": crop, "display": templates[crop]["display"]} for crop in CROPS]
@@ -187,6 +222,7 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
 
     @app.post("/api/ask")
     def ask(
+        db: MaybeStore,
         lang: Annotated[Lang, Form()],
         crop: Annotated[Crop, Form()],
         message: Annotated[str, Form(max_length=2000)] = "",
@@ -200,7 +236,11 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
             raise ApiError(422, "invalid", "message is empty")
         if not queue.acquire(blocking=False):
             raise ApiError(429, "busy", "Too many questions are waiting. Try again in a minute.")
-        return EventStream(assistant.ask(message.strip(), lang, crop, turns), queue.release)
+        records = None
+        if db is not None and db.get_farm()["memory"]:
+            records = {"farm": db.get_farm(), "calendars": db.list_calendars()}
+        events = assistant.ask(message.strip(), lang, crop, turns, records)
+        return EventStream(events, queue.release)
 
     @app.post("/api/transcribe")
     def transcribe(
@@ -266,19 +306,42 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
     @app.post("/api/calendars", status_code=201)
     def add_calendar(db: Store, body: CalendarIn) -> dict[str, Any]:
         tasks = calendar.build_tasks(body.crop, body.sow_date)
-        return sown(db, db.add_calendar(body.crop, body.variety, body.sow_date, tasks))
+        area = body.area if body.area_unit else None
+        saved = db.add_calendar(
+            body.crop, body.variety, body.sow_date, tasks, area, body.area_unit if area else None
+        )
+        return sown(db, saved)
 
     @app.patch("/api/calendars/{calendar_id}")
-    def move_calendar(db: Store, calendar_id: RowId, body: SowDateIn) -> dict[str, Any]:
+    def move_calendar(db: Store, calendar_id: RowId, body: FieldIn) -> dict[str, Any]:
         current = db.get_calendar(calendar_id)
         if current is None:
             raise NotFound(f"calendar {calendar_id} not found")
         tasks = calendar.build_tasks(current["crop"], body.sow_date)
+        # Only what was sent changes. A sample that the farmer edits becomes the farmer's own.
+        changes = body.model_dump(exclude={"sow_date"}, exclude_unset=True)
+        if "area" in changes and not (changes["area"] and changes.get("area_unit")):
+            changes |= {"area": None, "area_unit": None}
+        db.update_field(calendar_id, changes)
         return sown(db, db.update_calendar_dates(calendar_id, body.sow_date, tasks))
 
     @app.delete("/api/calendars/{calendar_id}", status_code=204)
     def delete_calendar(db: Store, calendar_id: RowId) -> None:
         db.delete_calendar(calendar_id)
+
+    @app.post("/api/calendars/{calendar_id}/waterings", status_code=201)
+    def add_watering(db: Store, calendar_id: RowId, body: WateringIn) -> dict[str, Any]:
+        field = db.get_calendar(calendar_id)
+        if field is None:
+            raise NotFound(f"calendar {calendar_id} not found")
+        if not field["sow_date"] <= body.date.isoformat() <= date.today().isoformat():
+            raise ApiError(422, "invalid", "date must be between the sowing date and today")
+        stage = farm.watered_stage(field["tasks"], body.date)
+        return {"id": db.add_watering(calendar_id, body.date, stage)}
+
+    @app.delete("/api/waterings/{watering_id}", status_code=204)
+    def delete_watering(db: Store, watering_id: RowId) -> None:
+        db.delete_watering(watering_id)
 
     @app.patch("/api/tasks/{task_id}", status_code=204)
     def set_task(db: Store, task_id: RowId, body: StatusIn) -> None:
@@ -286,7 +349,8 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
 
     @app.get("/api/nudges")
     def nudges(db: Store, lang: Lang = "en") -> list[dict[str, Any]]:
-        return calendar.build_nudges(db.list_calendars(), lang, date.today())
+        own = [c for c in db.list_calendars() if not c["sample"]]
+        return calendar.build_nudges(own, lang, date.today())
 
     @app.delete("/api/data", status_code=204)
     def reset(db: Store) -> None:
