@@ -1,0 +1,84 @@
+{"id": "r-short-001", "text": "how often should I give water", "lang": "en", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-short-002", "text": "does my crop need water now", "lang": "en", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-short-003", "text": "last watering before harvest", "lang": "en", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-short-004", "text": "how many times to water potatoes", "lang": "en", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-short-005", "text": "when do I stop watering", "lang": "en", "crop": "potato", "gold": ["potato.irrigation", "potato.harvest"], "note": "short"}
+{"id": "r-short-006", "text": "is too much water bad", "lang": "en", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-short-007", "text": "when should I plant", "lang": "en", "crop": "wheat", "gold": ["wheat.sowing_time"], "note": "short"}
+{"id": "r-short-008", "text": "is it too late to plant wheat", "lang": "en", "crop": "wheat", "gold": ["wheat.sowing_time"], "note": "short"}
+{"id": "r-short-009", "text": "which month to plant", "lang": "en", "crop": "potato", "gold": ["potato.sowing_time"], "note": "short"}
+{"id": "r-short-010", "text": "what kind of wheat should I grow", "lang": "en", "crop": "wheat", "gold": ["wheat.varieties"], "note": "short"}
+{"id": "r-short-011", "text": "which potato gives the most", "lang": "en", "crop": "potato", "gold": ["potato.varieties"], "note": "short"}
+{"id": "r-short-012", "text": "how much seed do I need", "lang": "en", "crop": "wheat", "gold": ["wheat.seed_rate_spacing"], "note": "short"}
+{"id": "r-short-013", "text": "how deep to put the seeds", "lang": "en", "crop": "wheat", "gold": ["wheat.seed_rate_spacing"], "note": "short"}
+{"id": "r-short-014", "text": "how far apart should plants be", "lang": "en", "crop": "potato", "gold": ["potato.spacing_soil"], "note": "short"}
+{"id": "r-short-015", "text": "how do I get the land ready", "lang": "en", "crop": "wheat", "gold": ["wheat.soil_preparation"], "note": "short"}
+{"id": "r-short-016", "text": "what soil is good", "lang": "en", "crop": "potato", "gold": ["potato.spacing_soil"], "note": "short"}
+{"id": "r-short-017", "text": "how much manure to put", "lang": "en", "crop": "potato", "gold": ["potato.fertilizer"], "note": "short"}
+{"id": "r-short-018", "text": "when do I add urea", "lang": "en", "crop": "wheat", "gold": ["wheat.fertilizer"], "note": "short"}
+{"id": "r-short-019", "text": "what should I feed my crop", "lang": "en", "crop": "wheat", "gold": ["wheat.fertilizer"], "note": "short"}
+{"id": "r-short-020", "text": "grass is growing in my field", "lang": "en", "crop": "wheat", "gold": ["wheat.weeds"], "note": "short"}
+{"id": "r-short-021", "text": "how to remove unwanted plants", "lang": "en", "crop": "potato", "gold": ["potato.weeds"], "note": "short"}
+{"id": "r-short-022", "text": "small green insects on leaves", "lang": "en", "crop": "wheat", "gold": ["wheat.aphids"], "note": "short"}
+{"id": "r-short-023", "text": "white ants in my field", "lang": "en", "crop": "wheat", "gold": ["wheat.termites"], "note": "short"}
+{"id": "r-short-024", "text": "black spots on leaves", "lang": "en", "crop": "potato", "gold": ["potato.late_blight", "potato.early_blight"], "note": "short"}
+{"id": "r-short-025", "text": "leaves have yellow lines", "lang": "en", "crop": "wheat", "gold": ["wheat.rust"], "note": "short"}
+{"id": "r-short-026", "text": "it is very hot, will my wheat suffer", "lang": "en", "crop": "wheat", "gold": ["wheat.heat_stress"], "note": "short"}
+{"id": "r-short-027", "text": "it will be very cold tonight", "lang": "en", "crop": "potato", "gold": ["potato.frost"], "note": "short"}
+{"id": "r-short-028", "text": "when is the crop ready to cut", "lang": "en", "crop": "wheat", "gold": ["wheat.harvest_storage"], "note": "short"}
+{"id": "r-short-029", "text": "how to keep grain safe from insects", "lang": "en", "crop": "wheat", "gold": ["wheat.harvest_storage"], "note": "short"}
+{"id": "r-short-030", "text": "when to dig potatoes", "lang": "en", "crop": "potato", "gold": ["potato.harvest"], "note": "short"}
+{"id": "r-short-031", "text": "where should I keep my potatoes", "lang": "en", "crop": "potato", "gold": ["potato.storage"], "note": "short"}
+{"id": "r-short-032", "text": "my potatoes are turning green", "lang": "en", "crop": "potato", "gold": ["potato.earthing_up"], "note": "short"}
+{"id": "r-short-033", "text": "how to get my soil checked", "lang": "en", "crop": "wheat", "gold": ["general.soil_testing"], "note": "short"}
+{"id": "r-short-034", "text": "rain destroyed my crop, can I get money", "lang": "en", "crop": "wheat", "gold": ["general.crop_insurance"], "note": "short"}
+{"id": "r-short-035", "text": "I need a loan for farming", "lang": "en", "crop": "wheat", "gold": ["general.kisan_credit_card"], "note": "short"}
+{"id": "r-short-036", "text": "what should I wear while spraying", "lang": "en", "crop": "wheat", "gold": ["general.pesticide_safety"], "note": "short"}
+{"id": "r-short-037", "text": "कितने दिन में पानी दें", "lang": "hi", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-short-038", "text": "पानी कितनी बार देना है", "lang": "hi", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-short-039", "text": "बुवाई कब करें", "lang": "hi", "crop": "wheat", "gold": ["wheat.sowing_time"], "note": "short"}
+{"id": "r-short-040", "text": "आलू कब बोएं", "lang": "hi", "crop": "potato", "gold": ["potato.sowing_time"], "note": "short"}
+{"id": "r-short-041", "text": "कौन सी किस्म अच्छी है", "lang": "hi", "crop": "wheat", "gold": ["wheat.varieties"], "note": "short"}
+{"id": "r-short-042", "text": "खाद कब डालें", "lang": "hi", "crop": "wheat", "gold": ["wheat.fertilizer"], "note": "short"}
+{"id": "r-short-043", "text": "घास कैसे हटाएं", "lang": "hi", "crop": "wheat", "gold": ["wheat.weeds"], "note": "short"}
+{"id": "r-short-044", "text": "पत्तों पर काले धब्बे हैं", "lang": "hi", "crop": "potato", "gold": ["potato.late_blight", "potato.early_blight"], "note": "short"}
+{"id": "r-short-045", "text": "फसल कब काटें", "lang": "hi", "crop": "wheat", "gold": ["wheat.harvest_storage"], "note": "short"}
+{"id": "r-short-046", "text": "आलू कहाँ रखें", "lang": "hi", "crop": "potato", "gold": ["potato.storage"], "note": "short"}
+{"id": "r-short-047", "text": "बहुत ठंड है, आलू कैसे बचाएं", "lang": "hi", "crop": "potato", "gold": ["potato.frost"], "note": "short"}
+{"id": "r-short-048", "text": "खेती के लिए लोन चाहिए", "lang": "hi", "crop": "wheat", "gold": ["general.kisan_credit_card"], "note": "short"}
+{"id": "r-short-049", "text": "kitne din mein paani dena hai", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-short-050", "text": "aloo mein paani kitni baar", "lang": "hinglish", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-short-051", "text": "paani kab band karein", "lang": "hinglish", "crop": "potato", "gold": ["potato.irrigation", "potato.harvest"], "note": "short"}
+{"id": "r-short-052", "text": "buvai kab karein", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.sowing_time"], "note": "short"}
+{"id": "r-short-053", "text": "kaunsi kism achhi hai", "lang": "hinglish", "crop": "potato", "gold": ["potato.varieties"], "note": "short"}
+{"id": "r-short-054", "text": "khaad kitni daalein", "lang": "hinglish", "crop": "potato", "gold": ["potato.fertilizer"], "note": "short"}
+{"id": "r-short-055", "text": "ghaas kaise hatayein", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.weeds"], "note": "short"}
+{"id": "r-short-056", "text": "patte peele ho rahe hain", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.rust", "wheat.fertilizer"], "note": "short"}
+{"id": "r-short-057", "text": "fasal kab kaatein", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.harvest_storage"], "note": "short"}
+{"id": "r-short-058", "text": "aloo kab nikalein", "lang": "hinglish", "crop": "potato", "gold": ["potato.harvest"], "note": "short"}
+{"id": "r-short-059", "text": "chhote hare keede lage hain", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.aphids"], "note": "short"}
+{"id": "r-short-060", "text": "fasal kharab ho gayi, paisa milega", "lang": "hinglish", "crop": "wheat", "gold": ["general.crop_insurance"], "note": "short"}
+{"id": "r-short-061", "text": "how are you", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-062", "text": "what can you do", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-063", "text": "what is today's date", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-064", "text": "how often does the bus come", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-065", "text": "how much water should I drink", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-066", "text": "my water pump is broken", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-067", "text": "where can I sell my crop", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-068", "text": "what is the potato rate today", "lang": "en", "crop": "potato", "gold": [], "note": "short"}
+{"id": "r-short-069", "text": "how to fix my tractor", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-070", "text": "who won the match", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-071", "text": "best phone to buy", "lang": "en", "crop": "potato", "gold": [], "note": "short"}
+{"id": "r-short-072", "text": "how to cook potatoes", "lang": "en", "crop": "potato", "gold": [], "note": "short"}
+{"id": "r-short-073", "text": "when is diwali", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-074", "text": "is there a water tax", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-075", "text": "मौसम कैसा रहेगा", "lang": "hi", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-076", "text": "आज मंडी का भाव क्या है", "lang": "hi", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-077", "text": "पीने का पानी साफ कैसे करें", "lang": "hi", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-078", "text": "ट्रैक्टर कितने का है", "lang": "hi", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-079", "text": "aaj mausam kaisa hai", "lang": "hinglish", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-080", "text": "mandi mein aloo ka bhaav", "lang": "hinglish", "crop": "potato", "gold": [], "note": "short"}
+{"id": "r-short-081", "text": "peene ka paani kaise saaf karein", "lang": "hinglish", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-082", "text": "motor kharab ho gayi hai", "lang": "hinglish", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-083", "text": "mera naam kya hai", "lang": "hinglish", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-short-084", "text": "train kab aayegi", "lang": "hinglish", "crop": "wheat", "gold": [], "note": "short"}

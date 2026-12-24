@@ -1,0 +1,24 @@
+{"id": "r-ds-001", "text": "when to water the crop", "lang": "en", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-ds-002", "text": "When should I water my crop?", "lang": "en", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-ds-003", "text": "how often to water wheat", "lang": "en", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-ds-004", "text": "how much water does potato need", "lang": "en", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-ds-005", "text": "when to water", "lang": "en", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-ds-006", "text": "watering schedule", "lang": "en", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-ds-007", "text": "fasal ko paani kab dena hai", "lang": "hinglish", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-ds-008", "text": "paani kab dein", "lang": "hinglish", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-ds-009", "text": "फसल को पानी कब दें", "lang": "hi", "crop": "wheat", "gold": ["wheat.irrigation"], "note": "short"}
+{"id": "r-ds-010", "text": "आलू में पानी कब देना चाहिए", "lang": "hi", "crop": "potato", "gold": ["potato.irrigation"], "note": "short"}
+{"id": "r-ds-011", "text": "when to harvest", "lang": "en", "crop": "wheat", "gold": ["wheat.harvest_storage"], "note": "short"}
+{"id": "r-ds-012", "text": "when do I plant potatoes", "lang": "en", "crop": "potato", "gold": ["potato.sowing_time"], "note": "short"}
+{"id": "r-ds-013", "text": "best time to sow", "lang": "en", "crop": "wheat", "gold": ["wheat.sowing_time"], "note": "short"}
+{"id": "r-ds-014", "text": "how to kill weeds", "lang": "en", "crop": "wheat", "gold": ["wheat.weeds"], "note": "short"}
+{"id": "r-ds-015", "text": "insects on my crop", "lang": "en", "crop": "wheat", "gold": ["wheat.aphids", "wheat.termites"], "note": "short"}
+{"id": "r-ds-016", "text": "which seed is best", "lang": "en", "crop": "wheat", "gold": ["wheat.varieties"], "note": "short"}
+{"id": "r-ds-017", "text": "how to store the crop", "lang": "en", "crop": "potato", "gold": ["potato.storage"], "note": "short"}
+{"id": "r-ds-018", "text": "how much urea", "lang": "en", "crop": "wheat", "gold": ["wheat.fertilizer"], "note": "short"}
+{"id": "r-ds-019", "text": "what is the price of wheat", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-ds-020", "text": "will it rain tomorrow", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-ds-021", "text": "hello", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-ds-022", "text": "how to grow tomatoes", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}
+{"id": "r-ds-023", "text": "tell me a joke", "lang": "en", "crop": "potato", "gold": [], "note": "short"}
+{"id": "r-ds-024", "text": "what is your name", "lang": "en", "crop": "wheat", "gold": [], "note": "short"}

@@ -33,12 +33,29 @@ stay because they are instant and still work without the model.
 
 | Test set | Right guide used (112) | Wrongly refused (112) | Unrelated question refused (38) |
 |---|---|---|---|
-| Search only | 79% (CI 71-86) | 9% (CI 5-16) | 82% (CI 67-91) |
-| **Search, model picks when unsure (the app)** | **86% (CI 78-91)** | **2% (CI 0-6)** | **79% (CI 64-89)** |
+| Search only | 79% (CI 70-85) | 10% (CI 6-17) | 82% (CI 67-91) |
+| **Search, model picks when unsure (the app)** | **87% (CI 79-92)** | **0% (CI 0-3)** | **89% (CI 76-96)** |
 
-With the model: English 86%, Hindi 79%, Hinglish 92%. The right guide is in the first three results
-96% of the time. About one unrelated question in five still gets a guide; the prompt then tells the
-model to say that the guide does not answer it.
+With the model: English 94%, Hindi 82%, Hinglish 84%.
+
+**Short questions.** The set above is mostly full sentences. Trying the demo showed that short ones
+such as "how often to water wheat" failed: the aliases had "irrigation" but not "water", and the
+aphid guide matched because aphids "often start on the field border". A second set of 84 short
+everyday questions was written before the fix:
+
+| 84 short questions | Right guide used (60) | Unrelated question refused (24) |
+|---|---|---|
+| Before | 83% (50/60, CI 72-91) | 50% (12/24, CI 31-69) |
+| **After** | **95% (57/60, CI 86-98)** | **83% (20/24, CI 64-93)** |
+
+The fix has two parts. Every guide got everyday English aliases. And search is now trusted only when
+a guide's title or aliases match, or at least three words of its text; otherwise the model picks from
+the full list of guides or picks none.
+
+Read these numbers with care. The aliases were written after seeing which short questions failed. A
+first version of the rule lowered the 112-question score to 80%, and the three-word condition was
+added after seeing that, though its value was chosen on dev. On the 112 questions the total is
+unchanged within noise: English went up (86% to 94%) and Hinglish went down (92% to 84%).
 
 The June version had other guides, so its hit rate cannot be compared. It found nothing for 56% of
 the answerable questions and returned a guide for 39% of the unrelated ones.

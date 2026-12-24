@@ -28,6 +28,7 @@ from kisan_sathi.config import CROPS, DATA_DIR, Settings
 from kisan_sathi.db import Database, NotFound
 from kisan_sathi.llm import ChatModel, LlamaCppModel
 from kisan_sathi.retrieval import GuideIndex
+from kisan_sathi.router import pick_guide
 from kisan_sathi.safety import second_look
 from kisan_sathi.visitors import Visitors
 
@@ -131,8 +132,13 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
     index = GuideIndex.from_folder(DATA_DIR)
     assistant = Assistant(index, contacts, model)
     if settings.public and getattr(model, "available", False):
-        # Load the weights now, so that the first visitor does not wait for them.
-        threading.Thread(target=second_look, args=("gehun", model), daemon=True).start()
+        # Load the weights and read the fixed prompts now, so that the first visitor does not wait.
+        def warm_up() -> None:
+            second_look("gehun", model)
+            for crop in ("wheat", "potato"):
+                pick_guide("gehun", index.pool("", crop), model)
+
+        threading.Thread(target=warm_up, daemon=True).start()
 
     @app.exception_handler(ApiError)
     def on_api_error(_: Request, exc: ApiError) -> JSONResponse:
@@ -249,10 +255,18 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
     def list_calendars(db: Store) -> list[dict[str, Any]]:
         return db.list_calendars()
 
+    def sown(db: Database, saved: dict[str, Any]) -> dict[str, Any]:
+        """A sowing date in the past means that the sowing itself is done, not overdue."""
+        first = saved["tasks"][0]
+        if saved["sow_date"] >= date.today().isoformat() or first["status"] != "pending":
+            return saved
+        db.set_task_status(first["id"], "done")
+        return db.get_calendar(saved["id"]) or saved
+
     @app.post("/api/calendars", status_code=201)
     def add_calendar(db: Store, body: CalendarIn) -> dict[str, Any]:
         tasks = calendar.build_tasks(body.crop, body.sow_date)
-        return db.add_calendar(body.crop, body.variety, body.sow_date, tasks)
+        return sown(db, db.add_calendar(body.crop, body.variety, body.sow_date, tasks))
 
     @app.patch("/api/calendars/{calendar_id}")
     def move_calendar(db: Store, calendar_id: RowId, body: SowDateIn) -> dict[str, Any]:
@@ -260,7 +274,7 @@ def create_app(settings: Settings, model: ChatModel | None = None) -> FastAPI:
         if current is None:
             raise NotFound(f"calendar {calendar_id} not found")
         tasks = calendar.build_tasks(current["crop"], body.sow_date)
-        return db.update_calendar_dates(calendar_id, body.sow_date, tasks)
+        return sown(db, db.update_calendar_dates(calendar_id, body.sow_date, tasks))
 
     @app.delete("/api/calendars/{calendar_id}", status_code=204)
     def delete_calendar(db: Store, calendar_id: RowId) -> None:

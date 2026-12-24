@@ -97,7 +97,7 @@ td.win { color: var(--green); font-weight: 500; }
 <div class="scene" data-day="65"><div>
   <h2>The first perfect score was wrong.</h2>
   <p>The safety rules caught every emergency they were tuned on. On 132 new phrasings they caught 42%. That failure is why the model now checks what the rules let through.</p>
-  <div class="panel cells"><div><b>30/30</b><span>on the sentences used for tuning</span></div><div><b>42%</b><span>on new sentences, same rules</span></div><div><b>154</b><span>automated tests today</span></div></div>
+  <div class="panel cells"><div><b>30/30</b><span>on the sentences used for tuning</span></div><div><b>42%</b><span>on new sentences, same rules</span></div><div><b>168</b><span>automated tests today</span></div></div>
 </div></div>
 
 <div class="scene" data-day="85"><div>
@@ -129,7 +129,7 @@ td.win { color: var(--green); font-weight: 500; }
   <div><h3>What it does not claim</h3><p>It has not been trialled with farmers, so there are no figures for yield, income or daily use.</p></div>
 </div></section>
 
-<section id="build"><header><h2>How it is built</h2><p>About 2,350 lines of Python and a plain HTML and JavaScript front end.</p></header><div class="grid">
+<section id="build"><header><h2>How it is built</h2><p>About 2,400 lines of Python and a plain HTML and JavaScript front end.</p></header><div class="grid">
   <div><h3>Language model</h3><p>Gemma 4 E2B, Q4_K_M, run in process by llama.cpp with a 4,096-token context.</p></div>
   <div><h3>Search</h3><p>BM25 on phonetic keys, with 24 example questions per guide. Trigram fusion was built, measured and removed: it added nothing.</p></div>
   <div><h3>When search is unsure</h3><p>Gemma picks one of five guides or “none”. Its output is constrained, so it cannot invent a source.</p></div>
@@ -142,8 +142,8 @@ td.win { color: var(--green); font-weight: 500; }
   <thead><tr><th scope="col">Measure</th><th scope="col">Now (95% interval)</th><th scope="col">June 2026</th></tr></thead><tbody>
   <tr><th scope="row">Emergencies recognised, of 70</th><td class="win">100% <small>(95 to 100)</small></td><td>10%</td></tr>
   <tr><th scope="row">False alarms, of 70 ordinary questions</th><td class="win">3% <small>(1 to 10)</small></td><td>7%</td></tr>
-  <tr><th scope="row">Right guide used, of 112 questions</th><td class="win">86% <small>(78 to 91)</small></td><td>not comparable</td></tr>
-  <tr><th scope="row">Unrelated questions refused, of 38</th><td class="win">79% <small>(64 to 89)</small></td><td>61%</td></tr>
+  <tr><th scope="row">Right guide used, of 112 questions</th><td class="win">87% <small>(79 to 92)</small></td><td>not comparable</td></tr>
+  <tr><th scope="row">Unrelated questions refused, of 38</th><td class="win">89% <small>(76 to 96)</small></td><td>61%</td></tr>
   <tr><th scope="row">Ledger amount and type right, of 100</th><td class="win">66% <small>(56 to 75)</small></td><td>not measured</td></tr>
   <tr><th scope="row">Ledger wrong without a warning, of 100</th><td class="win">11% <small>(6 to 19)</small></td><td>not measured</td></tr>
 </tbody></table></div></section>

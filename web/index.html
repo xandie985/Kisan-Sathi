@@ -8,6 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/scene.js" defer></script>
+  <script src="/static/village.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -48,6 +49,7 @@
     <p class="notice error" id="appError" role="alert" hidden></p>
 
     <section id="view-ask" class="view" aria-labelledby="h-ask">
+      <canvas id="scene" aria-hidden="true"></canvas>
       <div class="scroll" id="scroll">
         <div id="nudges" class="nudges" aria-live="polite"></div>
         <div class="hello">
@@ -58,7 +60,7 @@
         <div id="presets" class="presets" data-i18n-label="presetsLabel" role="group"></div>
       </div>
       <p id="announce" class="sr-only" aria-live="polite"></p>
-      <div class="field-strip" id="fieldStrip"><canvas aria-hidden="true"></canvas></div>
+      <div class="field-strip" aria-hidden="true"></div>
       <div class="dock">
         <form id="askForm" class="composer">
           <p id="voiceStatus" class="voice-status" role="status" hidden></p>
@@ -123,6 +125,8 @@
         <h2 data-i18n="entriesTitle">All transactions</h2>
         <button type="button" class="btn" id="exportCsv" data-i18n="exportCsv">Export CSV</button>
       </div>
+      <p class="notice warn" id="sampleNote" hidden><span data-i18n="sampleNote"></span>
+        <button type="button" class="link" id="clearSamples" data-i18n="clearSamples"></button></p>
       <ul class="list" id="entries"></ul>
     </section>
 

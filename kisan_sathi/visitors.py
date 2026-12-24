@@ -7,12 +7,30 @@ used, as a file name. On a farmer's own device this module is not used: there is
 import hashlib
 import threading
 import time
+from datetime import date, timedelta
 from pathlib import Path
 
-from kisan_sathi.db import Database
+from kisan_sathi.db import SAMPLE, Database
 
 KEEP_SECONDS = 24 * 3600
+# Made-up ledger entries, so that a visitor sees a used ledger: days ago, type, item, quantity,
+# unit, rupees. The page marks them as samples.
+SAMPLES = [
+    (75, "purchase", "Seed potato", 8, "quintal", 12000),
+    (58, "purchase", "Wheat seed", 40, "kg", 1800),
+    (55, "purchase", "DAP", 2, "bag", 2700),
+    (40, "purchase", "Diesel for the pump", 15, "litre", 1350),
+    (30, "purchase", "Urea", 3, "bag", 800),
+    (12, "sale", "Potato", 12, "quintal", 14400),
+    (4, "sale", "Potato", 18, "quintal", 22500),
+]
 MAX_VISITORS = 2000
+
+
+def add_samples(db: Database) -> None:
+    """Fill a new visitor's ledger with the sample entries, dated relative to today."""
+    for days, *entry in SAMPLES:
+        db.add_ledger_entry(date.today() - timedelta(days=days), *entry, created_at=SAMPLE)
 
 
 class Visitors:
@@ -31,6 +49,7 @@ class Visitors:
             self._prune()
             if not db.path.exists():
                 db.init()
+                add_samples(db)
             db.path.touch()  # marks the visit
         return db
 

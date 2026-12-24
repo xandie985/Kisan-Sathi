@@ -1,3 +1,5 @@
+import pytest
+
 from kisan_sathi.config import DATA_DIR
 from kisan_sathi.retrieval import GuideIndex, Thresholds
 from kisan_sathi.router import find_guides
@@ -13,12 +15,28 @@ def test_confident_search_does_not_call_the_model() -> None:
     assert find_guides(QUESTION, "potato", INDEX, model)[0].guide["id"] == "potato.late_blight"
 
 
-def test_model_picks_among_candidates_when_search_is_unsure() -> None:
-    second = UNSURE.rank(QUESTION, "potato")[1]
+def test_model_picks_from_the_list_when_search_is_unsure() -> None:
+    second = UNSURE.pool(QUESTION, "potato")[1]
     picked = find_guides(QUESTION, "potato", UNSURE, FakeModel(extracted={"guide": 2}))
-    assert picked == [second]
+    assert [h.guide for h in picked] == [second]
 
 
 def test_model_can_decline_and_demo_mode_abstains() -> None:
     assert find_guides(QUESTION, "potato", UNSURE, FakeModel(extracted={"guide": 0})) == []
     assert find_guides(QUESTION, "potato", UNSURE, None) == []
+
+
+@pytest.mark.parametrize("crop", ["wheat", "potato"])
+@pytest.mark.parametrize(
+    "question",
+    ["how often should I water", "when to water the crop", "paani kab dein", "पानी कब दें"],
+)
+def test_everyday_watering_questions_find_irrigation(question: str, crop: str) -> None:
+    hits = find_guides(question, crop, INDEX, FakeModel(extracted={"guide": 0}))
+    assert hits[0].guide["id"] == f"{crop}.irrigation"
+
+
+def test_one_shared_word_in_the_text_is_not_enough() -> None:
+    # The sowing guide mentions Diwali once.
+    assert INDEX.search("when is diwali", "wheat")
+    assert find_guides("when is diwali", "wheat", INDEX, FakeModel(extracted={"guide": 0})) == []

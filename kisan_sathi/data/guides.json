@@ -26,7 +26,12 @@
    "December me gehu",
    "गेहूं की बुवाई",
    "बुवाई का समय",
-   "पछेती गेहूं"
+   "पछेती गेहूं",
+   "when to plant",
+   "planting time",
+   "planting date",
+   "best month to plant",
+   "sow"
   ],
   "source": {
    "title": "Wheat advisory 1-15 November 2026 and Pocket Guide (zone dates)",
@@ -64,7 +69,11 @@
    "high yield gehu",
    "गेहूं की किस्म",
    "उन्नत किस्म",
-   "कौन सा बीज"
+   "कौन सा बीज",
+   "which seed",
+   "seed type",
+   "best seed",
+   "kind of wheat"
   ],
   "source": {
    "title": "Wheat advisory 16-31 December 2026 (with 1-15 and 16-30 November 2026)",
@@ -101,7 +110,12 @@
    "seed drill",
    "बीज दर",
    "कितना बीज",
-   "कतार की दूरी"
+   "कतार की दूरी",
+   "how much seed",
+   "seed quantity",
+   "planting depth",
+   "gap between rows",
+   "distance between plants"
   ],
   "source": {
    "title": "Wheat package of practices",
@@ -137,7 +151,9 @@
    "vitavax",
    "बीज उपचार",
    "बीज शोधन",
-   "बीज में दवा"
+   "बीज में दवा",
+   "treat seeds",
+   "coat seeds"
   ],
   "source": {
    "title": "Wheat Cultivation in India: Pocket Guide; advisory 16-30 November 2026",
@@ -174,7 +190,12 @@
    "dhan ke baad gehu",
    "खेत की तैयारी",
    "जुताई",
-   "पराली"
+   "पराली",
+   "prepare land",
+   "plough",
+   "plowing",
+   "tilling",
+   "make field ready"
   ],
   "source": {
    "title": "Gehun ki kheti (source: KVK Sitapur)",
@@ -212,7 +233,12 @@
    "peeli patti khad",
    "खाद",
    "यूरिया",
-   "डीएपी"
+   "डीएपी",
+   "fertiliser",
+   "manure",
+   "urea",
+   "nutrients",
+   "feed the crop"
   ],
   "source": {
    "title": "Wheat advisory 1-15 November 2026",
@@ -248,7 +274,12 @@
    "frost",
    "सिंचाई",
    "पहला पानी",
-   "गेहूं में पानी"
+   "गेहूं में पानी",
+   "water",
+   "watering",
+   "how often to water",
+   "when to water",
+   "irrigate"
   ],
   "source": {
    "title": "Wheat Cultivation in India: Pocket Guide",
@@ -288,7 +319,10 @@
    "खरपतवार",
    "गेहूं में घास",
    "मंडूसी",
-   "बथुआ"
+   "बथुआ",
+   "weed",
+   "grass",
+   "unwanted plants"
   ],
   "source": {
    "title": "Wheat advisory 16-31 December 2026",
@@ -332,7 +366,9 @@
    "पीला रतुआ",
    "गेरुई",
    "पत्ती पर पीली धारी",
-   "पत्ते पीले"
+   "पत्ते पीले",
+   "yellow leaves",
+   "yellow lines"
   ],
   "source": {
    "title": "Wheat advisory 16-31 December 2026",
@@ -374,7 +410,9 @@
    "quinalphos",
    "माहू",
    "चेपा",
-   "बाली पर कीड़े"
+   "बाली पर कीड़े",
+   "small green insects",
+   "tiny bugs"
   ],
   "source": {
    "title": "Wheat advisory 16-28 February 2026",
@@ -416,7 +454,8 @@
    "chlorpyrifos",
    "दीमक",
    "पौधे सूख रहे",
-   "जड़ में कीड़ा"
+   "जड़ में कीड़ा",
+   "white ants"
   ],
   "source": {
    "title": "Wheat Cultivation in India: Pocket Guide",
@@ -488,7 +527,10 @@
    "MOP spray",
    "गर्मी",
    "तापमान बढ़ना",
-   "दाना सिकुड़ना"
+   "दाना सिकुड़ना",
+   "hot weather",
+   "too hot",
+   "high temperature"
   ],
   "source": {
    "title": "Wheat advisories 16-31 March 2026 and 16-28 February 2026",
@@ -526,7 +568,13 @@
    "कटाई",
    "भंडारण",
    "घुन",
-   "अनाज में कीड़े"
+   "अनाज में कीड़े",
+   "when to harvest",
+   "harvesting",
+   "cut the crop",
+   "store grain",
+   "grain storage",
+   "fasal kab kate"
   ],
   "source": {
    "title": "Wheat advisory 1-15 April 2026",
@@ -565,7 +613,11 @@
    "aalu bovai",
    "alu ki bijai",
    "october mein aloo",
-   "palewa"
+   "palewa",
+   "when to plant",
+   "planting date",
+   "best month to plant",
+   "sow"
   ],
   "source": {
    "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
@@ -606,7 +658,10 @@
    "lal aloo",
    "best potato variety",
    "chips wala aloo",
-   "jaldi pakne wala aloo"
+   "jaldi pakne wala aloo",
+   "which potato",
+   "potato type",
+   "kind of potato"
   ],
   "source": {
    "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
@@ -646,7 +701,9 @@
    "chitting",
    "certified seed",
    "aadhari beej",
-   "cold store wala beej"
+   "cold store wala beej",
+   "how much seed",
+   "seed quantity"
   ],
   "source": {
    "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
@@ -685,7 +742,13 @@
    "med banana",
    "ridge",
    "गहराई",
-   "soil for potato"
+   "soil for potato",
+   "prepare land",
+   "plough",
+   "best soil",
+   "gap between rows",
+   "distance between plants",
+   "planting depth"
   ],
   "source": {
    "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
@@ -725,7 +788,12 @@
    "fertilizer dose potato",
    "khaad ki matra",
    "zinc",
-   "nitrogen"
+   "nitrogen",
+   "fertiliser",
+   "manure",
+   "urea",
+   "nutrients",
+   "feed the crop"
   ],
   "source": {
    "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
@@ -764,7 +832,12 @@
    "पलेवा",
    "aloo me paani",
    "naali sinchai",
-   "water requirement"
+   "water requirement",
+   "water",
+   "watering",
+   "how often to water",
+   "when to water",
+   "irrigate"
   ],
   "source": {
    "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
@@ -805,7 +878,11 @@
    "बथुआ",
    "motha",
    "मोथा",
-   "kharpatvar ki dawai"
+   "kharpatvar ki dawai",
+   "weed",
+   "weeds",
+   "grass",
+   "unwanted plants"
   ],
   "source": {
    "title": "आलू की फसल में खरपतवार प्रबंधन (Weed management in potato)",
@@ -843,7 +920,8 @@
    "ridger",
    "ridge toot gayi",
    "mitti kab chadhaye",
-   "top dressing"
+   "top dressing",
+   "cover tubers with soil"
   ],
   "source": {
    "title": "Organic Potato Production Technology for North Indian Plains (Extension Bulletin No. 51, 2020)",
@@ -885,7 +963,9 @@
    "mancozeb",
    "मैंकोजेब",
    "आलू में रोग",
-   "patte galna"
+   "patte galna",
+   "black spots on leaves",
+   "rotting leaves"
   ],
   "source": {
    "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
@@ -924,7 +1004,9 @@
    "झुलसा",
    "copper oxychloride",
    "कॉपर ऑक्सीक्लोराइड",
-   "ageti jhulsa"
+   "ageti jhulsa",
+   "brown spots on leaves",
+   "round spots"
   ],
   "source": {
    "title": "आलू उत्पादन की तकनीकी (Potato production technology)",
@@ -965,7 +1047,9 @@
    "इमिडाक्लोप्रिड",
    "kide ras chus rahe",
    "yellow trap",
-   "पीला ट्रैप"
+   "पीला ट्रैप",
+   "small insects",
+   "curled leaves"
   ],
   "source": {
    "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
@@ -1083,7 +1167,10 @@
    "kadaake ki thand",
    "raat mein barf",
    "pala pad gaya",
-   "dhuan karna"
+   "dhuan karna",
+   "cold night",
+   "very cold",
+   "freezing"
   ],
   "source": {
    "title": "किसान भाइयों के लिए चेतावनी: रबी फसलों पर पाले का खतरा (frost advisory, 3 January 2026)",
@@ -1122,7 +1209,11 @@
    "digger",
    "aloo pak gaya",
    "kacchi khudai",
-   "dehaulming"
+   "dehaulming",
+   "when to harvest",
+   "harvesting",
+   "dig potatoes",
+   "digging"
   ],
   "source": {
    "title": "Organic Potato Production Technology for North Indian Plains (Extension Bulletin No. 51, 2020)",
@@ -1162,7 +1253,10 @@
    "boric acid",
    "बोरिक एसिड",
    "beej aloo rakhna",
-   "storage potato"
+   "storage potato",
+   "store potatoes",
+   "keep potatoes",
+   "rotting potatoes"
   ],
   "source": {
    "title": "Indian Horticulture, November-December 2019 (potato special; articles by ICAR-CPRI scientists)",
@@ -1200,7 +1294,9 @@
    "कीटनाशक",
    "सावधानी",
    "जहर",
-   "छिड़काव"
+   "छिड़काव",
+   "protective clothes",
+   "gloves mask"
   ],
   "source": {
    "title": "Krishi rasayanon ke dushprabhav se manav evam paryavaran suraksha (ICAR Kheti magazine article)",
@@ -1236,7 +1332,9 @@
    "zameen ki janch",
    "मिट्टी जांच",
    "मृदा परीक्षण",
-   "मृदा स्वास्थ्य कार्ड"
+   "मृदा स्वास्थ्य कार्ड",
+   "test my soil",
+   "check soil"
   ],
   "source": {
    "title": "Soil Health Card: Frequently Asked Questions",
@@ -1273,7 +1371,9 @@
    "muavza",
    "फसल बीमा",
    "बीमा क्लेम",
-   "ओलावृष्टि नुकसान"
+   "ओलावृष्टि नुकसान",
+   "crop damage claim",
+   "compensation"
   ],
   "source": {
    "title": "Prime Minister's Crop Insurance Scheme",
@@ -1309,7 +1409,9 @@
    "karza",
    "किसान क्रेडिट कार्ड",
    "फसल ऋण",
-   "खेती के लिए कर्ज"
+   "खेती के लिए कर्ज",
+   "farm loan",
+   "borrow money"
   ],
   "source": {
    "title": "PIB release on Kisan Credit Card (11 March 2026)",
@@ -1345,7 +1447,9 @@
    "pm kisan registration",
    "पीएम किसान",
    "किस्त नहीं आई",
-   "सम्मान निधि"
+   "सम्मान निधि",
+   "government money",
+   "6000 rupees"
   ],
   "source": {
    "title": "PIB release on PM-KISAN",

@@ -1,0 +1,73 @@
+{
+  "split": "short",
+  "hit@1": {
+    "hits": 55,
+    "total": 60,
+    "rate": 0.9167,
+    "low": 0.8193,
+    "high": 0.9639
+  },
+  "hit@3": {
+    "hits": 59,
+    "total": 60,
+    "rate": 0.9833,
+    "low": 0.9114,
+    "high": 0.9971
+  },
+  "hit@5": {
+    "hits": 59,
+    "total": 60,
+    "rate": 0.9833,
+    "low": 0.9114,
+    "high": 0.9971
+  },
+  "search_unsure": {
+    "hits": 28,
+    "total": 84,
+    "rate": 0.3333,
+    "low": 0.2418,
+    "high": 0.4395
+  },
+  "answered_with_right_guide": {
+    "hits": 57,
+    "total": 60,
+    "rate": 0.95,
+    "low": 0.863,
+    "high": 0.9829
+  },
+  "wrongly_abstained": {
+    "hits": 0,
+    "total": 60,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.0602
+  },
+  "correctly_abstained": {
+    "hits": 20,
+    "total": 24,
+    "rate": 0.8333,
+    "low": 0.6415,
+    "high": 0.9332
+  },
+  "right_guide_en": {
+    "hits": 34,
+    "total": 36,
+    "rate": 0.9444,
+    "low": 0.8186,
+    "high": 0.9846
+  },
+  "right_guide_hi": {
+    "hits": 11,
+    "total": 12,
+    "rate": 0.9167,
+    "low": 0.6461,
+    "high": 0.9851
+  },
+  "right_guide_hinglish": {
+    "hits": 12,
+    "total": 12,
+    "rate": 1.0,
+    "low": 0.7575,
+    "high": 1.0
+  }
+}

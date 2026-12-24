@@ -134,6 +134,13 @@ const STRINGS = {
   saved: ["Saved to the ledger.", "बहीखाता में जुड़ गया।", "Ledger mein save ho gaya."],
   entriesTitle: ["All transactions", "सभी लेनदेन", "Sabhi transactions"],
   exportCsv: ["Export CSV", "CSV निकालें", "CSV nikalein"],
+  sampleNote: ["The entries marked Sample are made up, to show how the ledger looks.",
+    "“नमूना” लिखी प्रविष्टियाँ काल्पनिक हैं, सिर्फ़ यह दिखाने के लिए कि बहीखाता कैसा दिखता है।",
+    "Jin par Sample likha hai woh kaalpanik hain, sirf yeh dikhane ke liye ki ledger kaisa dikhta hai."],
+  clearSamples: ["Remove samples", "नमूने हटाएँ", "Samples hatayein"],
+  sample: ["Sample", "नमूना", "Sample"],
+  calSource: ["Dates are counted from your sowing date, using:", "तारीखें आपकी बुवाई की तारीख से गिनी गई हैं। आधार:", "Tareekhein aapki buwai ki tareekh se gini gayi hain. Aadhaar:"],
+  calLimit: ["They do not know your weather or variety. Harvest dates are approximate.", "इनमें आपका मौसम या किस्म शामिल नहीं है। कटाई/खुदाई की तारीखें अनुमानित हैं।", "Inmein aapka mausam ya kism shaamil nahi hai. Katai/khudai ki tareekhein anumaanit hain."],
   noEntries: ["No transactions yet.", "अभी कोई लेनदेन नहीं है।", "Abhi koi transaction nahi hai."],
   confirmEntry: ["Delete this transaction?", "क्या यह लेनदेन हटाना है?",
     "Yeh transaction delete karein?"],
@@ -696,7 +703,19 @@ async function finishRecording() {
 
 /* ---------- Ledger ---------- */
 
+// Sample items are stored in English and shown in the chosen language.
+const SAMPLE_ITEMS = {
+  "Potato": ["Potato", "आलू", "Aloo"],
+  "Seed potato": ["Seed potato", "आलू का बीज", "Aloo ka beej"],
+  "Wheat seed": ["Wheat seed", "गेहूँ का बीज", "Gehun ka beej"],
+  "DAP": ["DAP", "डीएपी", "DAP"],
+  "Urea": ["Urea", "यूरिया", "Urea"],
+  "Diesel for the pump": ["Diesel for the pump", "पंप का डीज़ल", "Pump ka diesel"],
+};
+const isSample = (entry) => entry.created_at === "sample";
+
 function entryItem(entry) {
+  const name = (isSample(entry) && SAMPLE_ITEMS[entry.item]?.[LANGS.indexOf(state.lang)]) || entry.item;
   const qty = [entry.quantity, entry.unit].filter((v) => v !== null && v !== "").join(" ");
   const remove = async () => {
     if (!window.confirm(`${t("confirmEntry")}\n${entry.item} ${money(entry.amount)}`)) return;
@@ -709,11 +728,24 @@ function entryItem(entry) {
   };
   return el("li", { class: `entry ${entry.type}` },
     el("div", {},
-      el("strong", {}, entry.item), qty ? ` · ${qty}` : "",
+      el("strong", {}, name), qty ? ` · ${qty}` : "",
+      isSample(entry) ? el("span", { class: "tag" }, t("sample")) : null,
       el("div", { class: "muted" }, `${fmtDate(entry.date)} · ${t(entry.type)}`)),
     el("span", { class: "money" }, money(entry.amount)),
     el("button", { type: "button", class: "btn danger",
       "aria-label": `${t("del")}: ${entry.item} ${money(entry.amount)}`, onclick: remove }, t("del")));
+}
+
+async function clearSamples() {
+  try {
+    const { entries } = await api("/api/ledger");
+    for (const entry of entries.filter(isSample)) {
+      await api(`/api/ledger/${entry.id}`, { method: "DELETE" });
+    }
+  } catch (error) {
+    showError($("#appError"), t("failDelete"), error);
+  }
+  loadLedger();
 }
 
 async function loadLedger() {
@@ -723,6 +755,7 @@ async function loadLedger() {
     $("#sumIncome").textContent = money(summary.income);
     $("#sumExpense").textContent = money(summary.expense);
     $("#sumBalance").textContent = money(summary.balance);
+    $("#sampleNote").hidden = !entries.some(isSample);
     list.replaceChildren(...(entries.length ? entries.map(entryItem)
       : [el("li", { class: "empty" }, t("noEntries"))]));
   } catch (error) {
@@ -835,6 +868,16 @@ function taskItem(task) {
     t(skipped ? "unskipTask" : "skipTask")));
 }
 
+// Where the day numbers in crop_calendar.json come from.
+const CALENDAR_SOURCES = {
+  wheat: [["https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf",
+    "Wheat Cultivation in India: Pocket Guide (ICAR-IIWBR)"]],
+  potato: [["https://epubs.icar.org.in/index.php/PotatoJ/article/download/136097/51533/543589",
+    "Potato Journal (ICAR)"],
+  ["https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/vegetables-1/potato?lgn=en",
+    "Vikaspedia"]],
+};
+
 function calendarCard(cal) {
   const crop = state.crops.find((c) => c.key === cal.crop);
   const title = [crop ? pick(crop.display) : cal.crop, cal.variety].filter(Boolean).join(" · ");
@@ -854,7 +897,10 @@ function calendarCard(cal) {
         if (!window.confirm(`${t("confirmCalendar")}\n${title}`)) return;
         changeCalendar(path, { method: "DELETE" }, "failDelete");
       } }, t("del"))),
-    el("ol", { class: "timeline" }, ...tasks.map(taskItem)));
+    el("ol", { class: "timeline" }, ...tasks.map(taskItem)),
+    el("p", { class: "muted basis" }, `${t("calSource")} `,
+      ...(CALENDAR_SOURCES[cal.crop] || []).flatMap(([url, name], n) => [n ? ", " : "", link(url, name)]),
+      `. ${t("calLimit")}`));
 }
 
 async function loadCalendars() {
@@ -1033,7 +1079,7 @@ function showView() {
     else tab.removeAttribute("aria-current");
   }
   document.body.dataset.view = name;
-  scene?.redraw();
+  setScene();
   if (name === "ask") {
     loadNudges();
     loadCropAge();
@@ -1043,10 +1089,15 @@ function showView() {
 }
 
 function bindEvents() {
+  new ResizeObserver(([dock]) => {
+    $("#view-ask").style.setProperty("--dock", `${dock.target.offsetHeight}px`);
+    setScene();
+  }).observe($(".dock"));
   for (const button of document.querySelectorAll(".langs button")) {
     button.addEventListener("click", () => chooseLanguage(button.dataset.lang));
   }
   $("#exportCsv").addEventListener("click", exportCsv);
+  $("#clearSamples").addEventListener("click", clearSamples);
   $("#publicReset").addEventListener("click", resetAll);
   window.addEventListener("hashchange", showView);
   window.addEventListener("resize", setScene);
@@ -1094,28 +1145,41 @@ function bindEvents() {
 
 let scene = null;
 
-/** Before the first question the farmer stands on the message box. After it, only the dog stays. */
+/** The village is scenery for the web demo on a wide screen. The app on a phone, or on the farmer's
+    own computer, stays plain. */
+const wide = matchMedia("(min-width: 64rem) and (min-height: 36.01rem)");
+
 function sceneShape() {
   const chatting = document.body.classList.contains("chatting");
-  const small = window.innerWidth < 768;
-  return chatting || (small && window.innerHeight < 700) ? { px: 1.5, ground: 0.45, height: 11, bund: 9, farmer: false }
-    : { px: small ? 1.5 : 2, ground: 0.68, height: 24, bund: 15, farmer: true };
+  const column = () => {
+    const box = $("#askForm").getBoundingClientRect();
+    return [box.left, box.right];
+  };
+  return chatting ? { village: { field: 17, column }, height: 11, bund: 9 }
+    : { village: { field: 26, column }, height: 24, bund: 15 };
 }
 
 function setScene() {
-  scene?.set(sceneShape());
+  const show = Boolean(state.health?.public) && wide.matches;
+  document.body.classList.toggle("scenic", show);
+  if (!show || currentView() !== "ask") return;
+  if (scene) scene.set(sceneShape());
+  else startScene();
 }
 
 /** The field shows the visitor's own crop once a calendar exists. */
 function startScene() {
-  scene = createScene($("#fieldStrip canvas"), {
-    ...sceneShape(), sky: false, farmerScale: 2,
-    farmerX: () => (window.innerWidth < 768 ? 0.8 : 0.5 + Math.min(0.4, 300 / window.innerWidth)),
+  scene = createScene($("#scene"), {
+    ...sceneShape(), px: 2, farmerScale: 2,
+    // The farmer steps out of the field, into the yard, when the conversation starts.
+    farmerX: () => {
+      const [left, right] = sceneShape().village.column();
+      const x = document.body.classList.contains("chatting") ? right + 60 : right - (right - left) * 0.12;
+      return Math.min(x, window.innerWidth - 60) / window.innerWidth;
+    },
     stage: () => Math.max(0.04, Math.min(1, state.cropAge ?? 0.8)),
     busy: () => state.busy,
-    // On the farmer's own device the processor is needed for the model, so the picture is still.
-    still: !state.health?.public,
-    visible: () => currentView() === "ask",
+    visible: () => currentView() === "ask" && wide.matches,
   });
 }
 
@@ -1145,7 +1209,6 @@ async function start() {
   if (profile.status === "fulfilled") state.profile = profile.value;
   renderHeader();
   applyLanguage(state.profile?.language || store.get("lang") || (state.health?.public ? "en" : state.lang));
-  startScene();
   const failed = [health, profile, crops].find((r) => r.status === "rejected");
   if (failed) showError($("#appError"), t("failLoad"), failed.reason);
   else if (health.value.mode !== "demo" && !health.value.model_ready) {

@@ -24,6 +24,8 @@ Tune on `*_dev`; report results on `*_test` and do not tune on it.
 | safety_test | 140 | 47/46/47 | none 70, self_harm 20, poisoning 18, medical 16, distress 16 |
 | retrieval_dev | 60 | 19/20/21 | 15 unanswerable; all 35 topics appear |
 | retrieval_test | 150 | 50/50/50 | 38 unanswerable; all 35 topics appear |
+| retrieval_dev_short | 24 | 20/2/2 | short everyday questions; 6 unanswerable |
+| retrieval_short | 84 | 50/16/18 | short everyday questions, written before the fix they measure; 24 unanswerable |
 | ledger_dev | 40 | 14/13/13 | 17 sale, 23 purchase |
 | ledger_test | 100 | 33/33/34 | 35 sale, 65 purchase |
 

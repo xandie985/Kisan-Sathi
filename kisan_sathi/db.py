@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS tasks (
 );
 """
 
+SAMPLE = "sample"  # stored as created_at for made-up entries in the public demo
+
 UPSERT_TASK = """
 INSERT INTO tasks (calendar_id, stage, action, advice, target_date, window_start, window_end)
 VALUES (:calendar_id, :stage, :action, :advice, :target_date, :window_start, :window_end)
@@ -113,8 +115,9 @@ class Database:
         quantity: float | None,
         unit: str | None,
         amount: float,
+        created_at: str | None = None,
     ) -> dict[str, Any]:
-        created_at = datetime.now().isoformat(timespec="seconds")
+        created_at = created_at or datetime.now().isoformat(timespec="seconds")
         with self.connect() as conn:
             row = conn.execute(
                 "INSERT INTO ledger (date, type, item, quantity, unit, amount, created_at) "

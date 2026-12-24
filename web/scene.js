@@ -62,10 +62,10 @@ const HEART = [".hh.hh.", "hhhhhhh", "hhhhhhh", ".hhhhh.", "..hhh..", "...h..."]
 
 /** options: px, ground (0..1 of height), stage() 0..1 crop age, farmerX() 0..1, scale of plants */
 function createScene(canvas, options) {
-  const o = { px: 4, ground: 0.6, height: 24, stage: () => 1, farmerX: () => 0.72, bund: 22, sky: true, farmer: true, ...options };
+  const o = { px: 4, ground: 0.6, height: 24, stage: () => 1, farmerX: () => 0.72, bund: 22, village: null, ...options };
   const ctx = canvas.getContext("2d");
   const still = o.still || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W, H, path, image, buf, sky, stalks, birds = [], last = 0, time = 1, facing = 1, walking = 0, lastX = null, raf = 0;
+  let W, H, horizon, from, to, path, image, buf, sky, stalks, birds = [], last = 0, time = 1, facing = 1, walking = 0, lastX = null, raf = 0, fresh = true;
   const pointer = { x: -999, y: -999, vx: 0 };
   const put = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && x < W && y >= 0 && y < H) buf[y * W + x] = c; };
   const rect = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(x + i, y + j, c); };
@@ -74,20 +74,30 @@ function createScene(canvas, options) {
     W = Math.max(1, Math.ceil(canvas.clientWidth / o.px)); H = Math.max(1, Math.ceil(canvas.clientHeight / o.px));
     canvas.width = W; canvas.height = H;
     image = ctx.createImageData(W, H); buf = new Uint32Array(image.data.buffer); sky = new Uint32Array(W * H);
-    const horizon = Math.round(H * o.ground);
+    horizon = o.village ? H - o.village.field : Math.round(H * o.ground);
+    [from, to] = o.village ? o.village.column().map((x) => Math.round(x / o.px)) : [0, W];
+    const skyline = o.village ? H - 34 : horizon;
     const steps = ["#3f9fe0", "#58aee6", "#73bdeb", "#90ccf0", "#aedaf4", "#cbe8f7", "#e3f3f8"].map(hex);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const at = Math.min(1, y / horizon) ** 1.15 * (steps.length - 1);
+      const at = Math.min(1, y / skyline) ** 1.15 * (steps.length - 1);
       const i = Math.min(steps.length - 2, Math.floor(at));
       sky[y * W + x] = steps[at - i > (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16 ? i + 1 : i];
     }
+    if (o.village) {
+      buf = sky; // drawn once, behind everything that moves
+      treeline(skyline); rect(0, skyline, W, H - skyline, hex("#b9c98a"));
+      drawVillage({ hex, rnd, sprite, rect, H }, W, skyline, from, to);
+      buf = new Uint32Array(image.data.buffer);
+      buf.set(sky);
+    }
+    fresh = true;
     path = H - o.bund;
     const rows = Math.max(6, Math.round((path - horizon) / 6));
     stalks = [];
     for (let r = 0; r < rows; r++) {
       const depth = r / (rows - 1), gap = 2 + Math.round(depth * 1.6);
       const y = horizon + 3 + Math.round((path - horizon - 4) * depth ** 1.25);
-      for (let x = -4 + (r % 2); x < W + 4; x += gap) {
+      for (let x = from - 4 + (r % 2); x < to + 4; x += gap) {
         const n = rnd(x * 3.7 + r * 91);
         stalks.push({ x: x + Math.round(n), y, r, depth, n, tall: (0.34 + 0.66 * depth) * (0.82 + 0.3 * n), bend: 0, v: 0 });
       }
@@ -105,13 +115,17 @@ function createScene(canvas, options) {
     });
   }
 
-  function landscape(horizon) {
+  function treeline(horizon) {
     const tree = hex("#7fb59a"), tree2 = hex("#639f86");
     for (let x = 0; x < W; x++) {
       const h = 2 + Math.round(1.6 * Math.sin(x * 0.11) + 1.3 * Math.sin(x * 0.037 + 2) + rnd(x >> 1) * 1.4);
       for (let y = 0; y < h; y++) put(x, horizon - y, y > h - 2 ? tree : tree2);
     }
-    const hx = Math.round(W * (o.hut ?? 0.9)), wall = hex("#d9a877"), roof = hex("#a8643f"), dark = hex("#7a4a33");
+  }
+
+  function hut(horizon) {
+    const dark = hex("#7a4a33");
+    const hx = Math.round(W * (o.hut ?? 0.9)), wall = hex("#d9a877"), roof = hex("#a8643f");
     rect(hx, horizon - 6, 13, 7, wall); rect(hx + 5, horizon - 4, 3, 5, dark);
     for (let i = 0; i < 4; i++) rect(hx - 2 + i, horizon - 7 - i, 17 - 2 * i, 1, roof);
     const nx = hx - 13, leaf = hex("#4f9468"), leaf2 = hex("#3c7d56");
@@ -119,17 +133,25 @@ function createScene(canvas, options) {
     [[1, 9, 8], [0, 11, 10], [0, 12, 10], [1, 14, 8], [3, 15, 5]].forEach(([dx, up, w], i) => rect(nx + dx, horizon - up, w, 2, i < 2 ? leaf2 : leaf));
   }
 
+  /** Rows with birds, and rows with the field, the farmer and the dog. */
+  function moving() {
+    if (!o.village) return [[0, H]];
+    const top = Math.floor(H * 0.1), field = Math.max(0, H - 84);
+    return field > top + 14 ? [[Math.max(0, top - 2), top + 14], [field, H]] : [[0, H]];
+  }
+
   function backdrop(horizon, stage) {
-    if (o.sky) buf.set(sky); else buf.fill(0);
-    if (o.sky) landscape(horizon);
+    // In the village most of the picture is still sky, so only the moving rows are painted again.
+    for (const [a, b] of moving()) buf.set(sky.subarray(a * W, b * W), a * W);
+    if (!o.village) { treeline(horizon); hut(horizon); }
     const p = palette(stage);
     for (let y = horizon + 1; y < H; y++) {
       const c = p[Math.min(4, Math.floor((y - horizon) / (H - horizon) * 5))].soil;
-      for (let x = 0; x < W; x++) buf[y * W + x] = c;
+      for (let x = from; x < to; x++) buf[y * W + x] = c;
     }
     const earth = ["#a9764a", "#9c6a41", "#8a5b37"].map(hex), grass = [hex("#5f9a4a"), hex("#7cb85c")];
-    for (let y = path; y < H; y++) for (let x = 0; x < W; x++) { const n = rnd(x * 1.3 + y * 57); buf[y * W + x] = earth[n > 0.93 ? 2 : n > 0.8 ? 1 : 0]; }
-    for (let x = 0; x < W; x += 2) { const n = rnd(x + 9), h = 1 + Math.floor(n * 3), lean = Math.round(wind(x, H) * 1.5);
+    for (let y = path; y < H; y++) for (let x = from; x < to; x++) { const n = rnd(x * 1.3 + y * 57); buf[y * W + x] = earth[n > 0.93 ? 2 : n > 0.8 ? 1 : 0]; }
+    for (let x = from; x < to; x += 2) { const n = rnd(x + 9), h = 1 + Math.floor(n * 3), lean = Math.round(wind(x, H) * 1.5);
       for (let i = 0; i < h; i++) put(x + (i > 1 ? lean : 0), path + 1 - i, grass[n > 0.5 ? 1 : 0]);
       if (n > 0.35) for (let i = 0; i < h + 2; i++) put(x + (i > 1 ? lean : 0), H - 1 - i, grass[n > 0.6 ? 1 : 0]); }
   }
@@ -214,7 +236,7 @@ function createScene(canvas, options) {
   }
 
   function drawBirds(dt) {
-    if (!still && birds.length === 0 && rnd(Math.floor(time)) > 0.86) for (let i = 0; i < 4; i++) birds.push({ x: -6 - i * 6, y: H * 0.16 + (i % 2) * 4 + i, v: 9 });
+    if (!still && birds.length === 0 && rnd(Math.floor(time)) > 0.86) for (let i = 0; i < 4; i++) birds.push({ x: -6 - i * 6, y: H * 0.1 + (i % 2) * 4 + i, v: 9 });
     const ink = hex("#24506e");
     birds.forEach((b) => { b.x += b.v * dt; const up = Math.floor(time * 5 + b.y) % 2; put(b.x, b.y, ink); put(b.x - 1, b.y - up, ink); put(b.x + 1, b.y - up, ink); put(b.x - 2, b.y - up, ink); put(b.x + 2, b.y - up, ink); });
     birds = birds.filter((b) => b.x < W + 10);
@@ -222,9 +244,9 @@ function createScene(canvas, options) {
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; time += dt;
-    const horizon = Math.round(H * o.ground), stage = o.stage();
+    const stage = o.stage();
     pointer.vx *= 0.9;
-    backdrop(horizon, stage); if (o.sky) drawBirds(dt);
+    backdrop(horizon, stage); drawBirds(dt);
     const colours = palette(stage), scale = o.farmerScale || 1;
     const fx = Math.round(o.farmerX() * W) - 10 * scale;
     if (lastX !== null && fx !== lastX) { facing = fx > lastX ? 1 : -1; walking = 0.35; } else walking = Math.max(0, walking - dt);
@@ -232,9 +254,10 @@ function createScene(canvas, options) {
     const feet = H - o.bund + 9;
     if (!still) moveDog(dt, fx); else if (dog.x === null) { dog.x = dog.to = Math.max(2, fx - 56); }
     for (const st of stalks) drawStalk(st, colours, stage, still ? 0 : dt);
-    if (o.farmer) { drawFarmer(fx, feet, scale); drawPhone(fx, feet); }
+    drawFarmer(fx, feet, scale); drawPhone(fx, feet);
     drawDog(Math.min(feet + 8, H - 1));
-    ctx.putImageData(image, 0, 0);
+    if (fresh) { fresh = false; ctx.putImageData(image, 0, 0); }
+    for (const [a, b] of moving()) ctx.putImageData(image, 0, 0, 0, a, W, b - a);
     raf = still || document.hidden || o.visible?.() === false ? 0 : requestAnimationFrame(frame);
   }
   const start = () => {
@@ -255,7 +278,7 @@ function createScene(canvas, options) {
   addEventListener("click", (e) => {
     if (e.target.closest("a, button, form, .panel") || still) return;
     const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left) / o.px;
-    if (e.clientY - b.top < b.height * o.ground || e.clientY > b.bottom) return;
+    if (e.clientY - b.top < b.height * (horizon / H) || e.clientY > b.bottom) return;
     if (Math.abs(x - dog.x - 22) < 30) dog.love = 1.6; else { dog.to = Math.max(2, Math.min(W - 46, x - 22)); dog.love = 1.6; }
   });
   return { redraw: start, set(changes) { Object.assign(o, changes); layout(); if (still) stalks.forEach((s) => { s.bend = wind(s.x, s.y); }); start(); } };
