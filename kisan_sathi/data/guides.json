@@ -311,6 +311,11 @@
    "en": "Yellow (stripe) rust shows as yellow stripes on the upper side of leaves, with yellow powder that rubs off and falls. Leaves can also turn yellow from waterlogging or nutrient shortage, so confirm with your KVK. If it is rust, spray propiconazole 25 EC at 1 ml per litre water: 200 ml in 200 litres per acre. Spray in clear weather, not during rain, fog or heavy dew. Watch fields under poplar trees closely. Next season grow resistant varieties. Follow the label.",
    "hi": "पीला (धारीदार) रतुआ में पत्ती की ऊपरी सतह पर पीली धारियां बनती हैं और पीला पाउडर झड़ता है। जलभराव या पोषक तत्व की कमी से भी पत्ते पीले होते हैं, इसलिए KVK से पुष्टि करें। रतुआ हो तो propiconazole 25 EC 1 ml प्रति लीटर पानी की दर से छिड़कें: 200 ml दवा 200 लीटर पानी में प्रति एकड़। साफ मौसम में छिड़कें, बारिश, कोहरे या भारी ओस में नहीं। पॉपलर पेड़ों के नीचे के खेत पर खास नजर रखें। अगले मौसम रोगरोधी किस्म बोएं। लेबल के निर्देश मानें।"
   },
+  "check_first": {
+   "en": "Check first: leaves can also turn yellow from waterlogging or nutrient shortage, so confirm with your KVK. Spray only if it is rust.",
+   "hi": "पहले जाँचें: जलभराव या पोषक तत्व की कमी से भी पत्ते पीले होते हैं, इसलिए KVK से पुष्टि करें। रतुआ हो तभी छिड़कें।",
+   "hinglish": "Pehle jaanchein: jalbharav ya poshak tatva ki kami se bhi patte peele hote hain, isliye KVK se pushti karein. Ratua ho tabhi chhidkein."
+  },
   "aliases": [
    "yellow rust",
    "stripe rust",
@@ -350,6 +355,11 @@
    "en": "Aphids are tiny insects that suck sap from leaves, stems and filling grains; affected leaves turn pale and wilt. They often start on the field border. Count aphids on several tillers. Only when the average reaches 10-15 aphids per tiller, spray quinalphos 25 EC, 400 ml in 200-250 litres water per acre. If only the borders are infested, check there first and do not spray without need, because ladybird beetles eat aphids. Follow the label.",
    "hi": "माहू (चेपा) छोटे कीट हैं जो पत्तियों, तने और भरते दानों का रस चूसते हैं; पत्तियां फीकी होकर मुरझाती हैं। ये अक्सर खेत की मेड़ की तरफ से शुरू होते हैं। कई कल्लों पर कीट गिनें। औसत 10-15 माहू प्रति कल्ला होने पर ही quinalphos 25 EC, 400 ml दवा 200-250 लीटर पानी में प्रति एकड़ छिड़कें। केवल किनारों पर कीट हों तो पहले वहीं जांचें और बिना जरूरत दवा न छिड़कें, क्योंकि लेडीबर्ड भृंग माहू खाते हैं। लेबल के निर्देश मानें।"
   },
+  "check_first": {
+   "en": "Check first: count aphids on several tillers. Spray only when the average reaches 10-15 aphids per tiller.",
+   "hi": "पहले जाँचें: कई कल्लों पर माहू गिनें। औसत 10-15 माहू प्रति कल्ला होने पर ही छिड़कें।",
+   "hinglish": "Pehle jaanchein: kai kallon par mahu ginein. Ausat 10-15 mahu prati kalla hone par hi chhidkein."
+  },
   "aliases": [
    "aphid",
    "mahu",
@@ -386,6 +396,11 @@
   "body": {
    "en": "Termite-hit plants dry up and pull out easily; damage later in the season can give white ears. Prevent it by treating seed with chlorpyrifos 20 EC at 4.5 ml per kg seed. In a standing crop, only if needed, mix 3 litres chlorpyrifos 20 EC in 50 kg soil for one hectare and broadcast it when the soil is moist, usually 3-4 days after irrigation. Do not apply it on dry soil. Wear gloves and follow the label.",
    "hi": "दीमक लगे पौधे सूख जाते हैं और आसानी से उखड़ आते हैं; बाद की अवस्था में नुकसान से सफेद बालियां आ सकती हैं। बचाव के लिए बीज को chlorpyrifos 20 EC 4.5 ml प्रति kg बीज से उपचारित करें। खड़ी फसल में जरूरत हो तभी 3 लीटर chlorpyrifos 20 EC को 50 kg मिट्टी में मिलाकर एक हेक्टेयर में बिखेरें, जब खेत में नमी हो, आमतौर पर सिंचाई के 3-4 दिन बाद। सूखी मिट्टी में न डालें। दस्ताने पहनें और लेबल के निर्देश मानें।"
+  },
+  "check_first": {
+   "en": "Check first: in a standing crop, use the chemical only if it is needed.",
+   "hi": "पहले जाँचें: खड़ी फसल में दवा तभी डालें जब ज़रूरत हो।",
+   "hinglish": "Pehle jaanchein: khadi fasal mein dawa tabhi daalein jab zaroorat ho."
   },
   "aliases": [
    "termite",

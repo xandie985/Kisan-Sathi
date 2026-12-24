@@ -14,6 +14,9 @@ An offline assistant for wheat and potato growers in Uttar Pradesh, India. Farme
 Hinglish or English. Answers come from 35 guides based on official sources, written by a small language model that
 runs on the device. No account, no cloud, no network after setup.
 
+**[Try it online](https://huggingface.co/spaces/sxandie/kisan-sathi)** (small free server, so slower than a laptop) ·
+**[Project page](https://xandie985.github.io/Kisan-Sathi/)**
+
 ![Ask, safety and ledger screens](docs/images/screens.png)
 
 ## Results
@@ -23,7 +26,7 @@ Blind test sets, run after tuning was finished. "June" is the first version of t
 | | June 2026 | Now |
 |---|---|---|
 | Emergencies recognised (70 messages) | 10% | **100%** (95% CI 95-100) |
-| False alarms (70 ordinary questions) | 7% | **1%** (0-8) |
+| False alarms (70 ordinary questions) | 7% | **3%** (1-10) |
 | Farming question matched to the right guide (112) | not comparable | **86%** (78-91) |
 | Unrelated question refused (38) | 61% | **79%** (64-89) |
 
@@ -68,7 +71,19 @@ python -m kisan_sathi.download   # once: 3.5 GB, checksums verified
 python app.py                    # http://localhost:7860
 ```
 
-To look around without the model: `BACKEND=demo python app.py`.
+On **Windows** (64-bit), use Command Prompt. The extra address has a ready-made llama.cpp package, so
+no C++ compiler is needed. These steps have not been tried on a Windows computer yet.
+
+```bat
+git clone https://github.com/xandie985/Kisan-Sathi.git && cd Kisan-Sathi
+py -m venv .venv && .venv\Scripts\activate
+pip install -r requirements.txt --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+python -m kisan_sathi.download
+python app.py
+```
+
+To look around without the model: `BACKEND=demo python app.py`
+(on Windows: `set BACKEND=demo`, then `python app.py`).
 On a Mac, `N_GPU_LAYERS=-1` uses the GPU. All settings are in [config.py](kisan_sathi/config.py).
 
 ```bash
@@ -82,11 +97,12 @@ python -m evals.run_safety test --model     # each evaluation is one command
 - No agronomist, clinician or native Hindi speaker has reviewed the guides and messages yet.
   Do not rely on this for real pesticide decisions.
 - Hindi speech recognition is poor with the bundled Whisper tiny model. The text must be checked.
-- There is no login. It is built for one person on one device; on a public server all visitors would
-  share one ledger. To open it from another device, set `HOST` and `ALLOWED_HOSTS`.
+- There is no login. It is built for one person on one device. With `PUBLIC_DEMO=1` each browser gets
+  its own data, deleted after a day without use. To open it from another device, set `HOST` and
+  `ALLOWED_HOSTS`.
 - The June version was run and tried out by hand on a Pixel 10 series phone. No timings were recorded, and
-  this version has only been timed on a Mac: about 10 seconds to the first word on 4 CPU threads,
-  about 1 on the GPU.
+  this version has only been timed on a Mac: about 1.5 seconds to the first word on 4 CPU threads,
+  0.5 on the GPU, and 8 in a container limited to 2 cores.
 - Wheat and potato in Uttar Pradesh only. Each question is searched on its own, so a follow-up such
   as "and how much?" needs the topic repeated.
 

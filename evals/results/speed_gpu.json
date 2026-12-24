@@ -2,12 +2,12 @@
   "machine": "Darwin arm64",
   "threads": 4,
   "gpu_layers": -1,
-  "questions": 10,
-  "load_seconds": 1.0,
-  "search_ms_median": 1.77,
-  "safety_check_seconds_median": 1.09,
-  "first_token_seconds_median": 0.22,
-  "first_token_seconds_max": 0.34,
-  "answer_seconds_median": 2.78,
-  "tokens_per_second_median": 17.6
+  "questions": 6,
+  "load_seconds": 0.5,
+  "search_ms_median": 0.36,
+  "safety_check_seconds_median": 0.42,
+  "first_token_seconds_median": 0.1,
+  "first_token_seconds_max": 0.13,
+  "answer_seconds_median": 1.1,
+  "tokens_per_second_median": 51.2
 }

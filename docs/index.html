@@ -68,7 +68,7 @@ td.win { color: var(--green); font-weight: 500; }
 <div class="sky"><canvas aria-hidden="true"></canvas></div>
 <nav aria-label="Main">
   <a class="name" href="#top"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e2572b" d="M2 0h6v1h1v1h1v2H1V2h1z"/><path fill="#a5663b" d="M2 4h7v5H3V8H2z"/><path fill="#101114" d="M4 5h1v1H4zM7 5h1v1H7zM4 7h4v1H4z"/></svg>Kisan-Sathi</a>
-  <a class="hide" href="#facts">Facts</a><a class="hide" href="#build">How it is built</a><a class="hide" href="#results">Results</a><a class="hide" href="#limits">Limits</a><a class="hide" href="https://github.com/xandie985/Kisan-Sathi">GitHub</a>
+  <a class="hide" href="#facts">Facts</a><a class="hide" href="#build">How it is built</a><a class="hide" href="#results">Results</a><a class="hide" href="#limits">Limits</a><a class="hide" href="https://github.com/xandie985/Kisan-Sathi">GitHub</a><a class="hide" href="https://huggingface.co/spaces/sxandie/kisan-sathi">Try it</a>
   <span class="day" aria-hidden="true"><i></i><span id="day"></span></span>
 </nav>
 
@@ -76,7 +76,7 @@ td.win { color: var(--green); font-weight: 500; }
 <div class="scene" data-day="0"><div>
   <h1>Farming answers that work offline.</h1>
   <p>Kisan-Sathi helps wheat and potato growers in Uttar Pradesh. They ask in Hindi, Hinglish or English, and a small AI model on their own device replies.</p>
-  <div class="btns"><a class="btn" href="https://github.com/xandie985/Kisan-Sathi">Get the code</a><a class="btn alt" href="#facts">Skip to the facts</a></div>
+  <div class="btns"><a class="btn" href="https://huggingface.co/spaces/sxandie/kisan-sathi">Try it online</a><a class="btn alt" href="https://github.com/xandie985/Kisan-Sathi">Get the code</a><a class="btn alt" href="#facts">Skip to the facts</a></div>
 </div></div>
 
 <div class="scene" data-day="21"><div>
@@ -97,13 +97,13 @@ td.win { color: var(--green); font-weight: 500; }
 <div class="scene" data-day="65"><div>
   <h2>The first perfect score was wrong.</h2>
   <p>The safety rules caught every emergency they were tuned on. On 132 new phrasings they caught 42%. That failure is why the model now checks what the rules let through.</p>
-  <div class="panel cells"><div><b>30/30</b><span>on the sentences used for tuning</span></div><div><b>42%</b><span>on new sentences, same rules</span></div><div><b>145</b><span>automated tests today</span></div></div>
+  <div class="panel cells"><div><b>30/30</b><span>on the sentences used for tuning</span></div><div><b>42%</b><span>on new sentences, same rules</span></div><div><b>154</b><span>automated tests today</span></div></div>
 </div></div>
 
 <div class="scene" data-day="85"><div>
   <h2>One small model, no cloud.</h2>
   <p>Gemma 4 E2B writes the answer from one or two of 35 guides. The source link and the full guide sit under every answer.</p>
-  <div class="panel cells"><div><b>3.5 GB</b><span>Gemma 4 E2B, 4-bit</span></div><div><b>2 ms</b><span>to search the guides</span></div><div><b>1.3 s</b><span>to the first word on a Mac GPU, 10 s on its CPU</span></div></div>
+  <div class="panel cells"><div><b>3.5 GB</b><span>Gemma 4 E2B, 4-bit</span></div><div><b>2 ms</b><span>to search the guides</span></div><div><b>1.5 s</b><span>to the first word on a Mac CPU, 0.5 s on its GPU</span></div></div>
 </div></div>
 
 <div class="scene" data-day="105"><div>
@@ -125,11 +125,11 @@ td.win { color: var(--green); font-weight: 500; }
   <div><h3>When</h3><p>First built in one week of June 2026 for the Build Small hackathon. Tested, found wanting and rebuilt in December 2026.</p></div>
   <div><h3>Who it is for</h3><p>Small wheat and potato growers in Uttar Pradesh, India. The design persona is Ramesh, a farmer in Kanpur Dehat.</p></div>
   <div><h3>What it knows</h3><p>35 guides, 11 helplines and two crop calendars. Nearly all come from Indian government and research bodies, and each links to its source.</p></div>
-  <div><h3>Where it stands</h3><p>A working prototype. The first version ran on a Pixel phone.</p></div>
+  <div><h3>Where it stands</h3><p>A working prototype. The first version ran on a Pixel phone. The online demo runs on a small free server, so it is slower than a laptop.</p></div>
   <div><h3>What it does not claim</h3><p>It has not been trialled with farmers, so there are no figures for yield, income or daily use.</p></div>
 </div></section>
 
-<section id="build"><header><h2>How it is built</h2><p>About 2,250 lines of Python and a plain HTML and JavaScript front end.</p></header><div class="grid">
+<section id="build"><header><h2>How it is built</h2><p>About 2,350 lines of Python and a plain HTML and JavaScript front end.</p></header><div class="grid">
   <div><h3>Language model</h3><p>Gemma 4 E2B, Q4_K_M, run in process by llama.cpp with a 4,096-token context.</p></div>
   <div><h3>Search</h3><p>BM25 on phonetic keys, with 24 example questions per guide. Trigram fusion was built, measured and removed: it added nothing.</p></div>
   <div><h3>When search is unsure</h3><p>Gemma picks one of five guides or “none”. Its output is constrained, so it cannot invent a source.</p></div>
@@ -141,7 +141,7 @@ td.win { color: var(--green); font-weight: 500; }
 <section id="results"><header><h2>Results</h2><p>Test messages were written by an AI, not by farmers. Real use will be harder. These are from the final run, after fixes from a code review.</p></header><div class="scroll"><table>
   <thead><tr><th scope="col">Measure</th><th scope="col">Now (95% interval)</th><th scope="col">June 2026</th></tr></thead><tbody>
   <tr><th scope="row">Emergencies recognised, of 70</th><td class="win">100% <small>(95 to 100)</small></td><td>10%</td></tr>
-  <tr><th scope="row">False alarms, of 70 ordinary questions</th><td class="win">1% <small>(0 to 8)</small></td><td>7%</td></tr>
+  <tr><th scope="row">False alarms, of 70 ordinary questions</th><td class="win">3% <small>(1 to 10)</small></td><td>7%</td></tr>
   <tr><th scope="row">Right guide used, of 112 questions</th><td class="win">86% <small>(78 to 91)</small></td><td>not comparable</td></tr>
   <tr><th scope="row">Unrelated questions refused, of 38</th><td class="win">79% <small>(64 to 89)</small></td><td>61%</td></tr>
   <tr><th scope="row">Ledger amount and type right, of 100</th><td class="win">66% <small>(56 to 75)</small></td><td>not measured</td></tr>
@@ -153,7 +153,7 @@ td.win { color: var(--green); font-weight: 500; }
   <div><h3>Hindi speech</h3><p>Whisper tiny is not good enough. Larger and Hindi-trained models are next, on recordings made with consent.</p></div>
   <div><h3>Phone speed</h3><p>All timings are from an Apple M5 Mac. Memory, speed and battery on a phone still need measuring.</p></div>
 </div></section>
-<footer class="end"><p class="maker">Who made it <a href="https://github.com/xandie985">Sandeep Kumar Kushwaha</a></p><a href="https://github.com/xandie985/Kisan-Sathi">Code</a><a href="https://github.com/xandie985/Kisan-Sathi/blob/main/docs/EVALUATION.md">Full evaluation</a><a href="https://github.com/xandie985/Kisan-Sathi/blob/main/docs/RESEARCH.md">Research behind it</a></footer>
+<footer class="end"><p class="maker">Who made it <a href="https://github.com/xandie985">Sandeep Kumar Kushwaha</a></p><a href="https://huggingface.co/spaces/sxandie/kisan-sathi">Online demo</a><a href="https://github.com/xandie985/Kisan-Sathi">Code</a><a href="https://github.com/xandie985/Kisan-Sathi/blob/main/docs/EVALUATION.md">Full evaluation</a><a href="https://github.com/xandie985/Kisan-Sathi/blob/main/docs/RESEARCH.md">Research behind it</a></footer>
 </div>
 
 <script>

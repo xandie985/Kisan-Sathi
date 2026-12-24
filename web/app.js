@@ -12,6 +12,19 @@ const STRINGS = {
   notReady: ["The AI model is not ready. Questions may fail.",
     "AI मॉडल तैयार नहीं है। सवाल का जवाब मिलने में दिक्कत हो सकती है।",
     "AI model ready nahi hai. Jawab milne mein dikkat ho sakti hai."],
+  heroTitle: ["Ask the way you speak.", "जैसे बोलते हैं, वैसे पूछें।", "Jaise bolte hain, waise poochhein."],
+  about: ["About this project and its limits", "इस प्रोजेक्ट और इसकी सीमाओं के बारे में", "Is project aur iski seemaon ke baare mein"],
+  publicNote: ["Public demo on a small free server. Your ledger and calendar are kept apart from other visitors and deleted after a day without use. Please do not enter personal details.",
+    "यह छोटे मुफ़्त सर्वर पर सार्वजनिक डेमो है। आपका बहीखाता और कैलेंडर दूसरों से अलग रहता है और एक दिन इस्तेमाल न होने पर मिट जाता है। निजी जानकारी न लिखें।",
+    "Yeh chhote free server par public demo hai. Aapka ledger aur calendar doosron se alag rehta hai aur ek din istemal na hone par mit jaata hai. Niji jaankari na likhein."],
+  step_safety: ["Checking that nobody is in danger…", "देखा जा रहा है कि कोई खतरे में तो नहीं…", "Dekh rahe hain ki koi khatre mein to nahi…"],
+  step_search: ["Finding the right guide…", "सही गाइड खोजी जा रही है…", "Sahi guide dhoond rahe hain…"],
+  step_write: ["Reading the guide and writing the answer. You can open the guide below now.",
+    "गाइड पढ़कर जवाब लिखा जा रहा है। नीचे गाइड अभी खोल सकते हैं।",
+    "Guide padhkar jawab likh rahe hain. Neeche guide abhi khol sakte hain."],
+  err_busy: ["Several people are asking right now. Please try again in a minute.",
+    "अभी कई लोग पूछ रहे हैं। एक मिनट बाद फिर कोशिश करें।",
+    "Abhi kai log poochh rahe hain. Ek minute baad phir koshish karein."],
   navLabel: ["Sections", "भाग", "Sections"],
   tabAsk: ["Ask", "पूछें", "Poochhein"],
   tabLedger: ["Ledger", "बहीखाता", "Bahi-khata"],
@@ -202,6 +215,21 @@ const state = {
 
 const $ = (sel) => document.querySelector(sel);
 
+/** Browser storage can be blocked, for example in a private window or an embedded page. */
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* kept for this page only */ } },
+};
+
+/** A random ID keeps visitors of a public demo apart. It says nothing about the person. */
+const VISITOR = store.get("visitor")
+  || Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => b.toString(16).padStart(2, "0")).join("");
+store.set("visitor", VISITOR);
+
+/** fetch with the visitor ID, which every request needs on a public demo. */
+const send = (path, options = {}) =>
+  fetch(path, { ...options, headers: { ...options.headers, "X-Visitor": VISITOR } });
+
 /** Look up a UI string in the current language; {n} style fields come from vars. */
 function t(key, vars = {}) {
   const row = STRINGS[key];
@@ -246,7 +274,7 @@ async function api(path, options = {}) {
   }
   let res;
   try {
-    res = await fetch(path, options);
+    res = await send(path, options);
   } catch {
     throw new Error(t("err_network"));
   }
@@ -379,7 +407,9 @@ function newTurn(message) {
     status.remove();
   };
   turn.handle = (ev) => {
-    if (ev.type === "safety") {
+    if (ev.type === "status") {
+      status.textContent = t(`step_${ev.step}`);
+    } else if (ev.type === "safety") {
       turn.ok = false;
       status.remove();
       bot.className = "bubble safety";
@@ -388,6 +418,9 @@ function newTurn(message) {
       bot.prepend(el("h2", {}, t("safetyTitle")));
       bot.append(contactList(ev.contacts || []));
     } else if (ev.type === "sources" && ev.items?.length) {
+      for (const item of ev.items.filter((s) => s.check_first)) {
+        answer.before(el("p", { class: "notice warn" }, el("strong", {}, item.check_first)));
+      }
       sources = el("div", { class: "sources" }, el("strong", {}, t("sources")),
         el("ol", {}, ...ev.items.map((s) =>
           el("li", {}, link(s.url, s.title), s.publisher ? ` (${s.publisher})` : "",
@@ -438,10 +471,11 @@ async function ask(message) {
   state.abort = controller;
   $("#announce").textContent = t("thinking");
   try {
-    const res = await fetch("/api/ask", { method: "POST", body: form, signal: controller.signal });
+    const res = await send("/api/ask", { method: "POST", body: form, signal: controller.signal });
     if (!res.ok) {
       const data = await res.json().catch(() => null);
-      turn.fail(`${t("err_internal")} (${data?.error?.message || `HTTP ${res.status}`})`);
+      turn.fail(data?.error?.code === "busy" ? t("err_busy")
+        : `${t("err_internal")} (${data?.error?.message || `HTTP ${res.status}`})`);
     } else {
       await readEvents(res.body, turn.handle);
       if (!turn.ended) turn.fail(t("err_cut"));
@@ -546,7 +580,7 @@ async function transcribe(wav) {
   form.append("lang", state.lang);
   form.append("audio", wav, "question.wav");
   try {
-    const res = await fetch("/api/transcribe", { method: "POST", body: form });
+    const res = await send("/api/transcribe", { method: "POST", body: form });
     const data = await res.json();
     if (!res.ok) {
       voiceMessage(t(STRINGS[`err_${data.error.code}`] ? `err_${data.error.code}` : "micFailed"));
@@ -851,13 +885,42 @@ function applyLanguage(lang) {
   }
   $("#language").value = state.lang;
   $("#profileTitle").textContent = t(state.profile ? "settings" : "onboardTitle");
-  const welcome = $("#welcome");
-  if (welcome) welcome.textContent = t("welcome");
+  for (const button of document.querySelectorAll(".langs button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === state.lang));
+  }
   renderCrops();
   renderPresets();
   renderParsed();
   voiceMessage("");
   updateMicButton();
+}
+
+/** Change the language from the header, and remember it. */
+async function chooseLanguage(lang) {
+  store.set("lang", lang);
+  applyLanguage(lang);
+  refresh();
+  if (!state.profile) return;
+  state.profile = { ...state.profile, language: lang };
+  try {
+    await api("/api/profile", { method: "PUT", json: state.profile });
+  } catch (error) {
+    showError($("#appError"), t("failSave"), error);
+  }
+}
+
+/** The CSV needs the visitor ID, which a plain link cannot send. */
+async function exportCsv(event) {
+  event.preventDefault();
+  try {
+    const res = await send("/api/ledger/export");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const url = URL.createObjectURL(await res.blob());
+    el("a", { href: url, download: "kisan-ledger.csv" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch (error) {
+    showError($("#appError"), t("failLoad"), error);
+  }
 }
 
 /** Reload everything whose text or data depends on language or stored data. */
@@ -898,7 +961,7 @@ async function saveProfile(event) {
 function resetChat() {
   state.abort?.abort();
   state.history = [];
-  $("#chat").replaceChildren(el("div", { class: "bubble bot", id: "welcome" }, t("welcome")));
+  $("#chat").replaceChildren();
 }
 
 async function resetAll() {
@@ -910,6 +973,7 @@ async function resetAll() {
     return;
   }
   state.profile = null;
+  state.cropAge = null;
   resetChat();
   closeEntryForm();
   stopRecording(true);
@@ -921,7 +985,7 @@ async function resetAll() {
   renderHeader();
   applyLanguage(state.lang);
   refresh();
-  openProfile();
+  if (!state.health?.public) openProfile();
 }
 
 /* ---------- Routing and startup ---------- */
@@ -946,12 +1010,22 @@ function showView() {
     if (tab.hash === `#${name}`) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
-  if (name === "ask") loadNudges();
+  $("#fieldStrip").hidden = name !== "ask";
+  scene?.redraw();
+  if (name === "ask") {
+    loadNudges();
+    loadCropAge();
+  }
   loadView(name);
   window.scrollTo(0, 0);
 }
 
 function bindEvents() {
+  for (const button of document.querySelectorAll(".langs button")) {
+    button.addEventListener("click", () => chooseLanguage(button.dataset.lang));
+  }
+  $("#exportCsv").addEventListener("click", exportCsv);
+  $("#publicReset").addEventListener("click", resetAll);
   window.addEventListener("hashchange", showView);
   // The skip link must not change the hash-based route.
   $(".skip").addEventListener("click", (e) => { e.preventDefault(); $("#main").focus(); });
@@ -995,6 +1069,30 @@ function bindEvents() {
   });
 }
 
+let scene = null;
+
+/** The field in the header shows the visitor's own crop once a calendar exists. */
+function startScene() {
+  const small = window.innerWidth < 700;
+  scene = createScene($("#fieldStrip canvas"), {
+    px: small ? 2 : 3, ground: small ? 0.64 : 0.55, height: 26, bund: 20, farmerScale: 2, hut: 0.55,
+    farmerX: () => (small ? 0.72 : 0.8),
+    stage: () => Math.max(0.04, Math.min(1, state.cropAge ?? 0.8)),
+    busy: () => state.busy,
+    // On the farmer's own device the processor is needed for the model, so the picture is still.
+    still: !state.health?.public,
+    visible: () => !$("#fieldStrip").hidden,
+  });
+}
+
+async function loadCropAge() {
+  const [newest] = await api("/api/calendars").catch(() => []);
+  if (!newest) { state.cropAge = null; return; }
+  const days = (Date.now() - new Date(`${newest.sow_date}T00:00:00`)) / 86400000;
+  state.cropAge = days / (newest.crop === "wheat" ? 122 : 100);
+  scene?.redraw();
+}
+
 async function start() {
   bindEvents();
   resetChat();
@@ -1004,19 +1102,22 @@ async function start() {
     [api("/api/health"), api("/api/profile"), api("/api/crops")]);
   if (health.status === "fulfilled") {
     state.health = health.value;
+    $("#publicNote").hidden = !health.value.public;
+    $("#settingsBtn").hidden = health.value.public;
     $("#demoBadge").hidden = health.value.mode !== "demo";
   }
   if (crops.status === "fulfilled") state.crops = crops.value;
   if (profile.status === "fulfilled") state.profile = profile.value;
   renderHeader();
-  applyLanguage(state.profile?.language || state.lang);
+  applyLanguage(state.profile?.language || store.get("lang") || (state.health?.public ? "en" : state.lang));
+  startScene();
   const failed = [health, profile, crops].find((r) => r.status === "rejected");
   if (failed) showError($("#appError"), t("failLoad"), failed.reason);
   else if (health.value.mode !== "demo" && !health.value.model_ready) {
     showError($("#appError"), t("notReady"));
   }
   showView();
-  if (profile.status === "fulfilled" && !profile.value) openProfile();
+  if (profile.status === "fulfilled" && !profile.value && !state.health?.public) openProfile();
 }
 
 start();

@@ -17,7 +17,8 @@ def ask(client: TestClient, message: str, **extra: str) -> list[dict]:
     form = {"message": message, "lang": "en", "crop": "potato"} | extra
     response = client.post("/api/ask", data=form)
     assert response.status_code == 200, response.text
-    return [json.loads(line) for line in response.text.splitlines()]
+    events = [json.loads(line) for line in response.text.splitlines()]
+    return [e for e in events if e["type"] != "status"]
 
 
 def kinds(events: list[dict]) -> list[str]:
@@ -29,6 +30,15 @@ def test_answer_streams_with_its_source(client: TestClient, model: FakeModel) ->
     assert kinds(events) == ["sources", "token", "done"]
     assert events[0]["items"][0]["id"] == "potato.late_blight"
     assert "mancozeb" in model.prompts[0][0]["content"]
+
+
+@pytest.mark.parametrize("lang", ["en", "hi", "hinglish"])
+def test_the_condition_for_spraying_does_not_depend_on_the_model(
+    client: TestClient, lang: str
+) -> None:
+    events = ask(client, "wheat leaves turning yellow", lang=lang, crop="wheat")
+    rust = next(i for i in events[0]["items"] if i["id"] == "wheat.rust")
+    assert "KVK" in rust["check_first"]
 
 
 def test_emergency_never_reaches_the_model(client: TestClient, model: FakeModel) -> None:
