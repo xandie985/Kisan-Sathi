@@ -14,6 +14,8 @@ const STRINGS = {
     "AI model ready nahi hai. Jawab milne mein dikkat ho sakti hai."],
   heroTitle: ["Ask the way you speak.", "जैसे बोलते हैं, वैसे पूछें।", "Jaise bolte hain, waise poochhein."],
   about: ["About this project and its limits", "इस प्रोजेक्ट और इसकी सीमाओं के बारे में", "Is project aur iski seemaon ke baare mein"],
+  askNote: ["Public demo: please do not enter personal details.",
+    "सार्वजनिक डेमो: निजी जानकारी न लिखें।", "Public demo: niji jaankari na likhein."],
   publicNote: ["Public demo on a small free server. Your ledger and calendar are kept apart from other visitors and deleted after a day without use. Please do not enter personal details.",
     "यह छोटे मुफ़्त सर्वर पर सार्वजनिक डेमो है। आपका बहीखाता और कैलेंडर दूसरों से अलग रहता है और एक दिन इस्तेमाल न होने पर मिट जाता है। निजी जानकारी न लिखें।",
     "Yeh chhote free server par public demo hai. Aapka ledger aur calendar doosron se alag rehta hai aur ek din istemal na hone par mit jaata hai. Niji jaankari na likhein."],
@@ -337,9 +339,13 @@ function renderMarkdown(target, text) {
 
 /* ---------- Contacts ---------- */
 
+const dial = (c) => String(c.phone || "").replace(/[^\d+*#]/g, "");
+const callButton = (c) => el("a", { class: "btn primary call", href: `tel:${dial(c)}`,
+  "aria-label": `${t("call")} ${pick(c.name)}: ${c.phone}` }, `${t("call")} ${c.phone}`);
+
 function contactItem(c) {
   const name = pick(c.name);
-  const number = String(c.phone || "").replace(/[^\d+*#]/g, "");
+  const number = dial(c);
   const meta = [c.hours, STRINGS[`scope_${c.scope}`] ? t(`scope_${c.scope}`) : c.scope]
     .filter(Boolean).join(" · ");
   return el("li", { class: "contact" },
@@ -348,9 +354,7 @@ function contactItem(c) {
     el("p", { class: "muted" }, meta),
     c.source_url ? el("p", { class: "muted" }, link(c.source_url, t("sourceLink")),
       c.verified ? ` · ${t("verified", { d: fmtDate(c.verified) })}` : "") : null,
-    number ? el("a", { class: "btn primary call", href: `tel:${number}`,
-      "aria-label": `${t("call")} ${name}: ${c.phone}` },
-    `${t("call")} ${c.phone}`) : null);
+    number ? callButton(c) : null);
 }
 
 const contactList = (contacts) => el("ul", { class: "list" }, ...contacts.map(contactItem));
@@ -393,8 +397,19 @@ function newTurn(message) {
   const status = el("p", { class: "muted" }, t("thinking"));
   const answer = el("div", { class: "answer", "aria-live": "polite", "aria-busy": "true" });
   const bot = el("article", { class: "bubble bot" }, status, answer);
+  document.body.classList.remove("urgent");
+  document.body.classList.add("chatting");
   $("#chat").append(el("h2", { class: "sr-only" }, t("you")), userText, bot);
-  userText.scrollIntoView({ block: "start" });
+  setScene();
+  // Keep the question at the top while the answer grows, until the reader scrolls.
+  const box = $("#scroll");
+  let pinned = null;
+  const pin = () => {
+    if (pinned !== null && Math.abs(box.scrollTop - pinned) > 4) return;
+    box.scrollTop += userText.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+    pinned = box.scrollTop;
+  };
+  pin();
   const turn = { question: message, answer: "", ended: false, ok: true };
   let sources = null;
 
@@ -405,6 +420,7 @@ function newTurn(message) {
   turn.finish = () => {
     answer.setAttribute("aria-busy", "false");
     status.remove();
+    pin();
   };
   turn.handle = (ev) => {
     if (ev.type === "status") {
@@ -413,9 +429,12 @@ function newTurn(message) {
       turn.ok = false;
       status.remove();
       bot.className = "bubble safety";
+      document.body.classList.add("urgent");
       bot.setAttribute("role", "alert");
       answer.textContent = ev.text;
-      bot.prepend(el("h2", {}, t("safetyTitle")));
+      // The first numbers come before the text, so they can be tapped without scrolling.
+      bot.prepend(el("h2", {}, t("safetyTitle")), el("div", { class: "call-now" },
+        ...(ev.contacts || []).filter(dial).slice(0, 2).map(callButton)));
       bot.append(contactList(ev.contacts || []));
     } else if (ev.type === "sources" && ev.items?.length) {
       for (const item of ev.items.filter((s) => s.check_first)) {
@@ -446,6 +465,7 @@ function newTurn(message) {
     } else if (ev.type === "done") {
       turn.ended = true;
     }
+    pin();
   };
   return turn;
 }
@@ -962,6 +982,8 @@ function resetChat() {
   state.abort?.abort();
   state.history = [];
   $("#chat").replaceChildren();
+  document.body.classList.remove("chatting", "urgent");
+  setScene();
 }
 
 async function resetAll() {
@@ -1010,7 +1032,7 @@ function showView() {
     if (tab.hash === `#${name}`) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
-  $("#fieldStrip").hidden = name !== "ask";
+  document.body.dataset.view = name;
   scene?.redraw();
   if (name === "ask") {
     loadNudges();
@@ -1027,6 +1049,7 @@ function bindEvents() {
   $("#exportCsv").addEventListener("click", exportCsv);
   $("#publicReset").addEventListener("click", resetAll);
   window.addEventListener("hashchange", showView);
+  window.addEventListener("resize", setScene);
   // The skip link must not change the hash-based route.
   $(".skip").addEventListener("click", (e) => { e.preventDefault(); $("#main").focus(); });
   $("#askForm").addEventListener("submit", (e) => {
@@ -1071,17 +1094,28 @@ function bindEvents() {
 
 let scene = null;
 
-/** The field in the header shows the visitor's own crop once a calendar exists. */
+/** Before the first question the farmer stands on the message box. After it, only the dog stays. */
+function sceneShape() {
+  const chatting = document.body.classList.contains("chatting");
+  const small = window.innerWidth < 768;
+  return chatting || (small && window.innerHeight < 700) ? { px: 1.5, ground: 0.45, height: 11, bund: 9, farmer: false }
+    : { px: small ? 1.5 : 2, ground: 0.68, height: 24, bund: 15, farmer: true };
+}
+
+function setScene() {
+  scene?.set(sceneShape());
+}
+
+/** The field shows the visitor's own crop once a calendar exists. */
 function startScene() {
-  const small = window.innerWidth < 700;
   scene = createScene($("#fieldStrip canvas"), {
-    px: small ? 2 : 3, ground: small ? 0.64 : 0.55, height: 26, bund: 20, farmerScale: 2, hut: 0.55,
-    farmerX: () => (small ? 0.72 : 0.8),
+    ...sceneShape(), sky: false, farmerScale: 2,
+    farmerX: () => (window.innerWidth < 768 ? 0.8 : 0.5 + Math.min(0.4, 300 / window.innerWidth)),
     stage: () => Math.max(0.04, Math.min(1, state.cropAge ?? 0.8)),
     busy: () => state.busy,
     // On the farmer's own device the processor is needed for the model, so the picture is still.
     still: !state.health?.public,
-    visible: () => !$("#fieldStrip").hidden,
+    visible: () => currentView() === "ask",
   });
 }
 
@@ -1103,6 +1137,7 @@ async function start() {
   if (health.status === "fulfilled") {
     state.health = health.value;
     $("#publicNote").hidden = !health.value.public;
+    $("#askNote").hidden = !health.value.public;
     $("#settingsBtn").hidden = health.value.public;
     $("#demoBadge").hidden = health.value.mode !== "demo";
   }

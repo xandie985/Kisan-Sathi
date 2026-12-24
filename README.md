@@ -120,5 +120,5 @@ python -m evals.run_safety test --model     # each evaluation is one command
 
 Started in June 2026 for the Build Small hackathon by Sandeep Kumar Kushwaha
 ([@xandie985](https://github.com/xandie985)), designed around
-the persona of Ramesh, a small farmer in Kanpur Dehat. Rebuilt in December 2026 with AI coding
-assistance. MIT licence. Gemma 4 and Whisper have their own licences.
+the persona of Ramesh, a small farmer in Kanpur Dehat. Rebuilt in December 2026.
+MIT licence. Gemma 4 and Whisper have their own licences.

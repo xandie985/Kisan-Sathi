@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#101114">
   <title>Kisan-Sathi</title>
   <link rel="icon" href="data:,">
@@ -27,6 +27,12 @@
       <strong class="name" data-i18n="appName">Kisan-Sathi</strong>
       <span class="place" id="place"></span>
     </div>
+    <nav class="tabs" data-i18n-label="navLabel">
+      <a href="#ask"><svg aria-hidden="true"><use href="#i-ask"/></svg><span data-i18n="tabAsk">Ask</span></a>
+      <a href="#ledger"><svg aria-hidden="true"><use href="#i-ledger"/></svg><span data-i18n="tabLedger">Ledger</span></a>
+      <a href="#calendar"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="tabCalendar">Calendar</span></a>
+      <a href="#contacts"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="tabContacts">Contacts</span></a>
+    </nav>
     <span class="badge" id="demoBadge" hidden data-i18n="demoBadge">Demo</span>
     <div class="langs" role="group" data-i18n-label="language">
       <button type="button" data-lang="en" lang="en">English</button>
@@ -38,43 +44,38 @@
     </button>
   </header>
 
-  <nav class="tabs" data-i18n-label="navLabel">
-    <a href="#ask"><svg aria-hidden="true"><use href="#i-ask"/></svg><span data-i18n="tabAsk">Ask</span></a>
-    <a href="#ledger"><svg aria-hidden="true"><use href="#i-ledger"/></svg><span data-i18n="tabLedger">Ledger</span></a>
-    <a href="#calendar"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="tabCalendar">Calendar</span></a>
-    <a href="#contacts"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="tabContacts">Contacts</span></a>
-  </nav>
-
-  <div class="field-strip" id="fieldStrip">
-    <canvas aria-hidden="true"></canvas>
-    <div class="hello"><h1 data-i18n="heroTitle"></h1><p id="welcome" data-i18n="welcome"></p></div>
-  </div>
-
   <main id="main" tabindex="-1">
     <p class="notice error" id="appError" role="alert" hidden></p>
 
     <section id="view-ask" class="view" aria-labelledby="h-ask">
-      <h2 id="h-ask" class="sr-only" data-i18n="askTitle">Ask</h2>
-      <div id="nudges" class="nudges" aria-live="polite"></div>
-      <div class="field inline">
-        <label for="crop" data-i18n="crop">Crop</label>
-        <select id="crop"></select>
-      </div>
-      <div id="chat" class="chat"></div>
-      <div id="presets" class="presets" data-i18n-label="presetsLabel" role="group"></div>
-      <p id="announce" class="sr-only" aria-live="polite"></p>
-      <form id="askForm" class="composer">
-        <p id="voiceStatus" class="voice-status" role="status" hidden></p>
-        <label for="question" class="sr-only" data-i18n="questionLabel">Your question</label>
-        <textarea id="question" rows="2" maxlength="1000" data-i18n-ph="questionPh"></textarea>
-        <div class="row">
-          <button type="button" class="btn" id="micBtn" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#i-mic"/></svg><span id="micText"></span>
-          </button>
-          <button type="button" class="btn" id="micCancel" hidden data-i18n="cancel">Cancel</button>
-          <button type="submit" class="btn primary grow" id="sendBtn" data-i18n="send">Send</button>
+      <div class="scroll" id="scroll">
+        <div id="nudges" class="nudges" aria-live="polite"></div>
+        <div class="hello">
+          <h1 id="h-ask" data-i18n="heroTitle"></h1>
+          <p data-i18n="welcome"></p>
         </div>
-      </form>
+        <div id="chat" class="chat"></div>
+        <div id="presets" class="presets" data-i18n-label="presetsLabel" role="group"></div>
+      </div>
+      <p id="announce" class="sr-only" aria-live="polite"></p>
+      <div class="field-strip" id="fieldStrip"><canvas aria-hidden="true"></canvas></div>
+      <div class="dock">
+        <form id="askForm" class="composer">
+          <p id="voiceStatus" class="voice-status" role="status" hidden></p>
+          <label for="question" class="sr-only" data-i18n="questionLabel">Your question</label>
+          <textarea id="question" rows="1" maxlength="1000" data-i18n-ph="questionPh"></textarea>
+          <div class="row">
+            <label class="crop-pick"><span data-i18n="crop">Crop</span><select id="crop"></select></label>
+            <button type="button" class="btn" id="micBtn" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#i-mic"/></svg><span id="micText"></span>
+            </button>
+            <button type="button" class="btn" id="micCancel" hidden data-i18n="cancel">Cancel</button>
+            <button type="submit" class="btn primary" id="sendBtn" data-i18n="send">Send</button>
+          </div>
+        </form>
+        <p class="fine"><span id="askNote" hidden data-i18n="askNote"></span>
+          <a href="https://xandie985.github.io/Kisan-Sathi/" target="_blank" rel="noopener" data-i18n="about"></a></p>
+      </div>
     </section>
 
     <section id="view-ledger" class="view" aria-labelledby="h-ledger" hidden>

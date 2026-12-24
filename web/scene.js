@@ -62,7 +62,7 @@ const HEART = [".hh.hh.", "hhhhhhh", "hhhhhhh", ".hhhhh.", "..hhh..", "...h..."]
 
 /** options: px, ground (0..1 of height), stage() 0..1 crop age, farmerX() 0..1, scale of plants */
 function createScene(canvas, options) {
-  const o = { px: 4, ground: 0.6, height: 24, stage: () => 1, farmerX: () => 0.72, bund: 22, ...options };
+  const o = { px: 4, ground: 0.6, height: 24, stage: () => 1, farmerX: () => 0.72, bund: 22, sky: true, farmer: true, ...options };
   const ctx = canvas.getContext("2d");
   const still = o.still || matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W, H, path, image, buf, sky, stalks, birds = [], last = 0, time = 1, facing = 1, walking = 0, lastX = null, raf = 0;
@@ -71,7 +71,7 @@ function createScene(canvas, options) {
   const rect = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(x + i, y + j, c); };
 
   function layout() {
-    W = Math.ceil(canvas.clientWidth / o.px); H = Math.ceil(canvas.clientHeight / o.px);
+    W = Math.max(1, Math.ceil(canvas.clientWidth / o.px)); H = Math.max(1, Math.ceil(canvas.clientHeight / o.px));
     canvas.width = W; canvas.height = H;
     image = ctx.createImageData(W, H); buf = new Uint32Array(image.data.buffer); sky = new Uint32Array(W * H);
     const horizon = Math.round(H * o.ground);
@@ -105,8 +105,7 @@ function createScene(canvas, options) {
     });
   }
 
-  function backdrop(horizon, stage) {
-    buf.set(sky);
+  function landscape(horizon) {
     const tree = hex("#7fb59a"), tree2 = hex("#639f86");
     for (let x = 0; x < W; x++) {
       const h = 2 + Math.round(1.6 * Math.sin(x * 0.11) + 1.3 * Math.sin(x * 0.037 + 2) + rnd(x >> 1) * 1.4);
@@ -118,6 +117,11 @@ function createScene(canvas, options) {
     const nx = hx - 13, leaf = hex("#4f9468"), leaf2 = hex("#3c7d56");
     rect(nx + 4, horizon - 7, 2, 8, dark);
     [[1, 9, 8], [0, 11, 10], [0, 12, 10], [1, 14, 8], [3, 15, 5]].forEach(([dx, up, w], i) => rect(nx + dx, horizon - up, w, 2, i < 2 ? leaf2 : leaf));
+  }
+
+  function backdrop(horizon, stage) {
+    if (o.sky) buf.set(sky); else buf.fill(0);
+    if (o.sky) landscape(horizon);
     const p = palette(stage);
     for (let y = horizon + 1; y < H; y++) {
       const c = p[Math.min(4, Math.floor((y - horizon) / (H - horizon) * 5))].soil;
@@ -220,7 +224,7 @@ function createScene(canvas, options) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; time += dt;
     const horizon = Math.round(H * o.ground), stage = o.stage();
     pointer.vx *= 0.9;
-    backdrop(horizon, stage); drawBirds(dt);
+    backdrop(horizon, stage); if (o.sky) drawBirds(dt);
     const colours = palette(stage), scale = o.farmerScale || 1;
     const fx = Math.round(o.farmerX() * W) - 10 * scale;
     if (lastX !== null && fx !== lastX) { facing = fx > lastX ? 1 : -1; walking = 0.35; } else walking = Math.max(0, walking - dt);
@@ -228,11 +232,15 @@ function createScene(canvas, options) {
     const feet = H - o.bund + 9;
     if (!still) moveDog(dt, fx); else if (dog.x === null) { dog.x = dog.to = Math.max(2, fx - 56); }
     for (const st of stalks) drawStalk(st, colours, stage, still ? 0 : dt);
-    drawFarmer(fx, feet, scale); drawPhone(fx, feet); drawDog(feet + 8);
+    if (o.farmer) { drawFarmer(fx, feet, scale); drawPhone(fx, feet); }
+    drawDog(Math.min(feet + 8, H - 1));
     ctx.putImageData(image, 0, 0);
     raf = still || document.hidden || o.visible?.() === false ? 0 : requestAnimationFrame(frame);
   }
-  const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const start = () => {
+    // The size is unknown while the picture is hidden, so check it on every start.
+    if (W !== Math.max(1, Math.ceil(canvas.clientWidth / o.px)) || H !== Math.max(1, Math.ceil(canvas.clientHeight / o.px))) layout();
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
   addEventListener("pointermove", (e) => {
     const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left) / o.px;
@@ -245,11 +253,11 @@ function createScene(canvas, options) {
   if (still) stalks.forEach((s) => { s.bend = wind(s.x, s.y); });
   start();
   addEventListener("click", (e) => {
-    if (e.target.closest("a, button, .panel") || still) return;
+    if (e.target.closest("a, button, form, .panel") || still) return;
     const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left) / o.px;
     if (e.clientY - b.top < b.height * o.ground || e.clientY > b.bottom) return;
     if (Math.abs(x - dog.x - 22) < 30) dog.love = 1.6; else { dog.to = Math.max(2, Math.min(W - 46, x - 22)); dog.love = 1.6; }
   });
-  return { redraw: start };
+  return { redraw: start, set(changes) { Object.assign(o, changes); layout(); if (still) stalks.forEach((s) => { s.bend = wind(s.x, s.y); }); start(); } };
 }
 
