@@ -8,6 +8,7 @@ of the question's informative words. docs/EVALUATION.md lists the alternatives t
 import json
 import math
 from collections import Counter
+from collections.abc import Container
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -30,7 +31,7 @@ _STOP_TEXT = """
 first second pehli pahli pehla pahla pehle pahle पहली पहला दूसरी दूसरा doosri dusri doosra
 a an the is are was were be been do does did can could should would will shall may i my me we our us you your it its
 this that these those there of in on at to for from with by and or if when what which who how why where much many any
-some have has had get got give tell please about need want best good right time make use using after before now still
+some have has had get got give tell please about often need want best good right time make use using after before now still
 not no into than then them they their as so up down out also just more most very same one two
 hai hain tha thi the ho hoga hota hoti hote hun hoon hu hua hui hue ka ki ke ko se me mein main par pe aur ya to bhi hi na
 nahi nahin kya kab kaise kaisa kaisi kitna kitni kitne kaun kaunsa kaunsi kon konsa kahan kyon kyu kyun kis kaam karna
@@ -74,6 +75,8 @@ class Hit:
     guide: dict[str, Any]
     coverage: float
     score: float
+    named: float  # coverage by the title and aliases alone, a sign that the topic is right
+    matched: int  # how many of the question's informative words the guide contains
 
 
 def _trigrams(words: list[str]) -> Counter[str]:
@@ -103,6 +106,7 @@ class GuideIndex:
         self.guides = guides
         self.thresholds = thresholds or Thresholds()
         self._docs = [self._terms(g) for g in guides]
+        self._names = [frozenset(self._short_terms(g)) for g in guides]
         self._mean_length = sum(sum(d.values()) for d in self._docs) / max(1, len(guides))
         self._df = Counter(term for doc in self._docs for term in doc)
 
@@ -157,31 +161,46 @@ class GuideIndex:
             )
         return total
 
-    def _coverage(self, i: int, expanded: dict[str, dict[str, float]]) -> float:
-        """Share of the question's informative weight that this guide accounts for."""
+    def _coverage(self, words: Container[str], expanded: dict[str, dict[str, float]]) -> float:
+        """Share of the question's informative weight that these guide words account for."""
         total = sum(max([self._idf(t) for t in o] or [self._idf("")]) for o in expanded.values())
         covered = sum(
-            max([w * self._idf(t) for t, w in options.items() if t in self._docs[i]] or [0.0])
+            max([w * self._idf(t) for t, w in options.items() if t in words] or [0.0])
             for options in expanded.values()
         )
         return covered / total if total else 0.0
 
-    def rank(self, question: str, crop: str) -> list[Hit]:
-        """Rank candidate guides, best first, without applying the abstention threshold."""
-        words = keys(question)
+    def _pool(self, words: list[str], crop: str) -> list[int]:
+        """Guides for the crop named in the question, else the chosen one. Other crops: none."""
         named = {c for c, names in CROP_KEYS.items() if names & set(words)}
         if not named and OTHER_KEYS & set(words):
             return []
         if named and crop not in named:
             crop = next(iter(named))
+        return [i for i, g in enumerate(self.guides) if g["crop"] in (crop, "general")]
+
+    def pool(self, question: str, crop: str) -> list[dict[str, Any]]:
+        """Every guide that could answer a question about this crop, in a fixed order."""
+        return [self.guides[i] for i in self._pool(keys(question), crop)]
+
+    def rank(self, question: str, crop: str) -> list[Hit]:
+        """Rank candidate guides, best first, without applying the abstention threshold."""
+        words = keys(question)
+        pool = self._pool(words, crop)
         drop = STOPWORDS | CROP_KEYS["wheat"] | CROP_KEYS["potato"]
         terms = [w for w in dict.fromkeys(words) if w not in drop and not w[0].isdigit()]
         if not terms:
             return []
-        pool = [i for i, g in enumerate(self.guides) if g["crop"] in (crop, "general")]
         expanded = {t: self._expand(t) for t in terms}
         hits = [
-            Hit(self.guides[i], self._coverage(i, expanded), self._bm25(i, expanded)) for i in pool
+            Hit(
+                self.guides[i],
+                self._coverage(self._docs[i], expanded),
+                self._bm25(i, expanded),
+                self._coverage(self._names[i], expanded),
+                sum(any(t in self._docs[i] for t in options) for options in expanded.values()),
+            )
+            for i in pool
         ]
         return sorted((h for h in hits if h.score > 0), key=lambda h: -h.score)
 

@@ -2,13 +2,15 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#101114">
   <title>Kisan-Sathi</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/scene.js" defer></script>
+  <script src="/static/village.js" defer></script>
   <script src="/static/app.js" defer></script>
+  <script src="/static/farm.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -27,6 +29,12 @@
       <strong class="name" data-i18n="appName">Kisan-Sathi</strong>
       <span class="place" id="place"></span>
     </div>
+    <nav class="tabs" data-i18n-label="navLabel">
+      <a href="#ask"><svg aria-hidden="true"><use href="#i-ask"/></svg><span data-i18n="tabAsk">Ask</span></a>
+      <a href="#ledger"><svg aria-hidden="true"><use href="#i-ledger"/></svg><span data-i18n="tabLedger">Ledger</span></a>
+      <a href="#farm"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="tabFarm">My farm</span></a>
+      <a href="#contacts"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="tabContacts">Contacts</span></a>
+    </nav>
     <span class="badge" id="demoBadge" hidden data-i18n="demoBadge">Demo</span>
     <div class="langs" role="group" data-i18n-label="language">
       <button type="button" data-lang="en" lang="en">English</button>
@@ -38,43 +46,39 @@
     </button>
   </header>
 
-  <nav class="tabs" data-i18n-label="navLabel">
-    <a href="#ask"><svg aria-hidden="true"><use href="#i-ask"/></svg><span data-i18n="tabAsk">Ask</span></a>
-    <a href="#ledger"><svg aria-hidden="true"><use href="#i-ledger"/></svg><span data-i18n="tabLedger">Ledger</span></a>
-    <a href="#calendar"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="tabCalendar">Calendar</span></a>
-    <a href="#contacts"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="tabContacts">Contacts</span></a>
-  </nav>
-
-  <div class="field-strip" id="fieldStrip">
-    <canvas aria-hidden="true"></canvas>
-    <div class="hello"><h1 data-i18n="heroTitle"></h1><p id="welcome" data-i18n="welcome"></p></div>
-  </div>
-
   <main id="main" tabindex="-1">
     <p class="notice error" id="appError" role="alert" hidden></p>
 
     <section id="view-ask" class="view" aria-labelledby="h-ask">
-      <h2 id="h-ask" class="sr-only" data-i18n="askTitle">Ask</h2>
-      <div id="nudges" class="nudges" aria-live="polite"></div>
-      <div class="field inline">
-        <label for="crop" data-i18n="crop">Crop</label>
-        <select id="crop"></select>
-      </div>
-      <div id="chat" class="chat"></div>
-      <div id="presets" class="presets" data-i18n-label="presetsLabel" role="group"></div>
-      <p id="announce" class="sr-only" aria-live="polite"></p>
-      <form id="askForm" class="composer">
-        <p id="voiceStatus" class="voice-status" role="status" hidden></p>
-        <label for="question" class="sr-only" data-i18n="questionLabel">Your question</label>
-        <textarea id="question" rows="2" maxlength="1000" data-i18n-ph="questionPh"></textarea>
-        <div class="row">
-          <button type="button" class="btn" id="micBtn" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#i-mic"/></svg><span id="micText"></span>
-          </button>
-          <button type="button" class="btn" id="micCancel" hidden data-i18n="cancel">Cancel</button>
-          <button type="submit" class="btn primary grow" id="sendBtn" data-i18n="send">Send</button>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="scroll" id="scroll">
+        <div id="nudges" class="nudges" aria-live="polite"></div>
+        <div class="hello">
+          <h1 id="h-ask" data-i18n="heroTitle"></h1>
+          <p data-i18n="welcome"></p>
         </div>
-      </form>
+        <div id="chat" class="chat"></div>
+        <div id="presets" class="presets" data-i18n-label="presetsLabel" role="group"></div>
+      </div>
+      <p id="announce" class="sr-only" aria-live="polite"></p>
+      <div class="field-strip" aria-hidden="true"></div>
+      <div class="dock">
+        <form id="askForm" class="composer">
+          <p id="voiceStatus" class="voice-status" role="status" hidden></p>
+          <label for="question" class="sr-only" data-i18n="questionLabel">Your question</label>
+          <textarea id="question" rows="1" maxlength="1000" data-i18n-ph="questionPh"></textarea>
+          <div class="row">
+            <label class="crop-pick"><span data-i18n="crop">Crop</span><select id="crop"></select></label>
+            <button type="button" class="btn" id="micBtn" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#i-mic"/></svg><span id="micText"></span>
+            </button>
+            <button type="button" class="btn" id="micCancel" hidden data-i18n="cancel">Cancel</button>
+            <button type="submit" class="btn primary" id="sendBtn" data-i18n="send">Send</button>
+          </div>
+        </form>
+        <p class="fine"><span id="askNote" hidden data-i18n="askNote"></span>
+          <a href="https://xandie985.github.io/Kisan-Sathi/" target="_blank" rel="noopener" data-i18n="about"></a></p>
+      </div>
     </section>
 
     <section id="view-ledger" class="view" aria-labelledby="h-ledger" hidden>
@@ -122,11 +126,15 @@
         <h2 data-i18n="entriesTitle">All transactions</h2>
         <button type="button" class="btn" id="exportCsv" data-i18n="exportCsv">Export CSV</button>
       </div>
+      <p class="notice warn" id="sampleNote" hidden><span data-i18n="sampleNote"></span>
+        <button type="button" class="link" id="clearSamples" data-i18n="clearSamples"></button></p>
       <ul class="list" id="entries"></ul>
     </section>
 
-    <section id="view-calendar" class="view" aria-labelledby="h-calendar" hidden>
-      <h1 id="h-calendar" data-i18n="calendarTitle">Crop calendar</h1>
+    <section id="view-farm" class="view" aria-labelledby="h-farm" hidden>
+      <h1 id="h-farm" data-i18n="farmTitle">My farm</h1>
+      <p data-i18n="farmIntro"></p>
+      <p class="notice warn" id="sampleFarmNote" hidden data-i18n="sampleFarmNote"></p>
       <div id="calendars"></div>
       <form id="calForm" class="card">
         <h2 data-i18n="addCalendar">Add a crop calendar</h2>
@@ -134,15 +142,41 @@
           <label><span data-i18n="crop">Crop</span><select name="crop" id="calCrop" required></select></label>
           <label><span data-i18n="variety">Variety</span><input name="variety" maxlength="60" data-i18n-ph="varietyPh"></label>
           <label class="wide"><span data-i18n="sowDate">Sowing date</span><input type="date" name="sow_date" required></label>
+          <label><span data-i18n="area">Land</span><input type="number" name="area" min="0.05" max="1000" step="any" inputmode="decimal"></label>
+          <label><span data-i18n="unit">Unit</span><select name="area_unit">
+            <option value="acre" data-i18n="unit_acre">acre</option>
+            <option value="bigha" data-i18n="unit_bigha">bigha</option>
+            <option value="hectare" data-i18n="unit_hectare">hectare</option>
+          </select></label>
         </div>
         <p class="notice error" id="calError" role="alert" hidden></p>
         <button type="submit" class="btn primary" data-i18n="createCalendar">Create calendar</button>
       </form>
+
+      <form id="farmForm" class="card">
+        <h2 data-i18n="landTitle">About your land</h2>
+        <label><span data-i18n="bighaSize"></span><input type="number" name="bigha_per_acre" min="0.5" max="10" step="any" inputmode="decimal"></label>
+        <label><span data-i18n="water"></span><input name="water_source" maxlength="60"></label>
+        <label class="check"><input type="checkbox" name="memory" checked><span data-i18n="memoryOn"></span></label>
+        <button type="submit" class="btn primary" data-i18n="save">Save</button>
+        <p class="notice ok" id="farmOk" role="status" hidden></p>
+      </form>
+
+      <div class="card">
+        <h2 data-i18n="memoryTitle">What the app remembers</h2>
+        <p id="remembered"></p>
+        <p class="muted" id="memoryWhere"></p>
+        <div class="row">
+          <button type="button" class="btn" id="forgetMe" data-i18n="forgetMe" hidden></button>
+          <button type="button" class="btn danger" id="deleteAll" data-i18n="reset">Delete all data</button>
+        </div>
+      </div>
     </section>
 
     <section id="view-contacts" class="view" aria-labelledby="h-contacts" hidden>
       <h1 id="h-contacts" data-i18n="contactsTitle">Contacts</h1>
       <p data-i18n="contactsDesc"></p>
+      <button type="button" class="btn share" id="shareOpen" data-i18n="shareTitle"></button>
       <div id="contacts"></div>
     </section>
   </main>
@@ -152,6 +186,26 @@
       <button type="button" class="link" id="publicReset" data-i18n="reset"></button></p>
     <p><a href="https://xandie985.github.io/Kisan-Sathi/" target="_blank" rel="noopener" data-i18n="about"></a></p>
   </footer>
+
+  <dialog id="shareDialog" aria-labelledby="shareHeading">
+    <form id="shareForm">
+      <h2 id="shareHeading" data-i18n="shareTitle"></h2>
+      <p data-i18n="shareIntro"></p>
+      <label class="check"><input type="checkbox" name="with_name"><span data-i18n="shareName"></span></label>
+      <label class="check"><input type="checkbox" name="with_place"><span data-i18n="sharePlace"></span></label>
+      <label class="check"><input type="checkbox" name="with_crop"><span data-i18n="shareCrop"></span></label>
+      <label><span data-i18n="shareProblem"></span><textarea name="problem" rows="2" maxlength="300"></textarea></label>
+      <label><span data-i18n="shareMessage"></span><textarea id="shareMessage" rows="6" maxlength="1500"></textarea></label>
+      <div class="share-actions">
+        <a class="btn primary" id="shareWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn primary" id="shareSms">SMS</a>
+        <button type="button" class="btn" id="shareCopy" data-i18n="copy"></button>
+        <button type="button" class="btn" id="shareNative" data-i18n="otherApp" hidden></button>
+        <button type="button" class="btn" id="shareClose" data-i18n="close"></button>
+      </div>
+      <p class="muted" id="shareStatus" role="status"></p>
+    </form>
+  </dialog>
 
   <dialog id="profileDialog" aria-labelledby="profileTitle">
     <form id="profileForm">

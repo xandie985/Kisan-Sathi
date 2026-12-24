@@ -60,6 +60,12 @@ def tokens(text: str) -> list[str]:
     return _TOKEN.findall(normalize(text))
 
 
+def token_spans(text: str) -> list[tuple[str, int, int]]:
+    """Tokens with their positions in the original text."""
+    found = _TOKEN.finditer(text.lower().translate(_DIGITS))
+    return [(normalize(m.group()), m.start(), m.end()) for m in found]
+
+
 def transliterate(word: str) -> str:
     """Convert a Devanagari word to an approximate Latin spelling."""
     word = unicodedata.normalize("NFD", word).replace(_NUKTA, "")

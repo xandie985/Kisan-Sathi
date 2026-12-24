@@ -24,6 +24,8 @@ def public(tmp_path: Path) -> TestClient:
 
 
 def test_visitors_never_see_each_others_data(public: TestClient) -> None:
+    for visitor in (ANU, BALA):
+        public.delete("/api/ledger", headers=visitor)  # the samples
     entry = public.post("/api/ledger", json=SALE, headers=ANU).json()
     assert public.get("/api/ledger", headers=BALA).json()["entries"] == []
     assert public.delete(f"/api/ledger/{entry['id']}", headers=BALA).status_code == 404
@@ -60,3 +62,30 @@ def test_extra_questions_are_refused_and_places_are_given_back(
     full = TestClient(create_app(make_settings(tmp_path), FakeModel()))
     refused = full.post("/api/ask", data=form)
     assert (refused.status_code, refused.json()["error"]["code"]) == (429, "busy")
+
+
+def test_samples_are_marked_and_do_not_come_back(public: TestClient) -> None:
+    entries = public.get("/api/ledger", headers=ANU).json()["entries"]
+    assert entries and all(e["created_at"] == "sample" for e in entries)
+    assert public.post("/api/ledger", json=SALE, headers=ANU).json()["created_at"] != "sample"
+    public.delete("/api/data", headers=ANU)
+    assert public.get("/api/ledger", headers=ANU).json()["entries"] == []
+
+
+def test_the_farmers_own_ledger_starts_empty(tmp_path: Path) -> None:
+    own = TestClient(create_app(make_settings(tmp_path), FakeModel()))
+    assert own.get("/api/ledger").json()["entries"] == []
+
+
+def test_a_new_visitor_has_a_marked_sample_field_without_reminders(public: TestClient) -> None:
+    [field] = public.get("/api/calendars", headers=ANU).json()
+    assert field["sample"] and field["area"] == 2
+    assert public.get("/api/nudges", headers=ANU).json() == []
+    form = {"message": "when should I water wheat", "lang": "en", "crop": "wheat"}
+    answer = public.post("/api/ask", data=form, headers=ANU).text
+    assert "Sample farm" in answer
+    seed = {"message": "how much wheat seed", "lang": "en", "crop": "wheat"}
+    assert (
+        "Sample farm \u00b7 For your field" in public.post("/api/ask", data=seed, headers=ANU).text
+    )
+    assert "Sample farm" not in public.post("/api/ask", data=form).text

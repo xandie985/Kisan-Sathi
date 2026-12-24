@@ -3,6 +3,7 @@ import io
 import json
 import wave
 from collections.abc import Generator
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -203,3 +204,32 @@ def test_disconnect_releases_the_model() -> None:
     with pytest.raises(ClientDisconnect):
         asyncio.run(EventStream(events())(scope, receive, send))
     assert closed
+
+
+@pytest.mark.parametrize(("days_ago", "status"), [(14, "done"), (0, "pending"), (-3, "pending")])
+def test_sowing_in_the_past_is_not_overdue(client: TestClient, days_ago: int, status: str) -> None:
+    sown_on = (date.today() - timedelta(days=days_ago)).isoformat()
+    saved = client.post("/api/calendars", json={"crop": "potato", "sow_date": sown_on}).json()
+    assert saved["tasks"][0]["status"] == status
+    assert not any(
+        "Planting" in n["text"] and n["state"] == "overdue"
+        for n in client.get("/api/nudges").json()
+    )
+
+
+@pytest.mark.parametrize(
+    ("question", "lang"),
+    [
+        ("how much seed for 2 acres", "en"),
+        ("do acre mein kitna beej lagega", "hinglish"),
+        ("2 एकड़ के लिए कितना बीज चाहिए", "hi"),
+    ],
+)
+def test_the_model_never_sees_the_area(
+    client: TestClient, model: FakeModel, question: str, lang: str
+) -> None:
+    history = json.dumps([{"role": "user", "content": "I have 7 acres"}])
+    events = ask(client, question, lang=lang, crop="wheat", history=history)
+    assert events[0]["items"][0]["id"] == "wheat.seed_rate_spacing"
+    assert " 81 " in events[1]["lines"][0]
+    assert not any("acre" in m["content"] or "एकड़" in m["content"] for m in model.prompts[0][1:])

@@ -33,12 +33,33 @@ stay because they are instant and still work without the model.
 
 | Test set | Right guide used (112) | Wrongly refused (112) | Unrelated question refused (38) |
 |---|---|---|---|
-| Search only | 79% (CI 71-86) | 9% (CI 5-16) | 82% (CI 67-91) |
-| **Search, model picks when unsure (the app)** | **86% (CI 78-91)** | **2% (CI 0-6)** | **79% (CI 64-89)** |
+| Search only | 79% (CI 70-85) | 10% (CI 6-17) | 82% (CI 67-91) |
+| **Search, model picks when unsure (the app)** | **87% (CI 79-92)** | **0% (CI 0-3)** | **87% (CI 73-94)** |
 
-With the model: English 86%, Hindi 79%, Hinglish 92%. The right guide is in the first three results
-96% of the time. About one unrelated question in five still gets a guide; the prompt then tells the
-model to say that the guide does not answer it.
+With the model: English 94%, Hindi 82%, Hinglish 84%.
+
+**Short questions.** The set above is mostly full sentences. Trying the demo showed that short ones
+such as "how often to water wheat" failed: the aliases had "irrigation" but not "water", and the
+aphid guide matched because aphids "often start on the field border". A second set of 84 short
+everyday questions was written before the fix:
+
+| 84 short questions | Right guide used (60) | Unrelated question refused (24) |
+|---|---|---|
+| Before | 83% (50/60, CI 72-91) | 50% (12/24, CI 31-69) |
+| **After** | **95% (57/60, CI 86-98)** | **88% (21/24, CI 69-96)** |
+
+The fix has two parts. Every guide got everyday English aliases. And search is now trusted only when
+a guide's title or aliases match, or at least three words of its text; otherwise the model picks from
+the full list of guides or picks none.
+
+One side effect was fixed by rule: the model answered "my plants are dying" with late blight and a
+fungicide. A complaint that names no sign is now refused, and both blight guides open with the signs
+to check. The scores above did not change.
+
+Read these numbers with care. The aliases were written after seeing which short questions failed. A
+first version of the rule lowered the 112-question score to 80%, and the three-word condition was
+added after seeing that, though its value was chosen on dev. On the 112 questions the total is
+unchanged within noise: English went up (86% to 94%) and Hinglish went down (92% to 84%).
 
 The June version had other guides, so its hit rate cannot be compared. It found nothing for 56% of
 the answerable questions and returned a guide for 39% of the unrelated ones.
@@ -56,6 +77,11 @@ Giving the trigram ranking the example questions too brought fusion to 93%, two 
 BM25. That is noise at this size, so the simpler method was kept.
 
 ## Answers
+
+**Amounts for the farmer's land.** Asked how much seed 2 acres need, the model once read 2 acres as 2
+hectares and said 200 kg; the right figure is about 80 kg. The checks below missed it, because no test
+question named an area. Code now works out seed and fertilizer amounts, and the model never sees the
+area. A bigha differs between districts, so it is not converted. Doses of chemicals are not worked out.
 
 Two automatic checks on 45 test questions: every number came from the guides (45/45) and the script was
 right (45/45). **These checks are not enough.** Claude Sonnet then read each answer against its guide:
@@ -113,4 +139,6 @@ se 1500 ki dawai udhaar li, likh lo") became a second false alarm on the CPU.
 ## Not measured
 
 Real farmers, field recordings, speed or accuracy on a phone, long conversations, dialects such as Awadhi and Bhojpuri, and
-any effect on yield or income.
+any effect on yield or income. How often a sowing or watering report typed in chat is recognised,
+missed or misread is also unmeasured: it has unit tests with written examples only, and nothing is
+saved without the farmer's yes.

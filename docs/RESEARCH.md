@@ -44,7 +44,10 @@ each was read and holds the full list. "Inspired by" means the idea was simplifi
    write next. [Farmer.Chat](https://arxiv.org/abs/2409.08916) used unanswered queries this way.
 5. **A small trained safety classifier** to replace the model check, which adds about 5 seconds on a
    CPU, kept only if it misses no more emergencies.
-6. **Embedding search** when the collection is large enough to need it.
+6. **Test farm memory with real phrasing.** Measure how often a spoken or typed sowing or watering
+   report is recognised, and use soil and rain information for watering dates if a source can be had
+   without breaking offline use.
+7. **Embedding search** when the collection is large enough to need it.
 
 A randomised trial of 1,935 rice farmers found better farm practice but no significant effect on
 costs or yields from an AI adviser ([Aouad et al.](https://doi.org/10.2139/ssrn.7572761), 2026).

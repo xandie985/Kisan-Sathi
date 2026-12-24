@@ -12,12 +12,13 @@ license: mit
 
 An offline assistant for wheat and potato growers in Uttar Pradesh, India. Farmers ask in Hindi,
 Hinglish or English. Answers come from 35 guides based on official sources, written by a small language model that
-runs on the device. No account, no cloud, no network after setup.
+runs on the device. It can remember the farmer's own fields, so dates and amounts fit their crop and
+land. No account, no cloud, no network after setup.
 
 **[Try it online](https://huggingface.co/spaces/sxandie/kisan-sathi)** (small free server, so slower than a laptop) ·
 **[Project page](https://xandie985.github.io/Kisan-Sathi/)**
 
-![Ask, safety and ledger screens](docs/images/screens.png)
+![A personal watering date, an emergency answer and the My farm screen](docs/images/screens.png)
 
 ## Results
 
@@ -27,8 +28,8 @@ Blind test sets, run after tuning was finished. "June" is the first version of t
 |---|---|---|
 | Emergencies recognised (70 messages) | 10% | **100%** (95% CI 95-100) |
 | False alarms (70 ordinary questions) | 7% | **3%** (1-10) |
-| Farming question matched to the right guide (112) | not comparable | **86%** (78-91) |
-| Unrelated question refused (38) | 61% | **79%** (64-89) |
+| Farming question matched to the right guide (112) | not comparable | **87%** (79-92) |
+| Unrelated question refused (38) | 61% | **87%** (73-94) |
 
 The test messages were written by a language model, not collected from farmers, so real use will be
 harder. [Evaluation](docs/EVALUATION.md) has the method, the failures and the speed measurements.
@@ -49,6 +50,8 @@ flowchart TD
     P -->|none| A[Says it does not know<br/>and gives the Kisan Call Centre]
     G --> L[Gemma 4 E2B answers<br/>from the guides only]
     L --> O[Answer, source link<br/>and full guide text]
+    F[(My farm, kept on the device)] --> C[Code works out<br/>dates and amounts]
+    C --> O
 ```
 
 - **One spelling for every script.** गेहूं, gehu and gehun become the same key, so Hindi and Hinglish
@@ -57,7 +60,16 @@ flowchart TD
 - **It fails in the open.** With no model the app says so. Demo mode shows guide text, labelled as such.
 - **Ledger.** "kal 3 bori urea kharidi, 270 rupaye bori" becomes a dated entry of ₹810. Rules read
   it, code multiplies, and the farmer confirms before saving.
-- **Crop calendar.** Tasks and reminders calculated from the sowing date.
+- **Amounts for your land.** "Seed for 2 acres" is worked out by code from the guide's rate, never by
+  the model.
+- **Crop calendar.** Tasks and reminders counted in days from the sowing date. The day numbers come
+  from ICAR publications; the harvest dates are approximate, because they depend on the variety.
+- **My farm.** It keeps each field's crop, sowing date and land, the farmer's own bigha size and a
+  watering log. "When is my next watering?" is answered from these by code; the model never sees
+  them. "I sowed wheat on 10 November" is saved only after the farmer says yes. Each record can be
+  deleted, and memory can be switched off.
+- **Share for help.** Prepares a message with only what the farmer ticks, to edit and send by
+  WhatsApp or SMS. The app sends nothing itself, and emergency numbers stay first.
 
 ## Run it
 
@@ -103,6 +115,9 @@ python -m evals.run_safety test --model     # each evaluation is one command
 - The June version was run and tried out by hand on a Pixel 10 series phone. No timings were recorded, and
   this version has only been timed on a Mac: about 1.5 seconds to the first word on 4 CPU threads,
   0.5 on the GPU, and 8 in a container limited to 2 cores.
+- Watering dates are estimates from the sowing date and the last watering. The app knows nothing
+  about rain or soil moisture. It recognises a sowing or watering report by fixed rules, which have
+  unit tests but no measured accuracy.
 - Wheat and potato in Uttar Pradesh only. Each question is searched on its own, so a follow-up such
   as "and how much?" needs the topic repeated.
 
@@ -111,7 +126,7 @@ python -m evals.run_safety test --model     # each evaluation is one command
 | Path | Contents |
 |---|---|
 | `app.py`, `web/` | HTTP API and a plain HTML/JS front end |
-| `kisan_sathi/` | Safety, search, model, ledger, calendar and storage, one module each |
+| `kisan_sathi/` | Safety, search, model, ledger, calendar, farm and storage, one module each |
 | `kisan_sathi/data/` | Guides with sources, contacts, crop calendar |
 | `evals/` | Test sets, scripts and saved results |
 | `docs/` | [Evaluation](docs/EVALUATION.md), [research](docs/RESEARCH.md), [safety sources](docs/SAFETY_SOURCES.md) |
@@ -120,5 +135,5 @@ python -m evals.run_safety test --model     # each evaluation is one command
 
 Started in June 2026 for the Build Small hackathon by Sandeep Kumar Kushwaha
 ([@xandie985](https://github.com/xandie985)), designed around
-the persona of Ramesh, a small farmer in Kanpur Dehat. Rebuilt in December 2026 with AI coding
-assistance. MIT licence. Gemma 4 and Whisper have their own licences.
+the persona of Ramesh, a small farmer in Kanpur Dehat. Rebuilt in December 2026.
+MIT licence. Gemma 4 and Whisper have their own licences.

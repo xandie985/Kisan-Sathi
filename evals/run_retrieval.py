@@ -1,6 +1,6 @@
 """Score guide search.
 
-Usage: python -m evals.run_retrieval [dev|test] [--model] [--errors] [--sweep]
+Usage: python -m evals.run_retrieval [dev|dev_short|test|short] [--model] [--errors] [--sweep]
        [--threshold X]
 --model adds the language model's pick for unsure questions, which is what the app does.
 """
@@ -12,7 +12,7 @@ from evals.common import load, percent, save, wilson
 from kisan_sathi.config import DATA_DIR, Settings
 from kisan_sathi.llm import ChatModel, LlamaCppModel
 from kisan_sathi.retrieval import GuideIndex, Thresholds
-from kisan_sathi.router import find_guides
+from kisan_sathi.router import find_guides, is_clear
 
 
 def evaluate(
@@ -32,7 +32,7 @@ def evaluate(
         r["id"]: [h.guide["id"] for h in find_guides(r["text"], r["crop"], index, model)]
         for r in rows
     }
-    unsure = sum(not index.search(r["text"], r["crop"]) for r in rows)
+    unsure = sum(not is_clear(index.search(r["text"], r["crop"])) for r in rows)
     result["search_unsure"] = wilson(unsure, len(rows))
     right = [r for r in known if set(found[r["id"]]) & set(r["gold"])]
     result["answered_with_right_guide"] = wilson(len(right), len(known))
@@ -46,7 +46,7 @@ def evaluate(
 
 
 def main() -> None:
-    split = "test" if "test" in sys.argv else "dev"
+    split = next((s for s in ("test", "short", "dev_short") if s in sys.argv), "dev")
     rows = load(f"retrieval_{split}")
     index = GuideIndex.from_folder(DATA_DIR)
     if "--threshold" in sys.argv:

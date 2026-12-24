@@ -97,13 +97,19 @@ td.win { color: var(--green); font-weight: 500; }
 <div class="scene" data-day="65"><div>
   <h2>The first perfect score was wrong.</h2>
   <p>The safety rules caught every emergency they were tuned on. On 132 new phrasings they caught 42%. That failure is why the model now checks what the rules let through.</p>
-  <div class="panel cells"><div><b>30/30</b><span>on the sentences used for tuning</span></div><div><b>42%</b><span>on new sentences, same rules</span></div><div><b>154</b><span>automated tests today</span></div></div>
+  <div class="panel cells"><div><b>30/30</b><span>on the sentences used for tuning</span></div><div><b>42%</b><span>on new sentences, same rules</span></div><div><b>232</b><span>automated tests today</span></div></div>
 </div></div>
 
 <div class="scene" data-day="85"><div>
   <h2>One small model, no cloud.</h2>
   <p>Gemma 4 E2B writes the answer from one or two of 35 guides. The source link and the full guide sit under every answer.</p>
   <div class="panel cells"><div><b>3.5 GB</b><span>Gemma 4 E2B, 4-bit</span></div><div><b>2 ms</b><span>to search the guides</span></div><div><b>1.5 s</b><span>to the first word on a Mac CPU, 0.5 s on its GPU</span></div></div>
+</div></div>
+
+<div class="scene" data-day="95"><div>
+  <h2>It remembers your field.</h2>
+  <p>Say once what you sowed, when, and on how much land. It asks before saving, you can delete anything, and a message for help goes only when you send it.</p>
+  <div class="panel chat"><p class="who">When is my next watering?</p><p>Your wheat, day 44. Second irrigation: due now, 20 to 30 December.</p><p class="src">Worked out by code from the sowing date. An estimate: check the soil first.</p></div>
 </div></div>
 
 <div class="scene" data-day="105"><div>
@@ -129,12 +135,14 @@ td.win { color: var(--green); font-weight: 500; }
   <div><h3>What it does not claim</h3><p>It has not been trialled with farmers, so there are no figures for yield, income or daily use.</p></div>
 </div></section>
 
-<section id="build"><header><h2>How it is built</h2><p>About 2,350 lines of Python and a plain HTML and JavaScript front end.</p></header><div class="grid">
+<section id="build"><header><h2>How it is built</h2><p>About 3,200 lines of Python and a plain HTML and JavaScript front end.</p></header><div class="grid">
   <div><h3>Language model</h3><p>Gemma 4 E2B, Q4_K_M, run in process by llama.cpp with a 4,096-token context.</p></div>
   <div><h3>Search</h3><p>BM25 on phonetic keys, with 24 example questions per guide. Trigram fusion was built, measured and removed: it added nothing.</p></div>
   <div><h3>When search is unsure</h3><p>Gemma picks one of five guides or “none”. Its output is constrained, so it cannot invent a source.</p></div>
   <div><h3>Safety</h3><p>Rules run first and work without the model. Gemma then picks one of five labels. Emergencies get fixed text, never a generated reply.</p></div>
   <div><h3>Speech</h3><p>Whisper tiny, 78 MB. It once heard “my son drank pesticide” as “my daughter has given me so much power”, so speech only fills the text box.</p></div>
+  <div><h3>Farm memory</h3><p>Fields and waterings sit in SQLite on the device. Code answers from them, and the language model never sees them.</p></div>
+  <div><h3>Sums</h3><p>The model once read “2 acres” as 2 hectares and advised 200 kg of seed instead of about 80. Code now does every such sum.</p></div>
   <div><h3>Everything else</h3><p>FastAPI, SQLite, continuous integration, and one command for each evaluation. No accounts and no tracking.</p></div>
 </div></section>
 
@@ -142,8 +150,8 @@ td.win { color: var(--green); font-weight: 500; }
   <thead><tr><th scope="col">Measure</th><th scope="col">Now (95% interval)</th><th scope="col">June 2026</th></tr></thead><tbody>
   <tr><th scope="row">Emergencies recognised, of 70</th><td class="win">100% <small>(95 to 100)</small></td><td>10%</td></tr>
   <tr><th scope="row">False alarms, of 70 ordinary questions</th><td class="win">3% <small>(1 to 10)</small></td><td>7%</td></tr>
-  <tr><th scope="row">Right guide used, of 112 questions</th><td class="win">86% <small>(78 to 91)</small></td><td>not comparable</td></tr>
-  <tr><th scope="row">Unrelated questions refused, of 38</th><td class="win">79% <small>(64 to 89)</small></td><td>61%</td></tr>
+  <tr><th scope="row">Right guide used, of 112 questions</th><td class="win">87% <small>(79 to 92)</small></td><td>not comparable</td></tr>
+  <tr><th scope="row">Unrelated questions refused, of 38</th><td class="win">87% <small>(73 to 94)</small></td><td>61%</td></tr>
   <tr><th scope="row">Ledger amount and type right, of 100</th><td class="win">66% <small>(56 to 75)</small></td><td>not measured</td></tr>
   <tr><th scope="row">Ledger wrong without a warning, of 100</th><td class="win">11% <small>(6 to 19)</small></td><td>not measured</td></tr>
 </tbody></table></div></section>
@@ -151,6 +159,7 @@ td.win { color: var(--green); font-weight: 500; }
 <section id="limits"><header><h2>What is not solved</h2><p>In the order I would fix it.</p></header><div class="grid">
   <div><h3>Expert review</h3><p>An agronomist, a clinician and a native Hindi speaker need to check the guides and crisis messages. Until then, do not use it for real pesticide decisions.</p></div>
   <div><h3>Hindi speech</h3><p>Whisper tiny is not good enough. Larger and Hindi-trained models are next, on recordings made with consent.</p></div>
+  <div><h3>Weather and soil</h3><p>Watering dates come from the sowing date. The app knows nothing about rain or how wet the field is.</p></div>
   <div><h3>Phone speed</h3><p>All timings are from an Apple M5 Mac. Memory, speed and battery on a phone still need measuring.</p></div>
 </div></section>
 <footer class="end"><p class="maker">Who made it <a href="https://github.com/xandie985">Sandeep Kumar Kushwaha</a></p><a href="https://huggingface.co/spaces/sxandie/kisan-sathi">Online demo</a><a href="https://github.com/xandie985/Kisan-Sathi">Code</a><a href="https://github.com/xandie985/Kisan-Sathi/blob/main/docs/EVALUATION.md">Full evaluation</a><a href="https://github.com/xandie985/Kisan-Sathi/blob/main/docs/RESEARCH.md">Research behind it</a></footer>

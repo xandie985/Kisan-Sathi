@@ -30,7 +30,23 @@ CREATE TABLE IF NOT EXISTS calendars (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     crop TEXT NOT NULL,
     variety TEXT NOT NULL,
-    sow_date TEXT NOT NULL CHECK (sow_date IS date(sow_date))
+    sow_date TEXT NOT NULL CHECK (sow_date IS date(sow_date)),
+    area REAL,
+    area_unit TEXT CHECK (area_unit IN ('acre', 'hectare', 'bigha')),
+    sample INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS farm (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    bigha_per_acre REAL,
+    water_source TEXT NOT NULL DEFAULT '',
+    memory INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS waterings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    calendar_id INTEGER NOT NULL REFERENCES calendars(id) ON DELETE CASCADE,
+    date TEXT NOT NULL CHECK (date IS date(date)),
+    task_id INTEGER,
+    UNIQUE (calendar_id, date)
 );
 CREATE TABLE IF NOT EXISTS tasks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -46,6 +62,17 @@ CREATE TABLE IF NOT EXISTS tasks (
     CHECK (window_start <= window_end)
 );
 """
+
+# Columns added after the first release, for databases that already exist.
+ADDED = {
+    "calendars": {
+        "area": "REAL",
+        "area_unit": "TEXT CHECK (area_unit IN ('acre', 'hectare', 'bigha'))",
+        "sample": "INTEGER NOT NULL DEFAULT 0",
+    }
+}
+
+SAMPLE = "sample"  # stored as created_at for made-up entries in the public demo
 
 UPSERT_TASK = """
 INSERT INTO tasks (calendar_id, stage, action, advice, target_date, window_start, window_end)
@@ -87,6 +114,11 @@ class Database:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as conn:
             conn.executescript(SCHEMA)
+            for table, columns in ADDED.items():
+                present = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})")}
+                for name, kind in columns.items():
+                    if name not in present:
+                        conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
 
     def get_profile(self) -> dict[str, str] | None:
         with self.connect() as conn:
@@ -105,6 +137,56 @@ class Database:
             )
         return profile
 
+    def delete_profile(self) -> None:
+        with self.connect() as conn:
+            conn.execute("DELETE FROM profile")
+
+    def get_farm(self) -> dict[str, Any]:
+        with self.connect() as conn:
+            row = conn.execute("SELECT bigha_per_acre, water_source, memory FROM farm").fetchone()
+        if row is None:
+            return {"bigha_per_acre": None, "water_source": "", "memory": True}
+        return {**dict(row), "memory": bool(row["memory"])}
+
+    def save_farm(
+        self, bigha_per_acre: float | None, water_source: str, memory: bool
+    ) -> dict[str, Any]:
+        with self.connect() as conn:
+            conn.execute(
+                "INSERT INTO farm (id, bigha_per_acre, water_source, memory) VALUES (1, ?, ?, ?) "
+                "ON CONFLICT (id) DO UPDATE SET bigha_per_acre = excluded.bigha_per_acre, "
+                "water_source = excluded.water_source, memory = excluded.memory",
+                (bigha_per_acre, water_source, int(memory)),
+            )
+        return self.get_farm()
+
+    def add_watering(self, calendar_id: int, day: date | str, task_id: int | None) -> int:
+        """Record a watering and mark its irrigation stage done. A day is recorded once."""
+        with self.connect() as conn:
+            row = conn.execute(
+                "INSERT OR IGNORE INTO waterings (calendar_id, date, task_id) VALUES (?, ?, ?) "
+                "RETURNING id",
+                (calendar_id, str(day), task_id),
+            ).fetchone()
+            if row is None:
+                return conn.execute(
+                    "SELECT id FROM waterings WHERE calendar_id = ? AND date = ?",
+                    (calendar_id, str(day)),
+                ).fetchone()["id"]
+            if task_id:
+                conn.execute("UPDATE tasks SET status = 'done' WHERE id = ?", (task_id,))
+            return row["id"]
+
+    def delete_watering(self, watering_id: int) -> None:
+        """Remove a watering, and reopen the stage it had completed."""
+        with self.connect() as conn:
+            row = conn.execute(
+                "DELETE FROM waterings WHERE id = ? RETURNING task_id", (watering_id,)
+            ).fetchone()
+            if row is None:
+                raise NotFound(f"watering {watering_id} not found")
+            conn.execute("UPDATE tasks SET status = 'pending' WHERE id = ?", (row["task_id"],))
+
     def add_ledger_entry(
         self,
         date: date | str,
@@ -113,8 +195,9 @@ class Database:
         quantity: float | None,
         unit: str | None,
         amount: float,
+        created_at: str | None = None,
     ) -> dict[str, Any]:
-        created_at = datetime.now().isoformat(timespec="seconds")
+        created_at = created_at or datetime.now().isoformat(timespec="seconds")
         with self.connect() as conn:
             row = conn.execute(
                 "INSERT INTO ledger (date, type, item, quantity, unit, amount, created_at) "
@@ -153,13 +236,21 @@ class Database:
         return {"income": income, "expense": expense, "balance": round(income - expense, 2)}
 
     def add_calendar(
-        self, crop: str, variety: str, sow_date: date | str, tasks: list[dict[str, Any]]
+        self,
+        crop: str,
+        variety: str,
+        sow_date: date | str,
+        tasks: list[dict[str, Any]],
+        area: float | None = None,
+        area_unit: str | None = None,
+        sample: bool = False,
     ) -> dict[str, Any]:
         """Store a calendar and its tasks (as built by calendar.build_tasks) atomically."""
         with self.connect() as conn:
             calendar_id = conn.execute(
-                "INSERT INTO calendars (crop, variety, sow_date) VALUES (?, ?, ?)",
-                (crop, variety, str(sow_date)),
+                "INSERT INTO calendars (crop, variety, sow_date, area, area_unit, sample) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (crop, variety, str(sow_date), area, area_unit, int(sample)),
             ).lastrowid
             self._write_tasks(conn, calendar_id, tasks)
             return self._calendars(conn, calendar_id)[0]
@@ -193,6 +284,17 @@ class Database:
             self._write_tasks(conn, calendar_id, tasks)
             return self._calendars(conn, calendar_id)[0]
 
+    def update_field(self, calendar_id: int, changes: dict[str, Any]) -> None:
+        """Change a field's variety or land area."""
+        allowed = {k: v for k, v in changes.items() if k in ("variety", "area", "area_unit")}
+        if not allowed:
+            return
+        sets = ", ".join(f"{name} = ?" for name in allowed)  # names come from the tuple above
+        with self.connect() as conn:
+            conn.execute(
+                f"UPDATE calendars SET {sets} WHERE id = ?", (*allowed.values(), calendar_id)
+            )
+
     def delete_calendar(self, calendar_id: int) -> None:
         with self.connect() as conn:
             if conn.execute("DELETE FROM calendars WHERE id = ?", (calendar_id,)).rowcount == 0:
@@ -207,7 +309,7 @@ class Database:
     def reset(self) -> None:
         """Delete all user data."""
         with self.connect() as conn:
-            for table in ("tasks", "calendars", "ledger", "profile"):
+            for table in ("waterings", "tasks", "calendars", "ledger", "profile", "farm"):
                 conn.execute(f"DELETE FROM {table}")
 
     @staticmethod
@@ -230,7 +332,7 @@ class Database:
         conn: sqlite3.Connection, calendar_id: int | None = None
     ) -> list[dict[str, Any]]:
         rows = conn.execute(
-            "SELECT id, crop, variety, sow_date FROM calendars "
+            "SELECT id, crop, variety, sow_date, area, area_unit, sample FROM calendars "
             "WHERE ?1 IS NULL OR id = ?1 ORDER BY id DESC",
             (calendar_id,),
         ).fetchall()
@@ -245,5 +347,16 @@ class Database:
                 {**task, "action": json.loads(task["action"]), "advice": json.loads(task["advice"])}
                 for task in map(dict, tasks)
             ]
-            calendars.append({**dict(row), "tasks": decoded})
+            waterings = conn.execute(
+                "SELECT id, date FROM waterings WHERE calendar_id = ? ORDER BY date DESC",
+                (row["id"],),
+            ).fetchall()
+            calendars.append(
+                {
+                    **dict(row),
+                    "sample": bool(row["sample"]),
+                    "tasks": decoded,
+                    "waterings": [dict(w) for w in waterings],
+                }
+            )
         return calendars

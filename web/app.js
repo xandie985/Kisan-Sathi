@@ -14,6 +14,8 @@ const STRINGS = {
     "AI model ready nahi hai. Jawab milne mein dikkat ho sakti hai."],
   heroTitle: ["Ask the way you speak.", "जैसे बोलते हैं, वैसे पूछें।", "Jaise bolte hain, waise poochhein."],
   about: ["About this project and its limits", "इस प्रोजेक्ट और इसकी सीमाओं के बारे में", "Is project aur iski seemaon ke baare mein"],
+  askNote: ["Public demo: please do not enter personal details.",
+    "सार्वजनिक डेमो: निजी जानकारी न लिखें।", "Public demo: niji jaankari na likhein."],
   publicNote: ["Public demo on a small free server. Your ledger and calendar are kept apart from other visitors and deleted after a day without use. Please do not enter personal details.",
     "यह छोटे मुफ़्त सर्वर पर सार्वजनिक डेमो है। आपका बहीखाता और कैलेंडर दूसरों से अलग रहता है और एक दिन इस्तेमाल न होने पर मिट जाता है। निजी जानकारी न लिखें।",
     "Yeh chhote free server par public demo hai. Aapka ledger aur calendar doosron se alag rehta hai aur ek din istemal na hone par mit jaata hai. Niji jaankari na likhein."],
@@ -28,7 +30,7 @@ const STRINGS = {
   navLabel: ["Sections", "भाग", "Sections"],
   tabAsk: ["Ask", "पूछें", "Poochhein"],
   tabLedger: ["Ledger", "बहीखाता", "Bahi-khata"],
-  tabCalendar: ["Calendar", "फसल कैलेंडर", "Calendar"],
+  tabFarm: ["My farm", "मेरा खेत", "Mera khet"],
   tabContacts: ["Contacts", "संपर्क", "Contacts"],
   settings: ["Settings", "सेटिंग्स", "Settings"],
   language: ["Language", "भाषा", "Bhasha"],
@@ -132,29 +134,32 @@ const STRINGS = {
   saved: ["Saved to the ledger.", "बहीखाता में जुड़ गया।", "Ledger mein save ho gaya."],
   entriesTitle: ["All transactions", "सभी लेनदेन", "Sabhi transactions"],
   exportCsv: ["Export CSV", "CSV निकालें", "CSV nikalein"],
+  sampleNote: ["The entries marked Sample are made up, to show how the ledger looks.",
+    "“नमूना” लिखी प्रविष्टियाँ काल्पनिक हैं, सिर्फ़ यह दिखाने के लिए कि बहीखाता कैसा दिखता है।",
+    "Jin par Sample likha hai woh kaalpanik hain, sirf yeh dikhane ke liye ki ledger kaisa dikhta hai."],
+  clearSamples: ["Remove samples", "नमूने हटाएँ", "Samples hatayein"],
+  sample: ["Sample", "नमूना", "Sample"],
+  calSource: ["Dates are counted from your sowing date, using:", "तारीखें आपकी बुवाई की तारीख से गिनी गई हैं। आधार:", "Tareekhein aapki buwai ki tareekh se gini gayi hain. Aadhaar:"],
+  calLimit: ["They do not know your weather or variety. Harvest dates are approximate.", "इनमें आपका मौसम या किस्म शामिल नहीं है। कटाई/खुदाई की तारीखें अनुमानित हैं।", "Inmein aapka mausam ya kism shaamil nahi hai. Katai/khudai ki tareekhein anumaanit hain."],
   noEntries: ["No transactions yet.", "अभी कोई लेनदेन नहीं है।", "Abhi koi transaction nahi hai."],
   confirmEntry: ["Delete this transaction?", "क्या यह लेनदेन हटाना है?",
     "Yeh transaction delete karein?"],
 
   calendarTitle: ["Crop calendar", "फसल कैलेंडर", "Crop calendar"],
-  addCalendar: ["Add a crop calendar", "नया फसल कैलेंडर जोड़ें", "Naya crop calendar jodein"],
+  addCalendar: ["Add a field", "खेत जोड़ें", "Khet jodein"],
+  allTasks: ["Full calendar", "पूरा कैलेंडर", "Poora calendar"],
   variety: ["Variety", "किस्म", "Variety"],
   varietyPh: ["e.g. HD-2967", "उदा. HD-2967", "e.g. HD-2967"],
   sowDate: ["Sowing date", "बुवाई की तारीख", "Buwai ki tareekh"],
   changeDate: ["Change date", "तारीख बदलें", "Date badlein"],
-  createCalendar: ["Create calendar", "कैलेंडर बनाएँ", "Calendar banayein"],
-  noCalendars: ["No calendar yet. Add one with your sowing date.",
-    "अभी कोई कैलेंडर नहीं है। बुवाई की तारीख डालकर जोड़ें।",
-    "Abhi koi calendar nahi hai. Buwai ki tareekh daal kar jodein."],
+  createCalendar: ["Add field", "खेत जोड़ें", "Khet jodein"],
+  noCalendars: ["No field added yet.", "अभी कोई खेत नहीं जुड़ा।", "Abhi koi khet nahi juda."],
   confirmCalendar: ["Delete this calendar?", "क्या यह कैलेंडर हटाना है?",
     "Yeh calendar delete karein?"],
   skipTask: ["Skip", "छोड़ें", "Skip karein"],
   unskipTask: ["Undo skip", "वापस लाएँ", "Wapas layein"],
   skipped: ["Skipped", "छोड़ा गया", "Skip kiya"],
-  nudge_today: ["Today", "आज", "Aaj"],
-  nudge_upcoming: ["In {n} days", "{n} दिन में", "{n} din mein"],
-  nudge_overdue: ["{n} days overdue", "{n} दिन देर", "{n} din late"],
-  openCalendar: ["Open calendar", "कैलेंडर खोलें", "Calendar kholein"],
+  openCalendar: ["Open My farm", "'मेरा खेत' खोलें", "'Mera khet' kholein"],
 
   contactsTitle: ["Helplines and officers", "हेल्पलाइन और कृषि अधिकारी",
     "Helpline aur krishi officers"],
@@ -191,6 +196,7 @@ const PRESETS = {
   wheat: [
     ["Wheat leaves are turning yellow, what should I do?", "गेहूं में पीलापन आ रहा है, क्या करूँ?",
       "Gehun mein peelapan aa raha hai, kya karein?"],
+    ["When is my next watering?", "मेरी अगली सिंचाई कब है?", "Meri agli sinchai kab hai?"],
     ["When should I irrigate wheat?", "गेहूं की सिंचाई की CRI अवस्था कब आती है?",
       "Gehun ki CRI sinchai stage kab aati hai?"],
     ["What fertilizer dose does wheat need?", "गेहूं के लिए खाद की सही मात्रा क्या है?",
@@ -337,9 +343,13 @@ function renderMarkdown(target, text) {
 
 /* ---------- Contacts ---------- */
 
+const dial = (c) => String(c.phone || "").replace(/[^\d+*#]/g, "");
+const callButton = (c) => el("a", { class: "btn primary call", href: `tel:${dial(c)}`,
+  "aria-label": `${t("call")} ${pick(c.name)}: ${c.phone}` }, `${t("call")} ${c.phone}`);
+
 function contactItem(c) {
   const name = pick(c.name);
-  const number = String(c.phone || "").replace(/[^\d+*#]/g, "");
+  const number = dial(c);
   const meta = [c.hours, STRINGS[`scope_${c.scope}`] ? t(`scope_${c.scope}`) : c.scope]
     .filter(Boolean).join(" · ");
   return el("li", { class: "contact" },
@@ -348,9 +358,7 @@ function contactItem(c) {
     el("p", { class: "muted" }, meta),
     c.source_url ? el("p", { class: "muted" }, link(c.source_url, t("sourceLink")),
       c.verified ? ` · ${t("verified", { d: fmtDate(c.verified) })}` : "") : null,
-    number ? el("a", { class: "btn primary call", href: `tel:${number}`,
-      "aria-label": `${t("call")} ${name}: ${c.phone}` },
-    `${t("call")} ${c.phone}`) : null);
+    number ? callButton(c) : null);
 }
 
 const contactList = (contacts) => el("ul", { class: "list" }, ...contacts.map(contactItem));
@@ -393,8 +401,19 @@ function newTurn(message) {
   const status = el("p", { class: "muted" }, t("thinking"));
   const answer = el("div", { class: "answer", "aria-live": "polite", "aria-busy": "true" });
   const bot = el("article", { class: "bubble bot" }, status, answer);
+  document.body.classList.remove("urgent");
+  document.body.classList.add("chatting");
   $("#chat").append(el("h2", { class: "sr-only" }, t("you")), userText, bot);
-  userText.scrollIntoView({ block: "start" });
+  setScene();
+  // Keep the question at the top while the answer grows, until the reader scrolls.
+  const box = $("#scroll");
+  let pinned = null;
+  const pin = () => {
+    if (pinned !== null && Math.abs(box.scrollTop - pinned) > 4) return;
+    box.scrollTop += userText.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+    pinned = box.scrollTop;
+  };
+  pin();
   const turn = { question: message, answer: "", ended: false, ok: true };
   let sources = null;
 
@@ -405,6 +424,7 @@ function newTurn(message) {
   turn.finish = () => {
     answer.setAttribute("aria-busy", "false");
     status.remove();
+    pin();
   };
   turn.handle = (ev) => {
     if (ev.type === "status") {
@@ -413,10 +433,15 @@ function newTurn(message) {
       turn.ok = false;
       status.remove();
       bot.className = "bubble safety";
+      document.body.classList.add("urgent");
       bot.setAttribute("role", "alert");
       answer.textContent = ev.text;
-      bot.prepend(el("h2", {}, t("safetyTitle")));
-      bot.append(contactList(ev.contacts || []));
+      // The first numbers come before the text, so they can be tapped without scrolling.
+      bot.prepend(el("h2", {}, t("safetyTitle")), el("div", { class: "call-now" },
+        ...(ev.contacts || []).filter(dial).slice(0, 2).map(callButton)));
+      bot.append(contactList(ev.contacts || []),
+        // Calling stays first. The message is only prepared, never sent from here.
+        shareButton(ev.category === "self_harm" ? "" : message, true));
     } else if (ev.type === "sources" && ev.items?.length) {
       for (const item of ev.items.filter((s) => s.check_first)) {
         answer.before(el("p", { class: "notice warn" }, el("strong", {}, item.check_first)));
@@ -427,6 +452,18 @@ function newTurn(message) {
             el("details", {}, el("summary", {}, t("fullGuide")), el("p", {}, s.body))))),
         el("p", { class: "caution" }, t("caution")));
       bot.append(sources);
+    } else if (ev.type === "remember") {
+      status.remove();
+      answer.before(rememberCard(ev));
+    } else if (ev.type === "farm") {
+      status.remove();
+      answer.before(el("div", { class: "amounts farm" }, el("strong", {}, ev.title),
+        el("ul", {}, ...ev.lines.map((line) => el("li", {}, line))),
+        el("p", { class: "muted" }, ev.note)));
+    } else if (ev.type === "amounts") {
+      answer.before(el("div", { class: "amounts" }, el("strong", {}, ev.title),
+        el("ul", {}, ...ev.lines.map((line) => el("li", {}, line))),
+        ev.note ? el("p", { class: "muted" }, ev.note) : null));
     } else if (ev.type === "token") {
       status.remove();
       turn.answer += ev.text;
@@ -436,7 +473,7 @@ function newTurn(message) {
       bot.className = "bubble bot abstain";
       answer.textContent = ev.text;
       bot.prepend(el("h2", {}, t("abstainTitle")));
-      bot.append(contactList(ev.contacts || []));
+      bot.append(contactList(ev.contacts || []), shareButton(message, false));
     } else if (ev.type === "error") {
       const known = STRINGS[`err_${ev.code}`];
       const detail = state.lang === "en" || !known ? ev.message : ev.code;
@@ -446,6 +483,7 @@ function newTurn(message) {
     } else if (ev.type === "done") {
       turn.ended = true;
     }
+    pin();
   };
   return turn;
 }
@@ -517,13 +555,10 @@ async function loadNudges() {
   const box = $("#nudges");
   try {
     const nudges = await api(`/api/nudges?lang=${state.lang}`);
-    const items = nudges.slice(0, 3).map((n) => {
-      const crop = state.crops.find((c) => c.key === n.crop);
-      const when = t(`nudge_${n.state}`, { n: Math.abs(n.days) });
-      return el("p", { class: `notice warn ${n.state}` },
-        el("strong", {}, `${crop ? pick(crop.display) : n.crop} · ${when}: `), n.text);
-    });
-    if (items.length) items.push(el("a", { href: "#calendar" }, t("openCalendar")));
+    // The text from the server already names the crop and says how late or soon it is.
+    const items = nudges.slice(0, 3).map((n) =>
+      el("p", { class: `notice warn ${n.state}` }, n.text));
+    if (items.length) items.push(el("a", { href: "#farm" }, t("openCalendar")));
     box.replaceChildren(...items);
   } catch (error) {
     box.replaceChildren(el("p", { class: "notice error" }, `${t("failLoad")} (${error.message})`));
@@ -676,7 +711,19 @@ async function finishRecording() {
 
 /* ---------- Ledger ---------- */
 
+// Sample items are stored in English and shown in the chosen language.
+const SAMPLE_ITEMS = {
+  "Potato": ["Potato", "आलू", "Aloo"],
+  "Seed potato": ["Seed potato", "आलू का बीज", "Aloo ka beej"],
+  "Wheat seed": ["Wheat seed", "गेहूँ का बीज", "Gehun ka beej"],
+  "DAP": ["DAP", "डीएपी", "DAP"],
+  "Urea": ["Urea", "यूरिया", "Urea"],
+  "Diesel for the pump": ["Diesel for the pump", "पंप का डीज़ल", "Pump ka diesel"],
+};
+const isSample = (entry) => entry.created_at === "sample";
+
 function entryItem(entry) {
+  const name = (isSample(entry) && SAMPLE_ITEMS[entry.item]?.[LANGS.indexOf(state.lang)]) || entry.item;
   const qty = [entry.quantity, entry.unit].filter((v) => v !== null && v !== "").join(" ");
   const remove = async () => {
     if (!window.confirm(`${t("confirmEntry")}\n${entry.item} ${money(entry.amount)}`)) return;
@@ -689,11 +736,24 @@ function entryItem(entry) {
   };
   return el("li", { class: `entry ${entry.type}` },
     el("div", {},
-      el("strong", {}, entry.item), qty ? ` · ${qty}` : "",
+      el("strong", {}, name), qty ? ` · ${qty}` : "",
+      isSample(entry) ? el("span", { class: "tag" }, t("sample")) : null,
       el("div", { class: "muted" }, `${fmtDate(entry.date)} · ${t(entry.type)}`)),
     el("span", { class: "money" }, money(entry.amount)),
     el("button", { type: "button", class: "btn danger",
       "aria-label": `${t("del")}: ${entry.item} ${money(entry.amount)}`, onclick: remove }, t("del")));
+}
+
+async function clearSamples() {
+  try {
+    const { entries } = await api("/api/ledger");
+    for (const entry of entries.filter(isSample)) {
+      await api(`/api/ledger/${entry.id}`, { method: "DELETE" });
+    }
+  } catch (error) {
+    showError($("#appError"), t("failDelete"), error);
+  }
+  loadLedger();
 }
 
 async function loadLedger() {
@@ -703,6 +763,7 @@ async function loadLedger() {
     $("#sumIncome").textContent = money(summary.income);
     $("#sumExpense").textContent = money(summary.expense);
     $("#sumBalance").textContent = money(summary.balance);
+    $("#sampleNote").hidden = !entries.some(isSample);
     list.replaceChildren(...(entries.length ? entries.map(entryItem)
       : [el("li", { class: "empty" }, t("noEntries"))]));
   } catch (error) {
@@ -792,6 +853,7 @@ async function changeCalendar(path, options, failKey) {
     window.alert(`${t(failKey)} (${error.message})`);
   }
   await loadCalendars();
+  loadFarm();
   loadNudges();
 }
 
@@ -815,6 +877,18 @@ function taskItem(task) {
     t(skipped ? "unskipTask" : "skipTask")));
 }
 
+// Where the day numbers in crop_calendar.json come from.
+const CALENDAR_SOURCES = {
+  wheat: [["https://iiwbr.org.in/wp-content/uploads/2023/08/EB-52-Wheat-Cultivation-in-India-Pocket-Guide.pdf",
+    "Wheat Cultivation in India: Pocket Guide (ICAR-IIWBR)"]],
+  potato: [["https://epubs.icar.org.in/index.php/PotatoJ/article/download/136097/51533/543589",
+    "Potato Journal (ICAR)"],
+  ["https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/vegetables-1/potato?lgn=en",
+    "Vikaspedia"]],
+};
+
+const openTasks = new Set(); // fields whose full calendar stays open when the page is redrawn
+
 function calendarCard(cal) {
   const crop = state.crops.find((c) => c.key === cal.crop);
   const title = [crop ? pick(crop.display) : cal.crop, cal.variety].filter(Boolean).join(" · ");
@@ -822,19 +896,31 @@ function calendarCard(cal) {
   const path = `/api/calendars/${cal.id}`;
   const tasks = [...cal.tasks].sort((a, b) => a.target_date.localeCompare(b.target_date));
   return el("article", { class: "card" },
-    el("h2", {}, title),
+    el("h2", {}, title, cal.sample ? el("span", { class: "tag" }, t("sampleField")) : null),
+    areaText(cal) ? el("p", { class: "muted" }, `${t("area")}: ${areaText(cal)}`) : null,
+    wateringBox(cal),
     el("form", { class: "row cal-edit", onsubmit: (e) => {
       e.preventDefault();
-      changeCalendar(path, { method: "PATCH", json: { sow_date: date.value } }, "failSave");
+      const land = new FormData(e.target);
+      const area = land.get("area") === "" ? null : Number(land.get("area"));
+      changeCalendar(path, { method: "PATCH", json: { sow_date: date.value, area,
+        area_unit: area ? land.get("area_unit") : null } }, "failSave");
     } },
     el("label", {}, t("sowDate"), date),
-    el("button", { type: "submit", class: "btn" }, t("changeDate")),
+    ...areaInputs(cal),
+    el("button", { type: "submit", class: "btn" }, t("saveChanges")),
     el("button", { type: "button", class: "btn danger", "aria-label": `${t("del")}: ${title}`,
       onclick: () => {
         if (!window.confirm(`${t("confirmCalendar")}\n${title}`)) return;
         changeCalendar(path, { method: "DELETE" }, "failDelete");
       } }, t("del"))),
-    el("ol", { class: "timeline" }, ...tasks.map(taskItem)));
+    el("details", { class: "all-tasks", open: openTasks.has(cal.id) ? "" : null,
+      ontoggle: (e) => openTasks[e.target.open ? "add" : "delete"](cal.id) },
+    el("summary", {}, t("allTasks")),
+    el("ol", { class: "timeline" }, ...tasks.map(taskItem))),
+    el("p", { class: "muted basis" }, `${t("calSource")} `,
+      ...(CALENDAR_SOURCES[cal.crop] || []).flatMap(([url, name], n) => [n ? ", " : "", link(url, name)]),
+      `. ${t("calLimit")}`));
 }
 
 async function loadCalendars() {
@@ -857,8 +943,12 @@ async function createCalendar(event) {
   button.disabled = true;
   $("#calError").hidden = true;
   try {
-    await api("/api/calendars", { method: "POST", json: Object.fromEntries(new FormData(form)) });
+    const data = Object.fromEntries(new FormData(form));
+    data.area = data.area === "" ? null : Number(data.area);
+    if (!data.area) data.area_unit = null;
+    await api("/api/calendars", { method: "POST", json: data });
     form.elements.variety.value = "";
+    form.elements.area.value = "";
     await loadCalendars();
     loadNudges();
   } catch (error) {
@@ -962,6 +1052,8 @@ function resetChat() {
   state.abort?.abort();
   state.history = [];
   $("#chat").replaceChildren();
+  document.body.classList.remove("chatting", "urgent");
+  setScene();
 }
 
 async function resetAll() {
@@ -969,11 +1061,12 @@ async function resetAll() {
   try {
     await api("/api/data", { method: "DELETE" });
   } catch (error) {
-    showError($("#profileError"), t("failDelete"), error);
+    showError($("#profileDialog").open ? $("#profileError") : $("#appError"), t("failDelete"), error);
     return;
   }
   state.profile = null;
   state.cropAge = null;
+  $("#farmForm").reset();
   resetChat();
   closeEntryForm();
   stopRecording(true);
@@ -990,7 +1083,7 @@ async function resetAll() {
 
 /* ---------- Routing and startup ---------- */
 
-const VIEWS = ["ask", "ledger", "calendar", "contacts"];
+const VIEWS = ["ask", "ledger", "farm", "contacts"];
 
 function currentView() {
   const name = location.hash.slice(1);
@@ -999,7 +1092,10 @@ function currentView() {
 
 function loadView(name) {
   if (name === "ledger") loadLedger();
-  if (name === "calendar") loadCalendars();
+  if (name === "farm") {
+    loadCalendars();
+    loadFarm();
+  }
   if (name === "contacts") loadContacts();
 }
 
@@ -1010,8 +1106,8 @@ function showView() {
     if (tab.hash === `#${name}`) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
-  $("#fieldStrip").hidden = name !== "ask";
-  scene?.redraw();
+  document.body.dataset.view = name;
+  setScene();
   if (name === "ask") {
     loadNudges();
     loadCropAge();
@@ -1021,12 +1117,18 @@ function showView() {
 }
 
 function bindEvents() {
+  new ResizeObserver(([dock]) => {
+    $("#view-ask").style.setProperty("--dock", `${dock.target.offsetHeight}px`);
+    setScene();
+  }).observe($(".dock"));
   for (const button of document.querySelectorAll(".langs button")) {
     button.addEventListener("click", () => chooseLanguage(button.dataset.lang));
   }
   $("#exportCsv").addEventListener("click", exportCsv);
+  $("#clearSamples").addEventListener("click", clearSamples);
   $("#publicReset").addEventListener("click", resetAll);
   window.addEventListener("hashchange", showView);
+  window.addEventListener("resize", setScene);
   // The skip link must not change the hash-based route.
   $(".skip").addEventListener("click", (e) => { e.preventDefault(); $("#main").focus(); });
   $("#askForm").addEventListener("submit", (e) => {
@@ -1071,22 +1173,47 @@ function bindEvents() {
 
 let scene = null;
 
-/** The field in the header shows the visitor's own crop once a calendar exists. */
+/** The village is scenery for the web demo on a wide screen. The app on a phone, or on the farmer's
+    own computer, stays plain. */
+const wide = matchMedia("(min-width: 64rem) and (min-height: 36.01rem)");
+
+function sceneShape() {
+  const chatting = document.body.classList.contains("chatting");
+  const column = () => {
+    const box = $("#askForm").getBoundingClientRect();
+    return [box.left, box.right];
+  };
+  return chatting ? { village: { field: 17, column }, height: 11, bund: 9 }
+    : { village: { field: 26, column }, height: 24, bund: 15 };
+}
+
+function setScene() {
+  const show = Boolean(state.health?.public) && wide.matches;
+  document.body.classList.toggle("scenic", show);
+  if (!show || currentView() !== "ask") return;
+  if (scene) scene.set(sceneShape());
+  else startScene();
+}
+
+/** The field shows the visitor's own crop once a calendar exists. */
 function startScene() {
-  const small = window.innerWidth < 700;
-  scene = createScene($("#fieldStrip canvas"), {
-    px: small ? 2 : 3, ground: small ? 0.64 : 0.55, height: 26, bund: 20, farmerScale: 2, hut: 0.55,
-    farmerX: () => (small ? 0.72 : 0.8),
+  scene = createScene($("#scene"), {
+    ...sceneShape(), px: 2, farmerScale: 2,
+    // The farmer steps out of the field, into the yard, when the conversation starts.
+    farmerX: () => {
+      const [left, right] = sceneShape().village.column();
+      const x = document.body.classList.contains("chatting") ? right + 60 : right - (right - left) * 0.12;
+      return Math.min(x, window.innerWidth - 60) / window.innerWidth;
+    },
     stage: () => Math.max(0.04, Math.min(1, state.cropAge ?? 0.8)),
     busy: () => state.busy,
-    // On the farmer's own device the processor is needed for the model, so the picture is still.
-    still: !state.health?.public,
-    visible: () => !$("#fieldStrip").hidden,
+    visible: () => currentView() === "ask" && wide.matches,
   });
 }
 
 async function loadCropAge() {
-  const [newest] = await api("/api/calendars").catch(() => []);
+  // The sample field must not change the scenery: the demo keeps its grown crop.
+  const [newest] = (await api("/api/calendars").catch(() => [])).filter((c) => !c.sample);
   if (!newest) { state.cropAge = null; return; }
   const days = (Date.now() - new Date(`${newest.sow_date}T00:00:00`)) / 86400000;
   state.cropAge = days / (newest.crop === "wheat" ? 122 : 100);
@@ -1103,6 +1230,7 @@ async function start() {
   if (health.status === "fulfilled") {
     state.health = health.value;
     $("#publicNote").hidden = !health.value.public;
+    $("#askNote").hidden = !health.value.public;
     $("#settingsBtn").hidden = health.value.public;
     $("#demoBadge").hidden = health.value.mode !== "demo";
   }
@@ -1110,7 +1238,6 @@ async function start() {
   if (profile.status === "fulfilled") state.profile = profile.value;
   renderHeader();
   applyLanguage(state.profile?.language || store.get("lang") || (state.health?.public ? "en" : state.lang));
-  startScene();
   const failed = [health, profile, crops].find((r) => r.status === "rejected");
   if (failed) showError($("#appError"), t("failLoad"), failed.reason);
   else if (health.value.mode !== "demo" && !health.value.model_ready) {
@@ -1120,4 +1247,8 @@ async function start() {
   if (profile.status === "fulfilled" && !profile.value && !state.health?.public) openProfile();
 }
 
-start();
+// farm.js loads after this file and adds its strings and events before the page starts.
+document.addEventListener("DOMContentLoaded", () => {
+  bindFarmEvents();
+  start();
+});
