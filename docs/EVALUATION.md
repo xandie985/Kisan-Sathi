@@ -52,6 +52,10 @@ The fix has two parts. Every guide got everyday English aliases. And search is n
 a guide's title or aliases match, or at least three words of its text; otherwise the model picks from
 the full list of guides or picks none.
 
+One side effect was fixed by rule: the model answered "my plants are dying" with late blight and a
+fungicide. A complaint that names no sign is now refused, and both blight guides open with the signs
+to check. The scores above did not change.
+
 Read these numbers with care. The aliases were written after seeing which short questions failed. A
 first version of the rule lowered the 112-question score to 80%, and the three-word condition was
 added after seeing that, though its value was chosen on dev. On the 112 questions the total is

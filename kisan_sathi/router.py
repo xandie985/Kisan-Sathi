@@ -9,11 +9,27 @@ guides, or picks none. Decoding is constrained to the list, so it cannot invent 
 from typing import Any
 
 from kisan_sathi.llm import ChatModel
-from kisan_sathi.retrieval import GuideIndex, Hit
+from kisan_sathi.retrieval import CROP_KEYS, STOPWORDS, GuideIndex, Hit
+from kisan_sathi.text import keys
 
 # Tuned on the dev splits only (see evals/run_retrieval.py).
 MIN_NAMED = 0.35
 MIN_MATCHED = 3
+
+# "My plants are dying" names no sign to go by. The model tends to answer it with late blight and a
+# fungicide, so it is refused by rule: the app then shows whom to call.
+_SICK = frozenset(
+    keys(
+        "sick ill bad dying dead die damaged unhealthy wrong problem bimar beemar kharab mar "
+        "बीमार खराब मर"
+    )
+)
+_VAGUE = _SICK | frozenset(
+    keys(
+        "plant plants crop crops field look looks looking spray medicine something all "
+        "fasal paudha paudhe podhe khet dawa dawai dalu dalun chhidku फसल पौधा पौधे खेत दवा दवाई"
+    )
+)
 
 # The list comes before the question, so the model keeps it in memory between questions.
 _PROMPT = """A farmer in Uttar Pradesh who grows {crop} asks a question in English, Hindi or \
@@ -53,6 +69,9 @@ def is_clear(hits: list[Hit]) -> bool:
 
 def find_guides(question: str, crop: str, index: GuideIndex, model: ChatModel | None) -> list[Hit]:
     """Clear search results, else the model's pick, else nothing (the app abstains)."""
+    words = set(keys(question)) - STOPWORDS - CROP_KEYS["wheat"] - CROP_KEYS["potato"]
+    if words & _SICK and words <= _VAGUE:
+        return []
     hits = index.search(question, crop)
     if model is None or is_clear(hits):
         return hits

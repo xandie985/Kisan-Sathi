@@ -944,6 +944,11 @@
    "en": "Signs: water-soaked turning brown-black patches on lower leaves, often with white cottony growth underneath. It spreads very fast in cool, cloudy, humid weather. Before it appears, when weather turns favourable or 1 week before rows close, spray mancozeb 75% WP 0.2% (2 g per litre). At first sign, use cymoxanil+mancozeb or dimethomorph+mancozeb 0.3% (3 g per litre). After 8-10 days, spray mancozeb 0.2%. Cover lower leaves. If damage exceeds 80%, cut and remove haulms. Follow the label.",
    "hi": "लक्षण: निचली पत्तियों पर पानी भीगे धब्बे जो भूरे-काले हो जाते हैं, अक्सर नीचे सफेद रुई जैसी फफूंद के साथ। ठंडे, बादल वाले, नम मौसम में रोग बहुत तेज फैलता है। रोग दिखने से पहले, मौसम अनुकूल होते ही या कतारें ढकने से 1 सप्ताह पहले, मैंकोजेब 75% WP 0.2% (2 ग्राम प्रति लीटर) छिड़कें। लक्षण दिखते ही साइमोक्सानिल+मैंकोजेब या डाइमेथोमोर्फ+मैंकोजेब 0.3% (3 ग्राम प्रति लीटर) डालें। 8-10 दिन बाद मैंकोजेब 0.2% छिड़कें। निचली पत्तियां भी भिगोएं। नुकसान 80% से ज्यादा हो तो डंठल काटकर हटाएं। लेबल मानें।"
   },
+  "check_first": {
+   "en": "Check first: late blight shows as water-soaked patches on the lower leaves that turn brown-black, often with white growth underneath. If your crop looks different, ask your KVK before spraying.",
+   "hi": "पहले जाँचें: पछेती झुलसा में निचली पत्तियों पर पानी भरे से धब्बे बनते हैं जो भूरे-काले हो जाते हैं, अक्सर नीचे सफेद फफूंद दिखती है। आपकी फसल अलग दिखे तो छिड़काव से पहले KVK से पूछें।",
+   "hinglish": "Pehle jaanchein: pachheti jhulsa mein nichli pattiyon par paani bhare se dhabbe bante hain jo bhoore-kaale ho jaate hain, aksar neeche safed fafund dikhti hai. Aapki fasal alag dikhe to chhidkaav se pehle KVK se poochhein."
+  },
   "aliases": [
    "jhulsa",
    "झुलसा",
@@ -987,6 +992,11 @@
   "body": {
    "en": "Early blight starts on the lower, older leaves as small round to oval brown spots. Affected tubers get sunken spots, and the flesh underneath turns brown and dry. Grow resistant varieties where possible. To control it, spray copper oxychloride at 0.3% (about 3 g per litre of water), covering the lower leaves well. Follow the label. Do not confuse it with late blight, which spreads very fast in cool wet weather.",
    "hi": "अगेती झुलसा निचली और पुरानी पत्तियों पर छोटे गोल या अंडाकार भूरे धब्बों से शुरू होता है। रोगी कंदों पर दबे हुए धब्बे बनते हैं और नीचे का गूदा भूरा व सूखा हो जाता है। हो सके तो रोग सहने वाली किस्म लगाएं। रोकथाम के लिए कॉपर ऑक्सीक्लोराइड 0.3% (लगभग 3 ग्राम प्रति लीटर पानी) का छिड़काव करें और निचली पत्तियां अच्छी तरह भिगोएं। लेबल के निर्देश मानें। इसे पछेती झुलसा न समझें, जो ठंडे-गीले मौसम में बहुत तेज फैलता है।"
+  },
+  "check_first": {
+   "en": "Check first: early blight starts as small round or oval brown spots on the lower, older leaves. If your crop looks different, ask your KVK before spraying.",
+   "hi": "पहले जाँचें: अगेती झुलसा निचली, पुरानी पत्तियों पर छोटे गोल या अंडाकार भूरे धब्बों से शुरू होता है। आपकी फसल अलग दिखे तो छिड़काव से पहले KVK से पूछें।",
+   "hinglish": "Pehle jaanchein: ageti jhulsa nichli, purani pattiyon par chhote gol ya andakaar bhoore dhabbon se shuru hota hai. Aapki fasal alag dikhe to chhidkaav se pehle KVK se poochhein."
   },
   "aliases": [
    "agaiti jhulsa",

@@ -40,3 +40,22 @@ def test_one_shared_word_in_the_text_is_not_enough() -> None:
     # The sowing guide mentions Diwali once.
     assert INDEX.search("when is diwali", "wheat")
     assert find_guides("when is diwali", "wheat", INDEX, FakeModel(extracted={"guide": 0})) == []
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "my plants are dying",
+        "the plants look bad, what to spray",
+        "my potato crop is sick",
+        "फसल बीमार है",
+        "paudhe mar rahe hain, kya dawa dalu",
+    ],
+)
+def test_a_complaint_without_a_sign_is_refused(question: str) -> None:
+    assert find_guides(question, "potato", INDEX, FakeModel(extracted={"guide": 1})) == []
+
+
+def test_a_complaint_with_a_sign_is_answered() -> None:
+    hits = find_guides("potato leaves dying with black patches", "potato", INDEX, None)
+    assert hits[0].guide["id"] in ("potato.late_blight", "potato.early_blight")

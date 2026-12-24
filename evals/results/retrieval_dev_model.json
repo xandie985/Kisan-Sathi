@@ -22,11 +22,11 @@
     "high": 1.0
   },
   "search_unsure": {
-    "hits": 38,
+    "hits": 22,
     "total": 60,
-    "rate": 0.6333,
-    "low": 0.5068,
-    "high": 0.7438
+    "rate": 0.3667,
+    "low": 0.2562,
+    "high": 0.4932
   },
   "answered_with_right_guide": {
     "hits": 42,
