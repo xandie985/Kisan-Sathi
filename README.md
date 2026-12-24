@@ -14,6 +14,9 @@ An offline assistant for wheat and potato growers in Uttar Pradesh, India. Farme
 Hinglish or English. Answers come from 35 guides based on official sources, written by a small language model that
 runs on the device. No account, no cloud, no network after setup.
 
+**[Try it online](https://huggingface.co/spaces/sxandie/kisan-sathi)** (small free server, so slower than a laptop) ·
+**[Project page](https://xandie985.github.io/Kisan-Sathi/)**
+
 ![Ask, safety and ledger screens](docs/images/screens.png)
 
 ## Results
